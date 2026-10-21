@@ -25,6 +25,12 @@ go under an *Internal* sub-heading.
   window under the pointer, so the click often landed on nothing. It now collapses when the click
   completes, after the cog or swatch has been pressed.
 
+- **DSE plugin: "Send block to sidebar" now works with the cursor on a block's opening ` ```ds-… ` line, and no longer touches blocks that aren't Draw Steel blocks (SC-471).**
+  Pressing the hotkey on the opening fence line used to do nothing and say nothing; it now sends that
+  block. The command is also only offered inside Draw Steel blocks: it used to write an anchor line into
+  other code blocks (` ```js `, another plugin's ` ```statblock `, an unknown `ds-…` name). A block that has no
+  closing fence yet now shows a notice instead of doing nothing, or pinning a different block.
+
 - **DSE plugin: in the Conditions window, choosing a colour, duration or effect with the keyboard keeps focus where you were (SC-468).**
   Pressing Enter or Space on a colour swatch, a duration chip or an effect chip used to send focus
   back to that condition's cog button, so you had to Tab all the way back to the next option. Focus
