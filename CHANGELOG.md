@@ -8,6 +8,8 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **DSE plugin: two very fast clicks on an element inside a callout no longer put the cursor in the callout in Live Preview (SC-667).**
+  Pressing Log on a Montage card inside a callout, then Submit within a few milliseconds (a script, not a hand), could move the cursor into the callout and show it as raw text with no cards drawn, until the cursor left it. Now the callout stays drawn and focus stays on the card. A real mouse never clicked that fast.
 - **DSE plugin (experimental sidebar): an outside change to a pinned note no longer loses what a pinned card was about to save, and no longer gets written over (SC-662, also fixes SC-550).**
   An outside change is Sync, another pane, another app, or a card in the note itself. It used to refresh the pinned card in a way that lost data.
   A press made in the pinned card just before the change is now still written.
