@@ -1,0 +1,92 @@
+GATE-PID=741648 cwd=/home/scott/code/steelCompendium/worktrees/sc711-lp-quote-list-insert/draw-steel-elements head=e38f7838 start=09:39:27
+
+> draw-steel-elements@7.0.0 e2e
+> node e2e/run.mjs --only=ZZS-D00,ZZS-D01,ZZS-D02,ZZS-D03,ZZS-D04,ZZS-D05,ZZS-D06,ZZS-D07,ZZS-D08,ZZS-D09,ZZS-D10,ZZS-D11,ZZS-D12,ZZS-D13,ZZS-D14,ZZS-D15,ZZS-D16,ZZS-D17,ZZS-D18,ZZS-D19,ZZS-D20,ZZS-J00,ZZS-J01,ZZS-J02,ZZS-J03,ZZS-J04,ZZS-J05,ZZS-J06,ZZS-J07,ZZS-J08
+
+esbuild.config.mjs: check-no-dynamic-script OK — 0 dynamic createElement("script") calls
+OBSIDIAN-E2E pointer parked at 0,0 on :200 (outside every window)
+OBSIDIAN-E2E start: pinned app 1.14.4 + installer 1.14.4; display :200 (private Xvfb); 1 spec file(s), 1 shard(s); only ZZS-D00,ZZS-D01,ZZS-D02,ZZS-D03,ZZS-D04,ZZS-D05,ZZS-D06,ZZS-D07,ZZS-D08,ZZS-D09,ZZS-D10,ZZS-D11,ZZS-D12,ZZS-D13,ZZS-D14,ZZS-D15,ZZS-D16,ZZS-D17,ZZS-D18,ZZS-D19,ZZS-D20,ZZS-J00,ZZS-J01,ZZS-J02,ZZS-J03,ZZS-J04,ZZS-J05,ZZS-J06,ZZS-J07,ZZS-J08; run 20261127-143927-07eb
+
+Execution of 1 workers started at 2026-11-27T14:39:29.074Z
+
+[0-0] RUNNING in chrome(150.0.7871.250) - file:///e2e/specs/authoring/zz-sc711-r1-probe.e2e.ts
+[0-0] OBSIDIAN-E2E session: obsidian app 1.14.4, installer 1.14.4, chrome 150.0.7871.250, viewport 1440x1100, hasFocus true, headless, pid 741775
+[0-0] PASSED in chrome(150.0.7871.250) - file:///e2e/specs/authoring/zz-sc711-r1-probe.e2e.ts
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[chrome 150.0.7871.250 linux #0-0] Running: chrome (v150.0.7871.250) on linux
+[chrome 150.0.7871.250 linux #0-0] Session ID: 3d6de25776decd2a934a3b016b04e83f
+[chrome 150.0.7871.250 linux #0-0]
+[chrome 150.0.7871.250 linux #0-0] » e2e/specs/authoring/zz-sc711-r1-probe.e2e.ts
+[chrome 150.0.7871.250 linux #0-0] SC-711 r1 survey probe
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D00] ds-ct S2-list-col-3sp
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D01] ds-ct S2b-under-col-2sp
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D02] ds-ct S3-blank-then-list-col
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D03] ds-ct S4a-4sp-after-marker-space
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D04] ds-ct S4b-3sp-after-marker-space
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D05] ds-ct S4c-gt-tab
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D06] ds-ct S4d-gt-space-tab
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D07] ds-ct S5-quote-level-blank
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D08] ds-ct S5b-quote-level-noblank
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D09] ds-ct S6-plain-list
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D10] ds-ct S6b-plain-list-tab
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D11] ds-ct S7-callout-list
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D12] ds-ct S8-plain-quote
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D13] ds-ct S8b-quote-text-then-fence
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D14] ds-ct S9-nested-list-in-quote
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D15] ds-ct S10-numbered-in-quote
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D16] ds-ct S11-quote-inside-list
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D17] ds-ct S12-nested-quote-list
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D18] ds-ct S13-list-text-cont-then-fence
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D19] ds-ct S14-star-bullet
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D20] ds-ct S15-callout-list-blank
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J00] js S2-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J01] js S3-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J02] js S4a-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J03] js S5-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J04] js S5b-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J05] js S6-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J06] js S7-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J07] js S8-js
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J08] js S11-js
+[chrome 150.0.7871.250 linux #0-0]
+[chrome 150.0.7871.250 linux #0-0] 30 passing (1m 37.9s)
+
+
+Spec Files:	 1 passed, 1 total (100% completed) in 00:01:40  
+
+OBSIDIAN-E2E ZZS-D00 ok (5160 ms)
+OBSIDIAN-E2E ZZS-D01 ok (4502 ms)
+OBSIDIAN-E2E ZZS-D02 ok (4655 ms)
+OBSIDIAN-E2E ZZS-D03 ok (4469 ms)
+OBSIDIAN-E2E ZZS-D04 ok (4500 ms)
+OBSIDIAN-E2E ZZS-D05 ok (4490 ms)
+OBSIDIAN-E2E ZZS-D06 ok (4478 ms)
+OBSIDIAN-E2E ZZS-D07 ok (4594 ms)
+OBSIDIAN-E2E ZZS-D08 ok (4479 ms)
+OBSIDIAN-E2E ZZS-D09 ok (1091 ms)
+OBSIDIAN-E2E ZZS-D10 ok (989 ms)
+OBSIDIAN-E2E ZZS-D11 ok (1168 ms)
+OBSIDIAN-E2E ZZS-D12 ok (4495 ms)
+OBSIDIAN-E2E ZZS-D13 ok (4492 ms)
+OBSIDIAN-E2E ZZS-D14 ok (4452 ms)
+OBSIDIAN-E2E ZZS-D15 ok (4457 ms)
+OBSIDIAN-E2E ZZS-D16 ok (4488 ms)
+OBSIDIAN-E2E ZZS-D17 ok (4458 ms)
+OBSIDIAN-E2E ZZS-D18 ok (4460 ms)
+OBSIDIAN-E2E ZZS-D19 ok (4465 ms)
+OBSIDIAN-E2E ZZS-D20 ok (995 ms)
+OBSIDIAN-E2E ZZS-J00 ok (2088 ms)
+OBSIDIAN-E2E ZZS-J01 ok (1772 ms)
+OBSIDIAN-E2E ZZS-J02 ok (1749 ms)
+OBSIDIAN-E2E ZZS-J03 ok (1789 ms)
+OBSIDIAN-E2E ZZS-J04 ok (1776 ms)
+OBSIDIAN-E2E ZZS-J05 ok (1881 ms)
+OBSIDIAN-E2E ZZS-J06 ok (1765 ms)
+OBSIDIAN-E2E ZZS-J07 ok (1758 ms)
+OBSIDIAN-E2E ZZS-J08 ok (1782 ms)
+OBSIDIAN-E2E done: 30/30 ok, 0 failed, 0 known-bug, coverage: 1/540 pairs (partial run: gate skipped)
+OBSIDIAN-E2E coverage driven: 1 (control, kind) pair(s) -> /home/scott/code/steelCompendium/worktrees/sc711-lp-quote-list-insert/draw-steel-elements/e2e/.out/coverage.json
+OBSIDIAN-E2E (partial run) 539 manifest pair(s) not exercised in this selection
+GATE-RC=0 end=09:41:10

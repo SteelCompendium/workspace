@@ -1,0 +1,38 @@
+GATE-PID=744596 cwd=/home/scott/code/steelCompendium/worktrees/sc711-lp-quote-list-insert/draw-steel-elements head=e38f7838 start=09:42:04
+
+> draw-steel-elements@7.0.0 e2e
+> node e2e/run.mjs --only=ZZS-D21,ZZS-D22,ZZS-J07
+
+esbuild.config.mjs: check-no-dynamic-script OK — 0 dynamic createElement("script") calls
+OBSIDIAN-E2E pointer parked at 0,0 on :200 (outside every window)
+OBSIDIAN-E2E start: pinned app 1.14.4 + installer 1.14.4; display :200 (private Xvfb); 1 spec file(s), 1 shard(s); only ZZS-D21,ZZS-D22,ZZS-J07; run 20261127-144204-939d
+
+Execution of 1 workers started at 2026-11-27T14:42:06.006Z
+
+[0-0] RUNNING in chrome(150.0.7871.250) - file:///e2e/specs/authoring/zz-sc711-r1-probe.e2e.ts
+[0-0] OBSIDIAN-E2E session: obsidian app 1.14.4, installer 1.14.4, chrome 150.0.7871.250, viewport 1440x1100, hasFocus true, headless, pid 744689
+[0-0] PASSED in chrome(150.0.7871.250) - file:///e2e/specs/authoring/zz-sc711-r1-probe.e2e.ts
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[chrome 150.0.7871.250 linux #0-0] Running: chrome (v150.0.7871.250) on linux
+[chrome 150.0.7871.250 linux #0-0] Session ID: 732ce91130ad8d7356b0364ba6019851
+[chrome 150.0.7871.250 linux #0-0]
+[chrome 150.0.7871.250 linux #0-0] » e2e/specs/authoring/zz-sc711-r1-probe.e2e.ts
+[chrome 150.0.7871.250 linux #0-0] SC-711 r1 survey probe
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D21] ds-ct S16-after-quote-blank
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-D22] ds-ct S17-after-quote-noblank
+[chrome 150.0.7871.250 linux #0-0]    ✓ [ZZS-J07] js S8-js
+[chrome 150.0.7871.250 linux #0-0]
+[chrome 150.0.7871.250 linux #0-0] 3 passing (4.9s)
+
+
+Spec Files:	 1 passed, 1 total (100% completed) in 00:00:07  
+
+OBSIDIAN-E2E ZZS-D21 ok (1730 ms)
+OBSIDIAN-E2E ZZS-D22 ok (991 ms)
+OBSIDIAN-E2E ZZS-J07 ok (2152 ms)
+OBSIDIAN-E2E done: 3/3 ok, 0 failed, 0 known-bug, coverage: 1/540 pairs (partial run: gate skipped)
+OBSIDIAN-E2E coverage driven: 1 (control, kind) pair(s) -> /home/scott/code/steelCompendium/worktrees/sc711-lp-quote-list-insert/draw-steel-elements/e2e/.out/coverage.json
+OBSIDIAN-E2E (partial run) 539 manifest pair(s) not exercised in this selection
+GATE-RC=0 end=09:42:14

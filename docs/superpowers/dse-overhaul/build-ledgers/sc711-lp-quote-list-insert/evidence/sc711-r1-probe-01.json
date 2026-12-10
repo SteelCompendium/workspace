@@ -1,0 +1,317 @@
+{
+ "raw": [
+  "```ds-ct",
+  "name: Health",
+  "current_value: 10",
+  "max_value: 20",
+  "min_value: 0",
+  "```"
+ ],
+ "single": {
+  "note": "top\n\n> - item\n\nend\n",
+  "cursor": {
+   "line": 2,
+   "ch": 8
+  },
+  "written": "top\n\n> - item\n>   ```ds-ct\n>   name: Health\n>   current_value: 10\n>   max_value: 20\n>   min_value: 0\n>   ```\n\nend\n",
+  "cursorAfter": {
+   "ch": 4,
+   "line": 4
+  },
+  "m": {
+   "text": "top\n\n> - item\n>   ```ds-ct\n>   name: Health\n>   current_value: 10\n>   max_value: 20\n>   min_value: 0\n>   ```\n\nend\n",
+   "lp": {
+    "roots": {
+     "errors": [],
+     "roots": []
+    },
+    "dom": {
+     "lines": [
+      {
+       "cls": "cm-active",
+       "t": "top"
+      },
+      {
+       "cls": "",
+       "t": ""
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": "> - item"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   ```ds-ct"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   name: Health"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   current_value: 10"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   max_value: 20"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   min_value: 0"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   ```"
+      },
+      {
+       "cls": "",
+       "t": ""
+      },
+      {
+       "cls": "",
+       "t": "end"
+      },
+      {
+       "cls": "",
+       "t": ""
+      }
+     ],
+     "widgets": []
+    }
+   },
+   "rv": {
+    "roots": {
+     "errors": [],
+     "roots": [
+      "counter"
+     ]
+    },
+    "dom": {
+     "dseRoots": [
+      {
+       "el": "counter",
+       "err": false,
+       "inCallout": false,
+       "inLi": true,
+       "inQuote": true,
+       "liText": "item\nHealth"
+      }
+     ],
+     "pres": [],
+     "skeleton": [
+      "div(div(div(div(svg(path))) div(div(span(svg(path path)) span))))",
+      "div(p)",
+      "div(blockquote(ul(li(span div(div[dse=counter])))))",
+      "div(p)"
+     ]
+    }
+   }
+  }
+ },
+ "nested": {
+  "note": "top\n\n> - a\n>   - b\n\nend\n",
+  "cursor": {
+   "line": 3,
+   "ch": 7
+  },
+  "written": "top\n\n> - a\n>   - b\n>     ```ds-ct\n>     name: Health\n>     current_value: 10\n>     max_value: 20\n>     min_value: 0\n>     ```\n\nend\n",
+  "cursorAfter": {
+   "ch": 6,
+   "line": 5
+  },
+  "m": {
+   "text": "top\n\n> - a\n>   - b\n>     ```ds-ct\n>     name: Health\n>     current_value: 10\n>     max_value: 20\n>     min_value: 0\n>     ```\n\nend\n",
+   "lp": {
+    "roots": {
+     "errors": [],
+     "roots": []
+    },
+    "dom": {
+     "lines": [
+      {
+       "cls": "cm-active",
+       "t": "top"
+      },
+      {
+       "cls": "",
+       "t": ""
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": "> - a"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">   - b"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">     ```ds-ct"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">     name: Health"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">     current_value: 10"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">     max_value: 20"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">     min_value: 0"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">     ```"
+      },
+      {
+       "cls": "",
+       "t": ""
+      },
+      {
+       "cls": "",
+       "t": "end"
+      },
+      {
+       "cls": "",
+       "t": ""
+      }
+     ],
+     "widgets": []
+    }
+   },
+   "rv": {
+    "roots": {
+     "errors": [],
+     "roots": [
+      "counter"
+     ]
+    },
+    "dom": {
+     "dseRoots": [
+      {
+       "el": "counter",
+       "err": false,
+       "inCallout": false,
+       "inLi": true,
+       "inQuote": true,
+       "liText": "b\nHealth"
+      }
+     ],
+     "pres": [],
+     "skeleton": [
+      "div(div(div(div(svg(path))) div(div(span(svg(path path)) span))))",
+      "div(p)",
+      "div(blockquote(ul(li(span span(svg(path)) ul(li(span div(div[dse=counter])))))))",
+      "div(p)"
+     ]
+    }
+   }
+  }
+ },
+ "numbered": {
+  "note": "top\n\n> 1. item\n\nend\n",
+  "cursor": {
+   "line": 2,
+   "ch": 9
+  },
+  "written": "top\n\n> 1. item\n>    ```ds-ct\n>    name: Health\n>    current_value: 10\n>    max_value: 20\n>    min_value: 0\n>    ```\n\nend\n",
+  "cursorAfter": {
+   "ch": 5,
+   "line": 4
+  },
+  "m": {
+   "text": "top\n\n> 1. item\n>    ```ds-ct\n>    name: Health\n>    current_value: 10\n>    max_value: 20\n>    min_value: 0\n>    ```\n\nend\n",
+   "lp": {
+    "roots": {
+     "errors": [],
+     "roots": []
+    },
+    "dom": {
+     "lines": [
+      {
+       "cls": "cm-active",
+       "t": "top"
+      },
+      {
+       "cls": "",
+       "t": ""
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": "> 1. item"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">    ```ds-ct"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">    name: Health"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">    current_value: 10"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">    max_value: 20"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">    min_value: 0"
+      },
+      {
+       "cls": "HyperMD-quote HyperMD-quote-1",
+       "t": ">    ```"
+      },
+      {
+       "cls": "",
+       "t": ""
+      },
+      {
+       "cls": "",
+       "t": "end"
+      },
+      {
+       "cls": "",
+       "t": ""
+      }
+     ],
+     "widgets": []
+    }
+   },
+   "rv": {
+    "roots": {
+     "errors": [],
+     "roots": [
+      "counter"
+     ]
+    },
+    "dom": {
+     "dseRoots": [
+      {
+       "el": "counter",
+       "err": false,
+       "inCallout": false,
+       "inLi": true,
+       "inQuote": true,
+       "liText": "item"
+      }
+     ],
+     "pres": [],
+     "skeleton": [
+      "div(div(div(div(svg(path))) div(div(span(svg(path path)) span))))",
+      "div(p)",
+      "div(blockquote(ol(li(div(div[dse=counter])))))",
+      "div(p)"
+     ]
+    }
+   }
+  }
+ }
+}

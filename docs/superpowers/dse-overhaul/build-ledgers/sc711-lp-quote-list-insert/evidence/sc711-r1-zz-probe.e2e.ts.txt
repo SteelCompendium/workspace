@@ -1,0 +1,182 @@
+// SCRATCH (SC-711 r1 survey worker, never committed): which fenced-block shapes real Obsidian 1.14.4 draws in Live Preview / Reading view
+// under `> - item`. Copied into e2e/specs/authoring/ for `--only=ZZS-..` runs, then deleted.
+import * as fs from 'node:fs';
+import { browser } from '@wdio/globals';
+import { drawn, openEditor, palette, toReading } from '../../driver/authoring';
+import { ev } from '../../driver/page';
+
+const S = '/tmp/claude-1000/-home-scott-code-steelCompendium-workspace/e255a3cd-5cdb-4dc4-83be-b58e80eb1057/scratchpad/sc711-r1-s7q4';
+const VIEW = 'app.workspace.getMostRecentLeaf().view';
+type Pos = { line: number; ch: number };
+const value = () => ev<string>(`${VIEW}.editor.getValue()`);
+const runCounter = () => palette('insert-counter', 'Insert Draw Steel: Counter');
+
+function save(tag: string, out: unknown): void {
+	fs.writeFileSync(`${S}/sc711-r1-probe-${tag}.json`, JSON.stringify(out, null, 1));
+}
+
+/** The counter block exactly as the insert writes it at the start of an empty, un-prefixed line (no trailing newline). */
+let RAW: string[] | null = null;
+async function rawBlock(): Promise<string[]> {
+	if (RAW) return RAW;
+	await openEditor('Authoring/zzs-raw.md', 'top\n\n\nend\n', 'live-preview', { line: 2, ch: 0 });
+	await runCounter();
+	const v = await value();
+	const body = v.slice('top\n\n'.length, v.length - '\nend\n'.length);
+	RAW = body.split('\n');
+	return RAW;
+}
+
+/** `lines` with `p` in front of each (a blank line gets `p` without its trailing whitespace). */
+const under = (p: string, lines: string[]): string => lines.map((l) => (l === '' ? p.replace(/[ \t]+$/, '') : p + l)).join('\n');
+
+/** What the active Live Preview editor shows: DSE roots, code-block widgets, and every line's text + classes. */
+async function lpInfo(): Promise<unknown> {
+	const roots = await drawn('live-preview');
+	const dom = await ev(`(() => {
+		const c = document.querySelector('.workspace-leaf.mod-active .markdown-source-view.is-live-preview .cm-content');
+		if (!c) return { error: 'no LP cm-content' };
+		const widgets = Array.from(c.querySelectorAll('.cm-preview-code-block, .cm-embed-block, .cm-callout')).filter((w) => !w.parentElement.closest('.cm-preview-code-block, .cm-embed-block, .cm-callout')).map((w) => ({ cls: w.className, lang: Array.from(w.querySelectorAll('[class*="block-language-"]')).map((b) => b.className).join(' | '), hasDse: !!w.querySelector('[data-dse-element]'), pre: !!w.querySelector('pre'), li: !!w.querySelector('li') }));
+		const lines = Array.from(c.querySelectorAll(':scope > .cm-line')).map((l) => ({ t: l.textContent, cls: l.className.replace(/\\bcm-line\\b/, '').trim() }));
+		return { widgets, lines };
+	})()`);
+	return { roots, dom };
+}
+
+/** What Reading view shows: DSE roots / <pre> blocks and where each sits (in an <li>? in a <blockquote>? in a callout?), plus a tag skeleton. */
+async function rvInfo(): Promise<unknown> {
+	const roots = await drawn('reading');
+	const dom = await ev(`(() => {
+		const r = document.querySelector('.workspace-leaf.mod-active .markdown-reading-view');
+		if (!r) return { error: 'no reading view' };
+		const where = (el) => { const li = el.closest('li'); return { inLi: !!li, liText: li ? (li.firstChild && li.firstChild.nodeType === 3 ? li.firstChild.textContent.trim() : (li.textContent || '').trim().slice(0, 20)) : null, inQuote: !!el.closest('blockquote'), inCallout: !!el.closest('.callout') }; };
+		const dseRoots = Array.from(r.querySelectorAll('[data-dse-element]')).filter((x) => !x.parentElement.closest('[data-dse-element]')).map((x) => ({ el: x.getAttribute('data-dse-element'), err: x.hasAttribute('data-dse-error-stage'), ...where(x) }));
+		const pres = Array.from(r.querySelectorAll('pre')).map((p) => ({ code: (p.querySelector('code') || p).className, first: (p.textContent || '').split('\\n')[0].slice(0, 30), ...where(p) }));
+		const skel = (el, d) => { if (d > 7) return '..'; const kids = Array.from(el.children).filter((k) => !k.classList.contains('mod-header') && !k.classList.contains('mod-footer')); const name = el.tagName.toLowerCase() + (el.hasAttribute('data-dse-element') ? '[dse=' + el.getAttribute('data-dse-element') + ']' : '') + (el.classList.contains('callout') ? '.callout' : ''); if (el.hasAttribute('data-dse-element') || el.tagName === 'PRE') return name; const inner = kids.map((k) => skel(k, d + 1)).filter((s) => s !== 'div' && s !== 'div()').join(' '); return inner ? name + '(' + inner + ')' : name; };
+		const secs = Array.from(r.querySelectorAll('.markdown-preview-section > div')).map((s) => skel(s, 0)).filter((s) => s !== 'div');
+		return { dseRoots, pres, skeleton: secs };
+	})()`);
+	return { roots, dom };
+}
+
+async function measure(rel: string, text: string, expectDse: boolean, shot?: string): Promise<unknown> {
+	await openEditor(rel, text, 'live-preview', { line: 0, ch: 0 });
+	if (expectDse) {
+		try {
+			await browser.waitUntil(async () => (await drawn('live-preview')).roots.length > 0, { timeout: 3500, interval: 100 });
+		} catch {
+			/* not drawn: recorded */
+		}
+	} else await browser.pause(800);
+	await browser.pause(300);
+	const lp = await lpInfo();
+	if (shot) await browser.saveScreenshot(`${S}/sc711-r1-${shot}-lp.png`);
+	await toReading(rel);
+	await browser.pause(400);
+	const rv = await rvInfo();
+	if (shot) await browser.saveScreenshot(`${S}/sc711-r1-${shot}-rv.png`);
+	return { text, lp, rv };
+}
+
+async function insertAt(rel: string, note: string, cursor: Pos, shot?: string): Promise<unknown> {
+	await openEditor(rel, note, 'live-preview', cursor);
+	await runCounter();
+	const v = await value();
+	const sel = await ev(`${VIEW}.editor.getCursor()`);
+	// the measurement of what that text draws, from a fresh open (cursor on line 0)
+	const m = await measure(rel.replace('.md', '-m.md'), v, true, shot);
+	return { note, cursor, written: v, cursorAfter: sel, m };
+}
+
+const TOP = 'top\n\n';
+const END = '\n\nend\n';
+
+describe('SC-711 r1 survey probe', () => {
+	it('[ZZS-01] the bytes the counter insert writes at `> - item|`, `> - a / >   - b|`, `> 1. item|`, and what they draw', async () => {
+		const out: Record<string, unknown> = {};
+		out.raw = await rawBlock();
+		save('01', out);
+		out.single = await insertAt('Authoring/zzs-ins-single.md', TOP + '> - item' + END, { line: 2, ch: 8 }, 's1-insert');
+		save('01', out);
+		out.nested = await insertAt('Authoring/zzs-ins-nested.md', TOP + '> - a\n>   - b' + END, { line: 3, ch: 7 });
+		save('01', out);
+		out.numbered = await insertAt('Authoring/zzs-ins-numbered.md', TOP + '> 1. item' + END, { line: 2, ch: 9 });
+		save('01', out);
+	});
+
+	const D: [string, (B: string[]) => string, string?][] = [
+		['S2-list-col-3sp', (B) => '> - item\n' + under('>   ', B), 's2'],
+		['S2b-under-col-2sp', (B) => '> - item\n' + under('>  ', B)],
+		['S3-blank-then-list-col', (B) => '> - item\n>\n' + under('>   ', B), 's3'],
+		['S4a-4sp-after-marker-space', (B) => '> - item\n' + under('>     ', B)],
+		['S4b-3sp-after-marker-space', (B) => '> - item\n' + under('>    ', B)],
+		['S4c-gt-tab', (B) => '> - item\n' + under('>\t', B)],
+		['S4d-gt-space-tab', (B) => '> - item\n' + under('> \t', B)],
+		['S5-quote-level-blank', (B) => '> - item\n>\n' + under('> ', B), 's5'],
+		['S5b-quote-level-noblank', (B) => '> - item\n' + under('> ', B)],
+		['S6-plain-list', (B) => '- item\n' + under('  ', B), 's6'],
+		['S6b-plain-list-tab', (B) => '- item\n' + under('\t', B)],
+		['S7-callout-list', (B) => '> [!note]\n> - item\n' + under('>   ', B), 's7'],
+		['S8-plain-quote', (B) => under('> ', B)],
+		['S8b-quote-text-then-fence', (B) => '> quote\n' + under('> ', B)],
+		['S9-nested-list-in-quote', (B) => '> - a\n>   - b\n' + under('>     ', B)],
+		['S10-numbered-in-quote', (B) => '> 1. item\n' + under('>    ', B)],
+		['S11-quote-inside-list', (B) => '- item\n' + under('  > ', B)],
+		['S12-nested-quote-list', (B) => '> > - item\n' + under('> >   ', B)],
+		['S13-list-text-cont-then-fence', (B) => '> - item\n>   more\n' + under('>   ', B)],
+		['S14-star-bullet', (B) => '> * item\n' + under('>   ', B)],
+		['S15-callout-list-blank', (B) => '> [!note]\n> - item\n>\n' + under('>   ', B)],
+		['S16-after-quote-blank', (B) => '> - item\n\n' + B.join('\n'), 's16'],
+		['S17-after-quote-noblank', (B) => '> - item\n' + B.join('\n')],
+	];
+	const J: [string, (B: string[]) => string, string?][] = [
+		['S2-js', (B) => '> - item\n' + under('>   ', B), 's2-js'],
+		['S3-js', (B) => '> - item\n>\n' + under('>   ', B)],
+		['S4a-js', (B) => '> - item\n' + under('>     ', B)],
+		['S5-js', (B) => '> - item\n>\n' + under('> ', B)],
+		['S5b-js', (B) => '> - item\n' + under('> ', B)],
+		['S6-js', (B) => '- item\n' + under('  ', B), 's6-js'],
+		['S7-js', (B) => '> [!note]\n> - item\n' + under('>   ', B)],
+		['S8-js', (B) => under('> ', B), 's8-js'],
+		['S11-js', (B) => '- item\n' + under('  > ', B)],
+	];
+	const merge = (tag: string, key: string, v: unknown) => {
+		const f = `${S}/sc711-r1-probe-${tag}.json`;
+		let o: Record<string, unknown> = {};
+		try { o = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { /* new */ }
+		o[key] = v;
+		fs.writeFileSync(f, JSON.stringify(o, null, 1));
+	};
+	it('[ZZS-D00] ds-ct ' + D[0][0], async () => { const B = await rawBlock(); merge('ds', D[0][0], await measure('Authoring/zzs-ds-0.md', TOP + D[0][1](B) + END, true, D[0][2])); });
+	it('[ZZS-D01] ds-ct ' + D[1][0], async () => { const B = await rawBlock(); merge('ds', D[1][0], await measure('Authoring/zzs-ds-1.md', TOP + D[1][1](B) + END, true, D[1][2])); });
+	it('[ZZS-D02] ds-ct ' + D[2][0], async () => { const B = await rawBlock(); merge('ds', D[2][0], await measure('Authoring/zzs-ds-2.md', TOP + D[2][1](B) + END, true, D[2][2])); });
+	it('[ZZS-D03] ds-ct ' + D[3][0], async () => { const B = await rawBlock(); merge('ds', D[3][0], await measure('Authoring/zzs-ds-3.md', TOP + D[3][1](B) + END, true, D[3][2])); });
+	it('[ZZS-D04] ds-ct ' + D[4][0], async () => { const B = await rawBlock(); merge('ds', D[4][0], await measure('Authoring/zzs-ds-4.md', TOP + D[4][1](B) + END, true, D[4][2])); });
+	it('[ZZS-D05] ds-ct ' + D[5][0], async () => { const B = await rawBlock(); merge('ds', D[5][0], await measure('Authoring/zzs-ds-5.md', TOP + D[5][1](B) + END, true, D[5][2])); });
+	it('[ZZS-D06] ds-ct ' + D[6][0], async () => { const B = await rawBlock(); merge('ds', D[6][0], await measure('Authoring/zzs-ds-6.md', TOP + D[6][1](B) + END, true, D[6][2])); });
+	it('[ZZS-D07] ds-ct ' + D[7][0], async () => { const B = await rawBlock(); merge('ds', D[7][0], await measure('Authoring/zzs-ds-7.md', TOP + D[7][1](B) + END, true, D[7][2])); });
+	it('[ZZS-D08] ds-ct ' + D[8][0], async () => { const B = await rawBlock(); merge('ds', D[8][0], await measure('Authoring/zzs-ds-8.md', TOP + D[8][1](B) + END, true, D[8][2])); });
+	it('[ZZS-D09] ds-ct ' + D[9][0], async () => { const B = await rawBlock(); merge('ds', D[9][0], await measure('Authoring/zzs-ds-9.md', TOP + D[9][1](B) + END, true, D[9][2])); });
+	it('[ZZS-D10] ds-ct ' + D[10][0], async () => { const B = await rawBlock(); merge('ds', D[10][0], await measure('Authoring/zzs-ds-10.md', TOP + D[10][1](B) + END, true, D[10][2])); });
+	it('[ZZS-D11] ds-ct ' + D[11][0], async () => { const B = await rawBlock(); merge('ds', D[11][0], await measure('Authoring/zzs-ds-11.md', TOP + D[11][1](B) + END, true, D[11][2])); });
+	it('[ZZS-D12] ds-ct ' + D[12][0], async () => { const B = await rawBlock(); merge('ds', D[12][0], await measure('Authoring/zzs-ds-12.md', TOP + D[12][1](B) + END, true, D[12][2])); });
+	it('[ZZS-D13] ds-ct ' + D[13][0], async () => { const B = await rawBlock(); merge('ds', D[13][0], await measure('Authoring/zzs-ds-13.md', TOP + D[13][1](B) + END, true, D[13][2])); });
+	it('[ZZS-D14] ds-ct ' + D[14][0], async () => { const B = await rawBlock(); merge('ds', D[14][0], await measure('Authoring/zzs-ds-14.md', TOP + D[14][1](B) + END, true, D[14][2])); });
+	it('[ZZS-D15] ds-ct ' + D[15][0], async () => { const B = await rawBlock(); merge('ds', D[15][0], await measure('Authoring/zzs-ds-15.md', TOP + D[15][1](B) + END, true, D[15][2])); });
+	it('[ZZS-D16] ds-ct ' + D[16][0], async () => { const B = await rawBlock(); merge('ds', D[16][0], await measure('Authoring/zzs-ds-16.md', TOP + D[16][1](B) + END, true, D[16][2])); });
+	it('[ZZS-D17] ds-ct ' + D[17][0], async () => { const B = await rawBlock(); merge('ds', D[17][0], await measure('Authoring/zzs-ds-17.md', TOP + D[17][1](B) + END, true, D[17][2])); });
+	it('[ZZS-D18] ds-ct ' + D[18][0], async () => { const B = await rawBlock(); merge('ds', D[18][0], await measure('Authoring/zzs-ds-18.md', TOP + D[18][1](B) + END, true, D[18][2])); });
+	it('[ZZS-D19] ds-ct ' + D[19][0], async () => { const B = await rawBlock(); merge('ds', D[19][0], await measure('Authoring/zzs-ds-19.md', TOP + D[19][1](B) + END, true, D[19][2])); });
+	it('[ZZS-D20] ds-ct ' + D[20][0], async () => { const B = await rawBlock(); merge('ds', D[20][0], await measure('Authoring/zzs-ds-20.md', TOP + D[20][1](B) + END, true, D[20][2])); });
+	it('[ZZS-D21] ds-ct ' + D[21][0], async () => { const B = await rawBlock(); merge('ds', D[21][0], await measure('Authoring/zzs-ds-21.md', TOP + D[21][1](B) + END, true, D[21][2])); });
+	it('[ZZS-D22] ds-ct ' + D[22][0], async () => { const B = await rawBlock(); merge('ds', D[22][0], await measure('Authoring/zzs-ds-22.md', TOP + D[22][1](B) + END, true, D[22][2])); });
+	it('[ZZS-J00] js ' + J[0][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[0][0], await measure('Authoring/zzs-js-0.md', TOP + J[0][1](B) + END, false, J[0][2])); });
+	it('[ZZS-J01] js ' + J[1][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[1][0], await measure('Authoring/zzs-js-1.md', TOP + J[1][1](B) + END, false, J[1][2])); });
+	it('[ZZS-J02] js ' + J[2][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[2][0], await measure('Authoring/zzs-js-2.md', TOP + J[2][1](B) + END, false, J[2][2])); });
+	it('[ZZS-J03] js ' + J[3][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[3][0], await measure('Authoring/zzs-js-3.md', TOP + J[3][1](B) + END, false, J[3][2])); });
+	it('[ZZS-J04] js ' + J[4][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[4][0], await measure('Authoring/zzs-js-4.md', TOP + J[4][1](B) + END, false, J[4][2])); });
+	it('[ZZS-J05] js ' + J[5][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[5][0], await measure('Authoring/zzs-js-5.md', TOP + J[5][1](B) + END, false, J[5][2])); });
+	it('[ZZS-J06] js ' + J[6][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[6][0], await measure('Authoring/zzs-js-6.md', TOP + J[6][1](B) + END, false, J[6][2])); });
+	it('[ZZS-J07] js ' + J[7][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[7][0], await measure('Authoring/zzs-js-7.md', TOP + J[7][1](B) + END, false, J[7][2])); });
+	it('[ZZS-J08] js ' + J[8][0], async () => { const B = (await rawBlock()).slice(); B[0] = B[0].replace(/ds-ct|ds-counter/, 'js'); merge('js', J[8][0], await measure('Authoring/zzs-js-8.md', TOP + J[8][1](B) + END, false, J[8][2])); });
+});
