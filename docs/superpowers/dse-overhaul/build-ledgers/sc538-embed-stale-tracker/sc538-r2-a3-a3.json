@@ -1,0 +1,327 @@
+{
+ "info": {
+  "version": "1.15.1",
+  "apiVersion": null,
+  "electron": "21.4.1",
+  "chrome": "106.0.5249.199",
+  "getVersion": null,
+  "plugin": false,
+  "enabled": [],
+  "dseRoots": 0,
+  "restricted": true
+ },
+ "rows": [
+  {
+   "variant": "disk-lp",
+   "rep": 0,
+   "pre": "Hello",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 0,
+     "v": "Hello world"
+    }
+   ],
+   "afterEdit": "Hello world",
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 1,
+     "v": "Hello"
+    }
+   ],
+   "disk": "Hello",
+   "modifies": 2,
+   "shown": "Hello world",
+   "stale": true,
+   "shownLater": "Hello world",
+   "reopened": "Hello"
+  },
+  {
+   "variant": "disk-lp",
+   "rep": 1,
+   "pre": "Hello",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 0,
+     "v": "Hello world"
+    }
+   ],
+   "afterEdit": "Hello world",
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 0,
+     "v": "Hello"
+    }
+   ],
+   "disk": "Hello",
+   "modifies": 2,
+   "shown": "Hello world",
+   "stale": true,
+   "shownLater": "Hello world",
+   "reopened": "Hello"
+  },
+  {
+   "variant": "disk-lp",
+   "rep": 2,
+   "pre": "Hello",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 0,
+     "v": "Hello world"
+    }
+   ],
+   "afterEdit": "Hello world",
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 0,
+     "v": "Hello"
+    }
+   ],
+   "disk": "Hello",
+   "modifies": 2,
+   "shown": "Hello world",
+   "stale": true,
+   "shownLater": "Hello world",
+   "reopened": "Hello"
+  },
+  {
+   "variant": "ctl-reading",
+   "rep": 0,
+   "pre": "Hello",
+   "cursor": "{\"line\":0,\"ch\":5}",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 2013,
+     "v": "Hello world"
+    }
+   ],
+   "editorAfterType": "Hello world",
+   "afterEdit": "Hello world",
+   "undoPresses": 0,
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 2054,
+     "v": "Hello there"
+    }
+   ],
+   "editorAfterUndo": "Hello there",
+   "disk": "Hello there",
+   "modifies": 2,
+   "shown": "Hello there",
+   "stale": false,
+   "shownLater": "Hello there",
+   "reopened": "Hello there"
+  },
+  {
+   "variant": "ctl-reading",
+   "rep": 1,
+   "pre": "Hello",
+   "cursor": "{\"line\":0,\"ch\":5}",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 2009,
+     "v": "Hello world"
+    }
+   ],
+   "editorAfterType": "Hello world",
+   "afterEdit": "Hello world",
+   "undoPresses": 0,
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 2051,
+     "v": "Hello there"
+    }
+   ],
+   "editorAfterUndo": "Hello there",
+   "disk": "Hello there",
+   "modifies": 2,
+   "shown": "Hello there",
+   "stale": false,
+   "shownLater": "Hello there",
+   "reopened": "Hello there"
+  },
+  {
+   "variant": "ctl-reading",
+   "rep": 2,
+   "pre": "Hello",
+   "cursor": "{\"line\":0,\"ch\":5}",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 2007,
+     "v": "Hello world"
+    }
+   ],
+   "editorAfterType": "Hello world",
+   "afterEdit": "Hello world",
+   "undoPresses": 0,
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 2048,
+     "v": "Hello there"
+    }
+   ],
+   "editorAfterUndo": "Hello there",
+   "disk": "Hello there",
+   "modifies": 2,
+   "shown": "Hello there",
+   "stale": false,
+   "shownLater": "Hello there",
+   "reopened": "Hello there"
+  },
+  {
+   "variant": "ctl-lp",
+   "rep": 0,
+   "pre": "Hello",
+   "cursor": "{\"line\":0,\"ch\":5}",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 2009,
+     "v": "Hello world"
+    }
+   ],
+   "editorAfterType": "Hello world",
+   "afterEdit": "Hello world",
+   "undoPresses": 0,
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 2049,
+     "v": "Hello there"
+    }
+   ],
+   "editorAfterUndo": "Hello there",
+   "disk": "Hello there",
+   "modifies": 2,
+   "shown": "Hello there",
+   "stale": false,
+   "shownLater": "Hello there",
+   "reopened": "Hello there"
+  },
+  {
+   "variant": "ctl-lp",
+   "rep": 1,
+   "pre": "Hello",
+   "cursor": "{\"line\":0,\"ch\":5}",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 2009,
+     "v": "Hello world"
+    }
+   ],
+   "editorAfterType": "Hello world",
+   "afterEdit": "Hello world",
+   "undoPresses": 0,
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 2052,
+     "v": "Hello there"
+    }
+   ],
+   "editorAfterUndo": "Hello there",
+   "disk": "Hello there",
+   "modifies": 2,
+   "shown": "Hello there",
+   "stale": false,
+   "shownLater": "Hello there",
+   "reopened": "Hello there"
+  },
+  {
+   "variant": "ctl-lp",
+   "rep": 2,
+   "pre": "Hello",
+   "cursor": "{\"line\":0,\"ch\":5}",
+   "step3": [
+    {
+     "at": 0,
+     "v": "Hello"
+    },
+    {
+     "at": 2009,
+     "v": "Hello world"
+    }
+   ],
+   "editorAfterType": "Hello world",
+   "afterEdit": "Hello world",
+   "undoPresses": 0,
+   "step4": [
+    {
+     "at": 0,
+     "v": "Hello world"
+    },
+    {
+     "at": 2050,
+     "v": "Hello there"
+    }
+   ],
+   "editorAfterUndo": "Hello there",
+   "disk": "Hello there",
+   "modifies": 2,
+   "shown": "Hello there",
+   "stale": false,
+   "shownLater": "Hello there",
+   "reopened": "Hello there"
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+// ===== SC-538 r2 PART B PROBE (scratch harness copy only; never in the tree): DSE tracker embedded in a session note =====
+const R2_OUT = process.env.S538_OUT ?? work;
+const R2_TAG = process.env.S538_VAR ?? 'x';
+const R2_REPS = Number(process.env.S538_REPS ?? 3);
+const R2_WT = '/home/scott/code/steelCompendium/worktrees/sc538-embed-stale-tracker/draw-steel-elements';
+const R2_B = 'R2/r2trk.md';
+const R2_A = 'R2/r2host.md';
+const R2_O = 'R2/r2other.md';
+Object.assign(FIXTURES, {
+	[R2_B]: `# r2trk\n\nS-TOP\n\n${fence('ds-initiative', ['heroes:', ...['Alice', 'Bob', 'Cara', 'Dan'].map((n) => (process.env.S538_FIX === 'quoted' ? HERO(n) : [`  - name: ${n}`, '    max_stamina: 30'])).flat(), 'enemy_groups: []', 'malice:', '  value: 1'])}\n\nS-BOTTOM\n`,
+	[R2_A]: '# r2host\n\nPrep prose before the embed.\n\n![[r2trk]]\n\nRecap prose after the embed.\n',
+	[R2_O]: '# other\n',
+});
+function r2Write(id, data) {
+	fs.mkdirSync(R2_OUT, { recursive: true });
+	fs.writeFileSync(path.join(R2_OUT, `sc538-r2-${R2_TAG}-${id}.json`), JSON.stringify(data, null, 1));
+}
+const R2_INSTALL = `(() => {
+  if (window.__r2) return true;
+  const S = window.__r2 = {};
+  const num = (s) => { const m = String(s == null ? '' : s).match(/-?\\d+/); return m ? Number(m[0]) : null; };
+  S.sumCard = (root) => {
+    if (!root) return null;
+    const t = root.querySelector('.dse-init__title-text');
+    const title = t ? t.textContent.trim() : null;
+    return {
+      title: title === 'Untitled encounter' ? '' : title,
+      round: num(root.querySelector('.dse-init__round-value') && root.querySelector('.dse-init__round-value').textContent),
+      malice: num(root.querySelector('.dse-init__malice-num') && root.querySelector('.dse-init__malice-num').textContent),
+      heroes: Array.from(root.querySelectorAll('.dse-init__group--heroes .dse-init__row')).map((r) => ({
+        name: r.querySelector('.dse-init__name') ? r.querySelector('.dse-init__name').textContent : null,
+        stam: num(r.querySelector('.dse-init__stamina') && r.querySelector('.dse-init__stamina').textContent),
+        conds: r.querySelectorAll('.dse-init__conditions .dse-cond:not(.dse-cond--add), .dse-init__conditions .condition-icon').length,
+        turn: !!r.querySelector('button.dse-init__portrait-toggle[aria-pressed="true"]'),
+        acts: r.querySelectorAll('button.dse-init__action-toggle[aria-pressed="true"]').length,
+        raw: (r.querySelector('.dse-init__stamina') ? r.querySelector('.dse-init__stamina').textContent : null) + ' | ' + (r.querySelector('.dse-stamina__cnums') ? r.querySelector('.dse-stamina__cnums').textContent : null),
+      })),
+    };
+  };
+  return true;
+})()`;
+
+SCENARIOS.push({
+	id: 'R2B',
+	async run(t) {
+		const YAML = (await import('node:module')).createRequire(R2_WT + '/package.json')('yaml');
+		const flow = process.env.S538_FLOW ?? 'b1';
+		const pairs = (process.env.S538_PAIRS ?? 'dmg,cond,turn').split(',');
+		const aModes = (process.env.S538_AMODES ?? 'reading,lp').split(',');
+		const bPanes = (process.env.S538_BPANES ?? 'reading,lp').split(',');
+		const prefs = `app.plugins.plugins['draw-steel-elements'].frameworkV2.services.prefs`;
+		const info = await t.ev(`({ version: require('electron').ipcRenderer.sendSync('version'), plugin: !!app.plugins.plugins['draw-steel-elements'] })`);
+		console.log('R2B info ' + JSON.stringify(info) + ' fixture ' + (process.env.S538_FIX ?? 'canon') + ' data ' + (process.env.S538_DATA ?? '{}') + ' flow ' + flow);
+		await t.ev(R2_INSTALL);
+		await t.ev(`(() => { if (!document.getElementById('r2-notice')) { const st = document.createElement('style'); st.id = 'r2-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } window.__r2A = app.workspace.getMostRecentLeaf(); return true; })()`);
+		if (flow === 'b4') await t.ev(`${prefs}.set('authoringControls', true)`);
+
+		// ---- small helpers
+		const diskSum = (txt) => {
+			const m = txt.match(/```ds-initiative\n([\s\S]*?)\n```/);
+			if (!m) return { err: 'no fence' };
+			const d = YAML.parse(m[1]);
+			return { title: d.name ?? '', round: d.round ?? 1, malice: d.malice?.value ?? null, heroes: (d.heroes || []).map((h) => ({ name: h.name, stam: h.current_stamina ?? h.max_stamina, conds: (h.conditions || []).length, turn: !!h.has_taken_turn })) };
+		};
+		const isStale = (c, d) => !(c && d.heroes && c.title === d.title && c.round === d.round && c.malice === d.malice && c.heroes.length === d.heroes.length && c.heroes.every((h, i) => h.name === d.heroes[i].name && h.stam === d.heroes[i].stam && h.conds === d.heroes[i].conds && h.turn === d.heroes[i].turn));
+		const diffLines = (a, b) => {
+			const A = a.split('\n'), B = b.split('\n');
+			const sa = new Set(A), sb = new Set(B);
+			return { onlyStart: A.filter((l) => !sb.has(l)).slice(0, 12), onlyEnd: B.filter((l) => !sa.has(l)).slice(0, 12), lenStart: A.length, lenEnd: B.length };
+		};
+		const ctrl = async (key, code, vk) => { for (const type of ['keyDown', 'keyUp']) await t.cdp.call('Input.dispatchKeyEvent', { type, modifiers: 2, key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); };
+		const press = async (key, code, vk, extra = {}) => { await t.cdp.call('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, ...extra }); await t.cdp.call('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); };
+		const clickEl = async (expr, { hover = false } = {}) => {
+			const measure = () => t.ev(`(() => { const el = ${expr}; if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'center' }); const r = el.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; const h = document.elementFromPoint(x, y); return { x, y, w: r.width, h: r.height, hit: !!h && (h === el || el.contains(h)), hitDesc: h ? h.tagName + '.' + String(h.className).slice(0, 60) : null }; })()`);
+			let pt = await measure();
+			if (!pt || !(pt.w > 0)) throw new Error('no element to click: ' + expr.slice(-140));
+			await t.sleep(150);
+			pt = await measure();
+			if (!pt.hit) throw new Error('click target occluded by ' + pt.hitDesc + ': ' + expr.slice(-140));
+			const base = { x: pt.x, y: pt.y, button: 'left', clickCount: 1 };
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pt.x, y: pt.y });
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', buttons: 1, ...base });
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', buttons: 0, ...base });
+		};
+		// the chrome panel is click-through until the card is hovered: move onto the card first, then to the item in small steps
+		const chromeClick = async (root, itemSel) => {
+			const c = (expr) => t.ev(`(() => { const el = ${expr}; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+			const from = await c(`${root}.querySelector('.dse-init__row')`);
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: from.x, y: from.y });
+			await t.sleep(300);
+			const sel = `${root}.querySelector('.dse-chrome ${itemSel}')`;
+			await t.waitFor(`!!(${sel})`, 'chrome item present: ' + itemSel, 5000);
+			const to = await c(sel);
+			for (let i = 1; i <= 8; i++) await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: from.x + ((to.x - from.x) * i) / 8, y: from.y + ((to.y - from.y) * i) / 8 });
+			await t.waitFor(`getComputedStyle((${sel}).closest('.dse-chrome')).pointerEvents === 'auto'`, 'chrome revealed by hover', 5000);
+			await clickEl(sel);
+		};
+		const typeInto = async (expr, text) => { await clickEl(expr); await t.sleep(100); await ctrl('a', 'KeyA', 65); await t.cdp.call('Input.insertText', { text }); };
+		const row = (root, i) => `${root}.querySelectorAll('.dse-init__group--heroes .dse-init__row')[${i}]`;
+		const MODAL = `document.querySelector('.modal-container')`;
+		const modalClosed = () => t.waitFor(`!document.querySelector('.modal-container .dse-modal')`, 'modal closed', 6000);
+
+		// ---- tracker actions (every click is a real CDP mouse event; typing is real insertText)
+		const act = {
+			async stamina(root, i, kind, n) {
+				await clickEl(`${row(root, i)}.querySelector('[data-dse-control="init.hero.bar"]')`);
+				await t.waitFor(`!!document.querySelector('.modal-container .dse-sedit__apply-input')`, 'stamina modal', 8000);
+				if (kind !== 'sedit.full-heal') await typeInto(`document.querySelector('.modal-container .dse-sedit__apply-input')`, String(n));
+				await clickEl(`document.querySelector('.modal-container [data-dse-control="${kind}"]')`);
+				await t.waitFor(`(() => { const b = document.querySelector('.modal-container [data-dse-control="sedit.apply"]'); return !!b && !b.disabled; })()`, 'Apply enabled', 5000);
+				await clickEl(`document.querySelector('.modal-container [data-dse-control="sedit.apply"]')`);
+				await modalClosed();
+			},
+			async condAdd(root, i) {
+				await clickEl(`${row(root, i)}.querySelector('[data-dse-control="init.cond.add"]')`);
+				await t.waitFor(`!!document.querySelector('.dse-condal-modal')`, 'conditions modal', 8000);
+				await clickEl(`document.querySelector('.dse-condal-modal .dse-condal__add')`);
+				await t.waitFor(`!!document.querySelector('.dse-condal-modal .dse-condal__menu-item')`, 'condition menu', 5000);
+				await clickEl(`document.querySelector('.dse-condal-modal .dse-condal__menu-item')`);
+				await t.sleep(600);
+				// with view adoption off the write redraws the card and the modal goes with it: Done is then already gone
+				if (await t.ev(`!!document.querySelector('.dse-condal-modal .dse-modal__footer button')`)) await clickEl(`document.querySelector('.dse-condal-modal .dse-modal__footer button')`);
+				await modalClosed();
+			},
+			async condRemove(root, i) {
+				await clickEl(`${row(root, i)}.querySelector('.dse-init__conditions .dse-cond:not(.dse-cond--add), .dse-init__conditions .condition-icon')`);
+			},
+			turn: (root, i) => clickEl(`${row(root, i)}.querySelector('button.dse-init__portrait-toggle')`),
+			action: (root, i) => clickEl(`${row(root, i)}.querySelector('button.dse-init__action-toggle[data-slot="main"]')`),
+			malice: (root, dir) => clickEl(`${root}.querySelector('button[aria-label="${dir} Malice"]')`),
+			advance: (root) => clickEl(`${root}.querySelector('.dse-init__round-advance')`),
+			async title(root, text) {
+				await clickEl(`${root}.querySelector('.dse-init__title-text')`);
+				await t.waitFor(`!!(${root}).querySelector('.dse-init__title-input')`, 'title input', 4000);
+				await t.sleep(150);
+				await ctrl('a', 'KeyA', 65);
+				if (text === '') await press('Backspace', 'Backspace', 8, { commands: ['deleteBackward'] });
+				else await t.cdp.call('Input.insertText', { text });
+				await press('Enter', 'Enter', 13, { text: '\r' });
+			},
+			resetTurns: (root) => chromeClick(root, '[data-dse-chrome-item="initiative-reset-turns"]'),
+			async resetEnc(root) {
+				await chromeClick(root, '[data-dse-chrome-item="initiative-reset-encounter"]');
+				await t.waitFor(`!!document.querySelector('.modal-container .dse-modal')`, 'reset modal', 5000);
+				await clickEl(`document.querySelector('.modal-container button[aria-label="Yes, Reset"]')`);
+				await modalClosed();
+			},
+		};
+		// a pair = [name, fn(root)] x 2 ; the second returns the card toward the bytes the embed first loaded
+		const PAIRS = {
+			dmg: [['damage Alice 5 (modal Damage+Apply)', (r) => act.stamina(r, 0, 'sedit.damage', 5)], ['heal Alice 5 (modal Healing+Apply)', (r) => act.stamina(r, 0, 'sedit.healing', 5)]],
+			dmgfull: [['damage Alice 5', (r) => act.stamina(r, 0, 'sedit.damage', 5)], ['Full Heal Alice', (r) => act.stamina(r, 0, 'sedit.full-heal')]],
+			cond: [['add condition to Bob', (r) => act.condAdd(r, 1)], ['remove it', (r) => act.condRemove(r, 1)]],
+			turn: [['mark Cara turn taken', (r) => act.turn(r, 2)], ['unmark it', (r) => act.turn(r, 2)]],
+			action: [['toggle Alice Main action on', (r) => act.action(r, 0)], ['toggle it off', (r) => act.action(r, 0)]],
+			malice: [['Malice +1', (r) => act.malice(r, 'Increase')], ['Malice -1', (r) => act.malice(r, 'Decrease')]],
+			title: [['rename encounter to Night', (r) => act.title(r, 'Night')], ['clear the name', (r) => act.title(r, '')]],
+			resetturns: [['mark Cara turn taken', (r) => act.turn(r, 2)], ['Reset turns (this round)', (r) => act.resetTurns(r)]],
+			resetenc: [['damage Alice 5', (r) => act.stamina(r, 0, 'sedit.damage', 5)], ['Reset encounter state (+confirm)', (r) => act.resetEnc(r)]],
+			advance: [['Advance round', (r) => act.advance(r)]],
+		};
+
+		// ---- roots
+		const surf = (leafVar, mode) => `${leafVar}.view.${mode === 'lp' ? 'editor.cm.contentDOM' : 'previewMode.containerEl'}`;
+		const rootA = (aMode) => `(${surf('window.__r2A', aMode)}.querySelector('.internal-embed ${TRACKER}'))`;
+		const rootB = (bMode) => `(${surf('window.__r2B', bMode)}.querySelector('${TRACKER}'))`;
+		const setLeaf = async (leafVar, rel, mode) => {
+			const st = mode === 'lp' ? { mode: 'source', source: false } : mode === 'source' ? { mode: 'source', source: true } : { mode: 'preview' };
+			await t.ev(`(async () => { await ${leafVar}.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(rel)} }, ${JSON.stringify(st)}), active: true }); return true; })()`);
+			await t.waitFor(`((${leafVar}.view.file && ${leafVar}.view.file.path) === ${JSON.stringify(rel)})`, `${leafVar} shows ${rel}`);
+			await t.sleep(600);
+		};
+		const freshStart = async () => {
+			for (let i = 0; i < 3 && (await t.ev(`!!document.querySelector('.modal-container')`)); i++) { await t.key('Escape', 'Escape', 27); await t.sleep(400); }
+			await t.ev(`(() => { if (window.__r2B) { window.__r2B.detach(); window.__r2B = null; } return true; })()`);
+			await setLeaf('window.__r2A', R2_O, 'reading');
+			fs.writeFileSync(path.join(vault, R2_B), FIXTURES[R2_B]);
+			await t.sleep(1800);
+		};
+		const openA = async (aMode) => {
+			await setLeaf('window.__r2A', R2_A, aMode);
+			await t.waitFor(`!!${rootA(aMode)} && ${rootA(aMode)}.querySelectorAll('.dse-init__group--heroes .dse-init__row').length === 4`, 'embedded tracker drawn in A', 15000);
+			await t.sleep(900);
+		};
+		const openB = async (bMode) => {
+			await t.ev(`(async () => { const b = window.__r2B = app.workspace.getLeaf('split', 'vertical'); await b.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(R2_B)} }, ${JSON.stringify(bMode === 'lp' ? { mode: 'source', source: false } : bMode === 'source' ? { mode: 'source', source: true } : { mode: 'preview' })}), active: true }); return true; })()`);
+			if (bMode !== 'source') await t.waitFor(`!!${rootB(bMode)} && ${rootB(bMode)}.querySelectorAll('.dse-init__group--heroes .dse-init__row').length === 4`, 'tracker drawn in B pane', 15000);
+			await t.sleep(900);
+		};
+		const cardA = async (aMode) => { await t.ev(`(() => { const r = ${rootA(aMode)}; if (r) r.scrollIntoView({ block: 'center' }); return true; })()`); await t.sleep(500); return t.ev(`window.__r2.sumCard(${rootA(aMode)})`); };
+		const waitWrite = async (before, ms = 4000) => { for (let i = 0; i < ms / 100 && t.read(R2_B) === before; i++) await t.sleep(100); return t.read(R2_B) !== before; };
+
+		// the next real click in A's embedded card: Dan's turn toggle. Also: did the write carry the card's (possibly stale) model into the file?
+		const nextClick = async (md) => {
+			const m = await t.mark();
+			const before = t.read(R2_B);
+			const beforeSum = diskSum(before);
+			let cerr = null;
+			try { await clickEl(`${row(rootA(md), 3)}.querySelector('button.dse-init__portrait-toggle')`); } catch (e) { cerr = String((e && e.message) || e).slice(0, 200); }
+			const landed = await waitWrite(before, 3500);
+			await t.sleep(700);
+			const notices = await t.noticesSince(m);
+			const afterSum = diskSum(t.read(R2_B));
+			const exp = beforeSum.heroes ? { ...beforeSum, heroes: beforeSum.heroes.map((h, i) => (i === 3 ? { ...h, turn: !h.turn } : h)) } : null;
+			return { click: { landed, err: cerr, notices, exact: landed ? JSON.stringify(afterSum) === JSON.stringify(exp) : null, afterSum: landed ? afterSum : undefined }, refused: !landed && notices.some((x) => /changed on disk first/.test(x)) };
+		};
+
+		// ---- one measured run
+		const runOne = async (spec) => {
+			const { pair, aMode, bPane } = spec;
+			const r = { flow, ...spec, adoption: (process.env.S538_DATA ?? '{}'), fix: (process.env.S538_FIX ?? 'canon'), steps: [] };
+			try {
+				await freshStart();
+				await openA(aMode);
+				if (bPane) await openB(bPane);
+				const start = t.read(R2_B);
+				if (start !== FIXTURES[R2_B]) throw new Error('B does not hold the fixture bytes at the start');
+				r.startCard = await cardA(aMode);
+				const actorRoot = bPane && flow === 'b2' ? rootB(bPane) : rootA(aMode);
+				const stepList = PAIRS[pair] || [];
+				for (const [name, fn] of stepList) {
+					const m = await t.mark();
+					const before = t.read(R2_B);
+					let err = null;
+					try { await t.waitFor(`!!${actorRoot}`, 'actor tracker present', 8000); await fn(actorRoot); } catch (e) { err = String((e && e.message) || e).slice(0, 220); }
+					const landed = await waitWrite(before, 3500);
+					await t.sleep(1300);
+					const s = { name, landed, err, notices: await t.noticesSince(m) };
+					if (spec.rep === 0) s.diskAfter = t.read(R2_B);
+					r.steps.push(s);
+					if (err) break;
+				}
+				r.finalBytesEqualStart = t.read(R2_B) === start;
+				if (spec.rep === 0 || !r.finalBytesEqualStart) r.diff = diffLines(start, t.read(R2_B));
+				await t.sleep(1200);
+				r.cardA = await cardA(aMode);
+				r.disk = diskSum(t.read(R2_B));
+				r.stale = isStale(r.cardA, r.disk);
+				if (process.env.S538_TOGGLE === '1') {
+					// extra, BEFORE the measured click: switch A to the other view mode and back; does the card there match the file, and does a click land?
+					const other = aMode === 'lp' ? 'reading' : 'lp';
+					r.toggle = {};
+					for (const [k, md] of [['other', other], ['back', aMode]]) {
+						try {
+							await setLeaf('window.__r2A', R2_A, md);
+							await t.waitFor(`!!${rootA(md)}`, 'tracker after toggle', 10000);
+							await t.sleep(1200);
+							const c = await cardA(md);
+							const dn = diskSum(t.read(R2_B));
+							r.toggle[k] = { mode: md, stale: isStale(c, dn), card: c, disk: dn };
+							if (k === 'other') {
+								const m2 = await t.mark();
+								const b2 = t.read(R2_B);
+								let e2 = null;
+								try { await clickEl(`${row(rootA(md), 3)}.querySelector('button.dse-init__portrait-toggle')`); } catch (e) { e2 = String((e && e.message) || e).slice(0, 160); }
+								const l2 = await waitWrite(b2, 3500);
+								await t.sleep(700);
+								const n2 = await t.noticesSince(m2);
+								r.toggle[k].click = { landed: l2, err: e2, notices: n2, refused: !l2 && n2.some((x) => /changed on disk first/.test(x)) };
+							}
+						} catch (e) { r.toggle[k] = { mode: md, err: String((e && e.message) || e).slice(0, 160) }; }
+					}
+				}
+				// the next real click in A's embedded card: Dan's turn toggle
+				Object.assign(r, await nextClick(aMode));
+			} catch (e) {
+				r.error = String((e && e.message) || e).slice(0, 400);
+			}
+			return r;
+		};
+		const ck = (r) => (r.click.landed ? 'LANDED' + (r.click.exact === false ? '(WROTE A STATE THAT IS NOT disk+Dan-toggled)' : '') : r.refused ? 'REFUSED' : 'no-effect' + (r.click.err ? ' err ' + r.click.err : ''));
+		const fmt = (r) => r.error ? `${r.flow}/${r.pair}/A:${r.aMode}/B:${r.bPane || '-'}#${r.rep}: ERROR ${r.error}` : `${r.flow}/${r.pair}/A:${r.aMode}/B:${r.bPane || '-'}#${r.rep}: steps[${r.steps.map((s) => (s.landed ? 'L' : 'x') + (s.err ? '!' : '') + (s.notices.length ? '(' + s.notices.length + ' notice)' : '')).join(',')}] bytesReverted=${r.finalBytesEqualStart} STALE=${r.stale} click=${ck(r)}${r.toggle ? ' toggle:other(' + (r.toggle.other ? (r.toggle.other.err ? 'err' : 'stale=' + r.toggle.other.stale + ',click=' + (r.toggle.other.click ? (r.toggle.other.click.landed ? 'LANDED' : r.toggle.other.click.refused ? 'REFUSED' : 'no-effect') : '-')) : '-') + ') back(' + (r.toggle.back ? (r.toggle.back.err ? 'err' : 'stale=' + r.toggle.back.stale) : '-') + ')' : ''} ${r.stale ? 'card=' + JSON.stringify(r.cardA).slice(0, 220) : ''}`;
+
+		const rows = [];
+		const push = (r) => { rows.push(r); console.log('R2B row ' + fmt(r)); r2Write(process.env.S538_ID ?? 'R2B', { info, rows }); };
+
+		if (flow === 'b1') {
+			for (const aMode of aModes) for (const pair of pairs) for (let rep = 0; rep < R2_REPS; rep++) push(await runOne({ pair, aMode, bPane: null, rep }));
+		} else if (flow === 'b2') {
+			for (const aMode of aModes) for (const bPane of bPanes) for (const pair of pairs) for (let rep = 0; rep < R2_REPS; rep++) push(await runOne({ pair, aMode, bPane, rep }));
+		} else if (flow === 'b5') {
+			for (const aMode of aModes) for (const pair of pairs) for (let rep = 0; rep < R2_REPS; rep++) push(await runOne({ pair, aMode, bPane: null, rep }));
+		} else if (flow === 'b3') {
+			// edit B's source in a second pane with REAL typing, let autosave run, then REAL Ctrl+Z until B's bytes are the original again
+			for (const aMode of aModes) {
+				for (let rep = 0; rep < R2_REPS; rep++) {
+					const spec = { pair: 'type+undo', aMode, bPane: 'source', rep };
+					const r = { flow, ...spec, adoption: (process.env.S538_DATA ?? '{}'), fix: (process.env.S538_FIX ?? 'canon'), steps: [] };
+					try {
+						await freshStart();
+						await openA(aMode);
+						await openB('source');
+						const start = t.read(R2_B);
+						if (start !== FIXTURES[R2_B]) throw new Error('B does not hold the fixture bytes at the start');
+						await t.ev(`(() => { const l = window.__r2B; app.workspace.setActiveLeaf(l, { focus: true }); l.view.editor.focus(); const ed = l.view.editor; const i = ed.getValue().indexOf('name: Alice') + 'name: Alice'.length; if (i < 'name: Alice'.length) return false; ed.setCursor(ed.offsetToPos(i)); return true; })()`);
+						await t.waitFor(`(() => { const a = document.activeElement; return !!a && !!a.closest('.cm-content') && window.__r2B.view.containerEl.contains(a); })()`, 'focus in B editor', 8000);
+						await t.sleep(300);
+						await t.cdp.call('Input.insertText', { text: 'x' });
+						await t.sleep(3000);
+						r.afterTypeDisk = t.read(R2_B).includes('name: Alicex');
+						r.afterTypeCard = (await cardA(aMode)).heroes[0].name;
+						r.undoPresses = 0;
+						for (let i = 0; i < 6 && (await t.ev(`window.__r2B.view.editor.getValue()`)) !== start; i++) { await ctrl('z', 'KeyZ', 90); r.undoPresses++; await t.sleep(150); }
+						await t.sleep(3000);
+						r.finalBytesEqualStart = t.read(R2_B) === start;
+						r.cardA = await cardA(aMode);
+						r.disk = diskSum(t.read(R2_B));
+						r.stale = r.cardA.heroes[0].name !== r.disk.heroes[0].name;
+						Object.assign(r, await nextClick(aMode));
+					} catch (e) { r.error = String((e && e.message) || e).slice(0, 400); }
+					rows.push(r);
+					console.log('R2B row ' + (r.error ? `b3/A:${aMode}#${rep}: ERROR ${r.error}` : `b3/A:${aMode}#${rep}: typedSaved=${r.afterTypeDisk} cardShowedTyped=${r.afterTypeCard} undoPresses=${r.undoPresses} bytesReverted=${r.finalBytesEqualStart} cardName=${r.cardA.heroes[0].name} diskName=${r.disk.heroes[0].name} STALE=${r.stale} click=${ck(r)} ${JSON.stringify(r.click.notices)}`));
+					r2Write(process.env.S538_ID ?? 'R2B', { info, rows });
+				}
+			}
+		} else if (flow === 'b4') {
+			// the block edit form (raw YAML box + Save) in A's embed: change a value and Save, then change it back and Save
+			for (const aMode of aModes) {
+				for (let rep = 0; rep < R2_REPS; rep++) {
+					const spec = { pair: 'form edit+revert', aMode, bPane: null, rep };
+					const r = { flow, ...spec, adoption: (process.env.S538_DATA ?? '{}'), fix: (process.env.S538_FIX ?? 'canon'), steps: [] };
+					try {
+						await freshStart();
+						await openA(aMode);
+						const start = t.read(R2_B);
+						if (start !== FIXTURES[R2_B]) throw new Error('B does not hold the fixture bytes at the start');
+						const root = rootA(aMode);
+						let orig = null;
+						const openForm = async () => {
+							await chromeClick(root, 'button[aria-label^="Edit"]');
+							await t.waitFor(`!!document.querySelector('.modal-container .dse-form__raw')`, 'edit form open', 8000);
+							await t.sleep(500);
+						};
+						const saveForm = async (name, mkText) => {
+							const m = await t.mark();
+							const before = t.read(R2_B);
+							let err = null;
+							try {
+								await openForm();
+								const cur = await t.ev(`document.querySelector('.modal-container .dse-form__raw').value`);
+								if (orig === null) orig = cur;
+								await clickEl(`document.querySelector('.modal-container .dse-form__raw')`);
+								await ctrl('a', 'KeyA', 65);
+								await t.cdp.call('Input.insertText', { text: mkText(cur) });
+								await t.waitFor(`(() => { const b = document.querySelector('.modal-container .dse-modal__footer button[aria-label="Save"]'); return !!b && !b.disabled; })()`, 'Save enabled', 5000);
+								await clickEl(`document.querySelector('.modal-container .dse-modal__footer button[aria-label="Save"]')`);
+								await modalClosed();
+							} catch (e) { err = String((e && e.message) || e).slice(0, 220); }
+							const landed = await waitWrite(before, 3500);
+							await t.sleep(1300);
+							const s = { name, landed, err, notices: await t.noticesSince(m) };
+							if (rep === 0) { s.diskAfter = t.read(R2_B); s.rawBefore = orig; }
+							r.steps.push(s);
+							return !err;
+						};
+						if (await saveForm('form: malice value 1 -> 2, Save', (cur) => cur.replace(/value: 1/, 'value: 2'))) await saveForm('form: set it back to the original text, Save', () => orig);
+						r.finalBytesEqualStart = t.read(R2_B) === start;
+						r.diff = diffLines(start, t.read(R2_B));
+						await t.sleep(1200);
+						r.cardA = await cardA(aMode);
+						r.disk = diskSum(t.read(R2_B));
+						const c = r.cardA, d = r.disk;
+						r.stale = !(c && d.heroes && c.title === d.title && c.round === d.round && c.malice === d.malice && c.heroes.length === d.heroes.length && c.heroes.every((h, i) => h.name === d.heroes[i].name && h.stam === d.heroes[i].stam && h.conds === d.heroes[i].conds && h.turn === d.heroes[i].turn));
+						Object.assign(r, await nextClick(aMode));
+					} catch (e) { r.error = String((e && e.message) || e).slice(0, 400); }
+					rows.push(r);
+					console.log('R2B row ' + (r.error ? `b4/A:${aMode}#${rep}: ERROR ${r.error}` : `b4/A:${aMode}#${rep}: steps[${r.steps.map((s) => (s.landed ? 'L' : 'x') + (s.err ? '!' + s.err : '')).join(',')}] bytesReverted=${r.finalBytesEqualStart} STALE=${r.stale} card.malice=${r.cardA && r.cardA.malice} disk.malice=${r.disk && r.disk.malice} click=${ck(r)} ${JSON.stringify(r.click.notices)}`));
+					r2Write(process.env.S538_ID ?? 'R2B', { info, rows });
+				}
+			}
+		} else throw new Error('unknown flow ' + flow);
+		await freshStart();
+		if (flow === 'b4') await t.ev(`${prefs}.set('authoringControls', false)`);
+		// summary
+		const per = {};
+		for (const r of rows) { const k = `${r.flow}/${r.pair}/A:${r.aMode}/B:${r.bPane || '-'}`; per[k] = per[k] || { n: 0, reverted: 0, stale: 0, refused: 0, noEffect: 0, err: 0 }; const p = per[k]; p.n++; if (r.error) p.err++; else { if (r.finalBytesEqualStart) p.reverted++; if (r.stale) p.stale++; if (r.refused) p.refused++; else if (!r.click.landed) p.noEffect++; } }
+		return '\n  ' + Object.entries(per).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n  ');
+	},
+});
+// ===== end SC-538 r2 PART B PROBE =====

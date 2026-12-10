@@ -1,0 +1,15 @@
+#!/bin/bash
+# SC-538 r2 mkbundle.sh <name> <git-rev>: git-archive <rev> into scratch bundles/<name>/tree, build there (worktree node_modules symlinked).
+S=/tmp/claude-1000/-home-scott-code-steelCompendium-workspace/be71a0a9-199f-4e14-967b-191935312b05/scratchpad/sc538-r2-w7k3
+W=/home/scott/code/steelCompendium/worktrees/sc538-embed-stale-tracker/draw-steel-elements
+N=$1; REV=$2
+D="$S/bundles/$N/tree"
+mkdir -p "$D" "$S/logs"
+git -C "$W" archive "$REV" | tar -x -C "$D"
+ln -sfn "$W/node_modules" "$D/node_modules"
+cd "$D" || exit 9
+node esbuild.config.mjs production > "$S/bundles/$N/build.log" 2>&1
+rc=$?
+for f in main.js styles.css manifest.json; do cp "$D/$f" "$S/bundles/$N/$f"; done
+echo "$N rev=$REV main.js $(sha256sum $S/bundles/$N/main.js | cut -c1-12) styles.css $(sha256sum $S/bundles/$N/styles.css | cut -c1-12) rc=$rc" | tee -a "$S/logs/bundles-summary.log"
+exit $rc

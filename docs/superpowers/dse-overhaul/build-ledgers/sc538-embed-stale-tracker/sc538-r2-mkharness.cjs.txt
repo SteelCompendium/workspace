@@ -1,0 +1,22 @@
+// SC-538 r2: build a SCRATCH copy of the in-tree lifecycle harness with probe blocks injected before main().
+// usage: node mkharness.cjs <in-tree harness> <out file> <probe block file>...
+// Env knobs read by the COPY at run time: S538_REPO (demo-vault location), S538_DATA (plugin data.json, default {}),
+// S538_NOPLUGIN=1 (vault with no community plugins at all). The tree is never edited.
+const fs = require('fs');
+const [src, out, ...blocks] = process.argv.slice(2);
+let s = fs.readFileSync(src, 'utf8');
+function rep(a, b) {
+	if (s.split(a).length !== 2) { console.error('anchor not found exactly once: ' + a.slice(0, 80)); process.exit(3); }
+	s = s.replace(a, () => b);
+}
+const WT = '/home/scott/code/steelCompendium/worktrees/sc538-embed-stale-tracker/draw-steel-elements';
+rep("from '../scripts/cdp-owned.mjs'", `from '${WT}/scripts/cdp-owned.mjs'`);
+rep("from '../scripts/xvfb-owned.mjs'", `from '${WT}/scripts/xvfb-owned.mjs'`);
+rep('const repo = path.dirname(dir);', 'const repo = process.env.S538_REPO ?? path.dirname(dir);');
+rep("fs.writeFileSync(path.join(pdir, 'data.json'), JSON.stringify({ experimental: true }));", "fs.writeFileSync(path.join(pdir, 'data.json'), JSON.stringify(JSON.parse(process.env.S538_DATA ?? '{}')));");
+rep("fs.writeFileSync(path.join(vault, '.obsidian', 'community-plugins.json'), JSON.stringify(['draw-steel-elements']));", "fs.writeFileSync(path.join(vault, '.obsidian', 'community-plugins.json'), JSON.stringify(process.env.S538_NOPLUGIN === '1' ? [] : ['draw-steel-elements']));");
+rep("if (!(await t.ev(\"!!app.plugins?.plugins?.['draw-steel-elements']\"))) {", "if (process.env.S538_NOPLUGIN !== '1' && !(await t.ev(\"!!app.plugins?.plugins?.['draw-steel-elements']\"))) {");
+rep("await t.waitFor(\"!!app.plugins.plugins['draw-steel-elements']\", 'plugin loaded', 20000);", "if (process.env.S538_NOPLUGIN !== '1') await t.waitFor(\"!!app.plugins.plugins['draw-steel-elements']\", 'plugin loaded', 20000);");
+rep('\nasync function main() {', '\n' + blocks.map((b) => fs.readFileSync(b, 'utf8')).join('\n') + '\n\nasync function main() {');
+fs.writeFileSync(out, s);
+console.log(`wrote ${out} (${s.length} bytes, ${blocks.length} block(s))`);

@@ -1,0 +1,18 @@
+// SC-538 r1: extract one file from an Electron asar (read-only). usage: node asarx.cjs <asar> <inner path> <out file>
+const fs = require('fs');
+const [asar, inner, out] = process.argv.slice(2);
+const fd = fs.openSync(asar, 'r');
+const head = Buffer.alloc(16);
+fs.readSync(fd, head, 0, 16, 0);
+const headerSize = head.readUInt32LE(4); // pickle: [4 size][4 headerPickleSize][4 strPickleSize][4 strLen]
+const strLen = head.readUInt32LE(12);
+const hb = Buffer.alloc(strLen);
+fs.readSync(fd, hb, 0, strLen, 16);
+const header = JSON.parse(hb.toString('utf8'));
+const base = 8 + headerSize;
+let node = header;
+for (const part of inner.split('/')) node = node.files[part];
+const buf = Buffer.alloc(node.size);
+fs.readSync(fd, buf, 0, node.size, base + Number(node.offset));
+fs.writeFileSync(out, buf);
+console.log(`wrote ${out} ${node.size} bytes; top-level: ${Object.keys(header.files).join(',')}`);

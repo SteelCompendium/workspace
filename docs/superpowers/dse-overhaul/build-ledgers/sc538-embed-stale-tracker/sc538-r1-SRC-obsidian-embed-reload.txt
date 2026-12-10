@@ -1,0 +1,32 @@
+SC-538 r1: excerpts of Obsidian 1.15.0 app.js (obsidian-1.15.0.asar sha256 0e6383301078a798..., app.js 3372270 bytes). Offsets are byte-ish char offsets into app.js.
+
+=== embed factory: markdown file embeds are kE (alias dr) unless displayMode @ 2348680
+this.registerExtensions(qr,(e,i,r)=>e.displayMode?new t3(e,i,r):new dr(e,i,r)),this.regist
+
+=== kE.onFileChanged: the ONLY reload trigger; skips when the new text === this.data @ 2355203
+onFileChanged(e,i,r){e===this.file&&i!==this.data&&!this.dirty&&this.loadFileInternal(i,r)}onFi
+
+=== kE.loadFile: this.data = initial cachedRead (also the quick-preview listener with the same guard) @ 2355397
+async loadFile(){let{app:e,file:i,headerEl:r,previewMode:n,subpath:a,state:s}=this;a||(r?.setText(i.basename),this.inlineTitleEl.setText(i.basename),n.registerEvent(e.workspace.on("quick-preview",(h,u)=>{h===this.file&&u!==this.data&&this.loadContents(u)})));let l=this.data=await e.vault.cachedRead(i);this.loadFileInternal(l),s&&Number.isNumber(s.scroll)&&this.previewMode.renderer.applyScrollDelayed(s.scroll,{highlig
+
+=== kE.loadFileInternal / loadContents: the reload path; never assigns this.data @ 2356156
+loadFileInternal(e,i){let{file:r}=this,n=this.lastSavedData;if(this.lastSavedData=e,n){if(n===e)return;if(this.dirty){let a=this.data;if(a===e)return;a!==n&&(e=Zv(n,a,e),new R(y.interface.msgFileChanged({file:r.path})))}}this.loadContents(e,i)}loadContents(e,i){let{app:r,file:n,subpath:a}=this;if(i||(i=r.metadataCache.getFileCac
+
+=== kE.onload registers metadataCache changed -> onFileChanged @ 2354876
+onload(){super.onload(),this.file instanceof wi&&this.file.addUser(this),this.registerEvent(this.app.metadataCache.on("changed",this.onFileChanged,this)),this.registerEvent(this.app.vault.on("rename",this.onFileRename,this))}onunl
+
+=== kE.save: the other writer of this.data (inline editing of the embed) @ 2352799
+async save(e,i=!1){if(super.save(e,i),this.subpathNotFound)return;let r=e,{before:n,after:a,heading:s}=this;if(r&&s&&!s.endsWith(`
+`)&&(s=s+`
+`),r=this.data=n+s+this.applyIndent(r)+a,this.app.workspac
+
+=== LP embed widget O1.initDOM: creates the embed child (displayMode false -> kE) once; toDOM caches containerEl @ 2638843
+initDOM(e){let{app:i,sourcePath:r,href:n,title:a,depth:s}=this,l=this.containerEl=createDiv("internal-embed");l.tabIndex=-1,l.setAttr("src",n);let c=this.child=ya.load({app:i,linktext:n,sourcePath:r,containerEl:l,displayMode:!1,showInline:!0,depth:s});if(c&&(this.addChild(c),c.loadFile()),this.applyTitle(l,a),c instanceof du||c 
+
+=== LP decorations reuse the O1 widget (and its child) for the same sourcePath+href across rebuilds @ 2652081
+Lt=R1(B,ct=>ct.sourcePath===F&&ct.href===kt);return Lt?Lt.title!==Ni&&Lt.applyTitle(Lt.containerEl,Ni):Lt=new O1(e,o,F,kt,Ni,i),Lt.setPos(Ae,Pe),r.push(Lt),Lt},
+2350043 e=!1;this.localPropertiesFoldState=!1;this.requestEdit=null;this.data="";this.subpathNotFound=!1;thi
+2352946 er:a,heading:s}=this;if(r&&s&&!s.endsWith(`
+`)&&(s=s+`
+`),r=this.data=n+s+this.applyIndent(r)+a,this
+2355662 ===this.file&&u!==this.data&&this.loadContents(u)})));let l=this.data=await e.vault.cachedRead(i);th

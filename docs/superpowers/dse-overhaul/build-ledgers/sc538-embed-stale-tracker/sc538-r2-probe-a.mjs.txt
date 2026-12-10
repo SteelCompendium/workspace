@@ -1,0 +1,136 @@
+// ===== SC-538 r2 PART A PROBE (scratch harness copy only; never in the tree): plain notes, NO DSE plugin =====
+const R2_OUT = process.env.S538_OUT ?? work;
+const R2_TAG = process.env.S538_VAR ?? 'x';
+const R2_REPS = Number(process.env.S538_REPS ?? 3);
+function r2Write(id, data) {
+	fs.mkdirSync(R2_OUT, { recursive: true });
+	fs.writeFileSync(path.join(R2_OUT, `sc538-r2-${R2_TAG}-${id}.json`), JSON.stringify(data, null, 1));
+}
+const R2_PA = 'R2/plainA.md';
+const R2_PB = 'R2/plainB.md';
+const R2_PC = 'R2/plainC.md';
+Object.assign(FIXTURES, { [R2_PB]: 'Hello', [R2_PA]: '![[plainB]]', [R2_PC]: 'C' });
+
+SCENARIOS.push({
+	id: 'R2A',
+	async run(t) {
+		const diskB = () => fs.readFileSync(path.join(vault, R2_PB), 'utf8');
+		const info = await t.ev(`(() => { let api = null; return { version: require('electron').ipcRenderer.sendSync('version'), apiVersion: api, electron: process.versions.electron, chrome: process.versions.chrome, getVersion: typeof app.getVersion === 'function' ? app.getVersion() : null, plugin: !!(app.plugins && app.plugins.plugins && app.plugins.plugins['draw-steel-elements']), enabled: Array.from((app.plugins && app.plugins.enabledPlugins) || []), dseRoots: document.querySelectorAll('[data-dse-element]').length, restricted: app.plugins ? !app.plugins.isEnabled?.() : null }; })()`);
+		console.log('R2A info ' + JSON.stringify(info));
+		await t.ev(`(() => { if (!document.getElementById('r2-notice')) { const st = document.createElement('style'); st.id = 'r2-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } window.__r2A = app.workspace.getMostRecentLeaf(); return true; })()`);
+		const variants = (process.env.S538_AVARS ?? 'default-reading,default-lp,quick-reading,quick-lp,disk-reading,disk-lp').split(',');
+		const ctrl = async (key, code, vk) => {
+			for (const type of ['keyDown', 'keyUp']) await t.cdp.call('Input.dispatchKeyEvent', { type, modifiers: 2, key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+		};
+		const embedTxt = (kind) => t.ev(`(() => { const l = window.__r2A; const root = ${kind === 'lp' ? 'l.view.editor.cm.contentDOM' : 'l.view.previewMode.containerEl'}; const e = root.querySelector('.internal-embed .markdown-embed-content'); if (!e) return null; const c = e.cloneNode(true); c.querySelectorAll('.metadata-container, .inline-title, .markdown-embed-title, .frontmatter-container').forEach((x) => x.remove()); return c.textContent.trim(); })()`);
+		const setA = async (rel, kind) => {
+			const st = kind === 'lp' ? { mode: 'source', source: false } : { mode: 'preview' };
+			await t.ev(`(async () => { await window.__r2A.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(rel)} }, ${JSON.stringify(st)}), active: true }); return true; })()`);
+			await t.waitFor(`(window.__r2A.view.file && window.__r2A.view.file.path) === ${JSON.stringify(rel)}`, `A shows ${rel}`);
+			await t.sleep(600);
+		};
+		const waitEmbed = async (kind, want, ms = 8000) => {
+			const t0 = Date.now();
+			let v = null;
+			while (Date.now() - t0 < ms) { v = await embedTxt(kind); if (v === want) return { ok: true, v }; await t.sleep(150); }
+			return { ok: false, v };
+		};
+		// distinct on-disk values of B seen while `fn` runs plus `tail` ms after it (polled every 40 ms)
+		const watch = async (fn, tail) => {
+			const seen = [];
+			const t0 = Date.now();
+			const note = () => { const d = diskB(); if (!seen.length || seen[seen.length - 1].v !== d) seen.push({ at: Date.now() - t0, v: d }); };
+			note();
+			let done = false;
+			const p = (async () => { await fn(); done = true; })();
+			while (!done) { note(); await t.sleep(40); }
+			await p;
+			const t1 = Date.now();
+			while (Date.now() - t1 < tail) { note(); await t.sleep(40); }
+			return seen;
+		};
+		const rows = [];
+		for (const variant of variants) {
+			const [kindOfEdit, kind] = variant.split('-');
+			for (let rep = 0; rep < R2_REPS; rep++) {
+				const row = { variant, rep };
+				try {
+					// clean slate: A closed (no live embed), B pane gone, files rewritten on disk while no embed exists
+					await t.ev(`(() => { if (window.__r2B) { window.__r2B.detach(); window.__r2B = null; } return true; })()`);
+					await setA(R2_PC, 'reading');
+					fs.writeFileSync(path.join(vault, R2_PB), 'Hello');
+					await t.sleep(1800);
+					await setA(R2_PA, kind);
+					const w0 = await waitEmbed(kind, 'Hello');
+					row.pre = w0.v;
+					if (!w0.ok) throw new Error('embed never showed Hello: ' + w0.v);
+					const m0 = await t.mark();
+					if (kindOfEdit === 'disk') {
+						// external edit: another program writes the file, then writes the original bytes back
+						row.step3 = await watch(async () => { fs.writeFileSync(path.join(vault, R2_PB), 'Hello world'); }, 3000);
+						row.afterEdit = await embedTxt(kind);
+						row.step4 = await watch(async () => { fs.writeFileSync(path.join(vault, R2_PB), 'Hello'); }, 3000);
+					} else {
+						// B in a split pane, Live Preview, real focus + real keys
+						await t.ev(`(async () => { const b = window.__r2B = app.workspace.getLeaf('split', 'vertical'); await b.setViewState({ type: 'markdown', state: { file: ${JSON.stringify(R2_PB)}, mode: 'source', source: false }, active: true }); app.workspace.setActiveLeaf(b, { focus: true }); b.view.editor.focus(); return true; })()`);
+						await t.waitFor(`(() => { const a = document.activeElement; return !!a && !!a.closest('.cm-content') && window.__r2B.view.containerEl.contains(a); })()`, 'focus in B editor', 8000);
+						await t.sleep(400);
+						await ctrl('End', 'End', 35); // Ctrl+End: cursor to the end of the note
+						row.cursor = await t.ev(`JSON.stringify(window.__r2B.view.editor.getCursor())`);
+						const val = () => t.ev(`window.__r2B.view.editor.getValue()`);
+						row.step3 = await watch(async () => { await t.cdp.call('Input.insertText', { text: ' world' }); if (kindOfEdit === 'quick') { await t.sleep(400); row.quickMid = await embedTxt(kind); } }, kindOfEdit === 'quick' ? 0 : 3000);
+						row.editorAfterType = await val();
+						if (kindOfEdit === 'quick') {
+							// undo BEFORE autosave (about 0.4 s after typing)
+							row.undoPresses = 0;
+							for (let i = 0; i < 6 && (await val()) !== 'Hello'; i++) { await ctrl('z', 'KeyZ', 90); row.undoPresses++; await t.sleep(120); }
+							row.editorAfterUndo = await val();
+							row.step4 = await watch(async () => {}, 3500);
+							row.afterEdit = null;
+						} else {
+							row.afterEdit = await embedTxt(kind);
+							row.undoPresses = 0;
+							row.step4 = await watch(async () => {
+								if (kindOfEdit === 'ctl') {
+									// control: B ends on a text the embed never showed (select all, type over it)
+									await ctrl('a', 'KeyA', 65);
+									await t.cdp.call('Input.insertText', { text: 'Hello there' });
+									return;
+								}
+								for (let i = 0; i < 6 && (await val()) !== 'Hello'; i++) { await ctrl('z', 'KeyZ', 90); row.undoPresses++; await t.sleep(120); }
+							}, 3000);
+							row.editorAfterUndo = await val();
+						}
+					}
+					row.disk = diskB();
+					row.modifies = await t.modsSince(m0, R2_PB);
+					row.shown = await embedTxt(kind);
+					row.stale = row.shown !== row.disk;
+					if (kindOfEdit === 'default' && kind === 'reading' && rep === 0) {
+						const r = await t.cdp.call('Page.captureScreenshot', { format: 'png' });
+						row.shot = path.join(R2_OUT, row.stale ? 'sc538-r2-plain-undo-stale.png' : 'sc538-r2-plain-undo-NOTstale.png');
+						fs.mkdirSync(R2_OUT, { recursive: true });
+						fs.writeFileSync(row.shot, Buffer.from(r.data, 'base64'));
+					}
+					await t.sleep(4000);
+					row.shownLater = await embedTxt(kind);
+					// does reopening clear it? switch away and back (A's embed is rebuilt)
+					await setA(R2_PC, 'reading');
+					await setA(R2_PA, kind);
+					const w1 = await waitEmbed(kind, row.disk, 6000);
+					row.reopened = w1.v;
+				} catch (e) {
+					row.error = String((e && e.message) || e).slice(0, 400);
+				}
+				rows.push(row);
+				console.log('R2A row ' + JSON.stringify({ variant: row.variant, rep: row.rep, pre: row.pre, quickMid: row.quickMid, afterEdit: row.afterEdit, undoPresses: row.undoPresses, editorAfterUndo: row.editorAfterUndo, disk: row.disk, modifies: row.modifies, shown: row.shown, stale: row.stale, shownLater: row.shownLater, reopened: row.reopened, error: row.error }));
+			}
+		}
+		await t.ev(`(() => { if (window.__r2B) { window.__r2B.detach(); window.__r2B = null; } return true; })()`);
+		r2Write(process.env.S538_ID ?? 'R2A', { info, rows });
+		const per = {};
+		for (const r of rows) { per[r.variant] = per[r.variant] || { n: 0, stale: 0, err: 0, reopenedFixed: 0 }; per[r.variant].n++; if (r.error) per[r.variant].err++; else { if (r.stale) per[r.variant].stale++; if (r.reopened === r.disk) per[r.variant].reopenedFixed++; } }
+		return JSON.stringify(per);
+	},
+});
+// ===== end SC-538 r2 PART A PROBE =====

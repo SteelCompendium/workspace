@@ -1,0 +1,87 @@
+// ===== SC-538 r2 exploration probe (scratch only) =====
+const RX_OUT = process.env.S538_OUT ?? work;
+const R2_B = 'R2/r2trk.md';
+const R2_A = 'R2/r2host.md';
+const R2_O = 'R2/r2other.md';
+Object.assign(FIXTURES, {
+	[R2_B]: `# r2trk\n\nS-TOP\n\n${fence('ds-initiative', ['heroes:', ...['Alice', 'Bob', 'Cara', 'Dan'].map((n) => HERO(n)).flat(), 'enemy_groups: []', 'malice:', '  value: 1'])}\n\nS-BOTTOM\n`,
+	[R2_A]: '# r2host\n\nPrep prose before the embed.\n\n![[r2trk]]\n\nRecap prose after the embed.\n',
+	[R2_O]: '# other\n',
+});
+SCENARIOS.push({
+	id: 'R2X',
+	async run(t) {
+		const out = {};
+		await t.ev(`(() => { if (!document.getElementById('r2-notice')) { const st = document.createElement('style'); st.id = 'r2-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } window.__r2A = app.workspace.getMostRecentLeaf(); return true; })()`);
+		const setA = async (rel, mode) => {
+			const st = mode === 'lp' ? { mode: 'source', source: false } : { mode: 'preview' };
+			await t.ev(`(async () => { await window.__r2A.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(rel)} }, ${JSON.stringify(st)}), active: true }); return true; })()`);
+			await t.sleep(1500);
+		};
+		await setA(R2_A, process.env.S538_MODE ?? 'reading');
+		const root = `(window.__r2A.view.${(process.env.S538_MODE ?? 'reading') === 'lp' ? 'editor.cm.contentDOM' : 'previewMode.containerEl'}.querySelector('.internal-embed ${TRACKER}'))`;
+		await t.waitFor(`!!${root}`, 'embedded tracker');
+		out.rowHtml = await t.ev(`${root}.querySelector('.dse-init__row').outerHTML.slice(0, 3500)`);
+		out.chrome = await t.ev(`Array.from(${root}.querySelectorAll('.dse-chrome button')).map((b) => ({ label: b.getAttribute('aria-label'), item: b.getAttribute('data-dse-chrome-item'), cls: b.className }))`);
+		out.heroGroup = await t.ev(`${root}.querySelector('.dse-init__group--heroes').className + ' | ' + Array.from(${root}.querySelectorAll('.dse-init__group--heroes .dse-init__row')).length`);
+		out.top = await t.ev(`${root}.innerHTML.slice(0, 2500)`);
+		// stamina modal
+		out.staminaEl = await t.ev(`(() => { const e = ${root}.querySelector('.dse-init__row [data-dse-control="init.hero.bar"]'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { cls: e.className, tag: e.tagName, role: e.getAttribute('role'), rect: [r.left, r.top, r.width, r.height], hit: h ? h.tagName + '.' + h.className : null, html: e.outerHTML.slice(0, 400) }; })()`);
+		fs.writeFileSync(path.join(RX_OUT, `sc538-r2-${process.env.S538_VAR ?? 'x'}-explore.json`), JSON.stringify(out, null, 1));
+		await t.realClick(`${root}.querySelector('.dse-init__row [data-dse-control="init.hero.bar"]')`);
+		await t.sleep(1000);
+		out.afterClickModals = await t.ev(`Array.from(document.querySelectorAll('.modal-container')).map((m) => m.className + ' :: ' + m.textContent.slice(0, 100))`);
+		fs.writeFileSync(path.join(RX_OUT, `sc538-r2-${process.env.S538_VAR ?? 'x'}-explore.json`), JSON.stringify(out, null, 1));
+		await t.waitFor(`!!document.querySelector('.modal-container .dse-sedit__apply-input')`, 'stamina modal');
+		out.staminaModal = await t.ev(`document.querySelector('.modal-container .dse-modal').outerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, '<svg/>').slice(0, 6000)`);
+		await t.key('Escape', 'Escape', 27);
+		await t.sleep(500);
+		// conditions modal
+		await t.realClick(`${root}.querySelector('.dse-init__row .dse-cond--add')`);
+		await t.waitFor(`!!document.querySelector('.dse-condal-modal')`, 'conditions modal');
+		out.condModal = await t.ev(`document.querySelector('.dse-condal-modal').outerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, '<svg/>').slice(0, 3000)`);
+		await t.key('Escape', 'Escape', 27);
+		await t.sleep(500);
+		fs.writeFileSync(path.join(RX_OUT, `sc538-r2-${process.env.S538_VAR ?? 'x'}-explore.json`), JSON.stringify(out, null, 1));
+		return 'explored';
+	},
+});
+
+SCENARIOS.push({
+	id: 'R2X2',
+	async run(t) {
+		const out = {};
+		const prefs = `app.plugins.plugins['draw-steel-elements'].frameworkV2.services.prefs`;
+		await t.ev(`${prefs}.set('authoringControls', true)`);
+		await t.ev(`(() => { if (!document.getElementById('r2-notice')) { const st = document.createElement('style'); st.id = 'r2-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } window.__r2A = app.workspace.getMostRecentLeaf(); return true; })()`);
+		await t.ev(`(async () => { await window.__r2A.setViewState({ type: 'markdown', state: { file: ${JSON.stringify(R2_A)}, mode: 'preview' }, active: true }); return true; })()`);
+		await t.sleep(1500);
+		const root = `(window.__r2A.view.previewMode.containerEl.querySelector('.internal-embed ${TRACKER}'))`;
+		await t.waitFor(`!!${root}`, 'embedded tracker');
+		out.chrome = await t.ev(`Array.from(${root}.querySelectorAll('.dse-chrome button')).map((b) => ({ label: b.getAttribute('aria-label'), item: b.getAttribute('data-dse-chrome-item') }))`);
+		out.malice = await t.ev(`${root}.querySelector('.dse-init__malice').outerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, '<svg/>').slice(0, 3000)`);
+		out.round = await t.ev(`${root}.querySelector('.dse-init__round').outerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, '<svg/>').slice(0, 1500)`);
+		const hoverClick = async (sel) => {
+			const c = (expr) => t.ev(`(() => { const el = ${expr}; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+			const from = await c(`${root}.querySelector('.dse-init__row')`);
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: from.x, y: from.y });
+			await t.sleep(300);
+			const to = await c(sel);
+			for (let i = 1; i <= 8; i++) await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: from.x + ((to.x - from.x) * i) / 8, y: from.y + ((to.y - from.y) * i) / 8 });
+			await t.sleep(300);
+			await t.realClick(sel);
+		};
+		const pencil = `${root}.querySelector('.dse-chrome button[aria-label^="Edit"]')`;
+		out.pencil = await t.ev(`!!(${pencil})`);
+		if (out.pencil) {
+			await hoverClick(pencil);
+			await t.waitFor(`!!document.querySelector('.modal-container .dse-modal')`, 'form modal');
+			await t.sleep(600);
+			out.form = await t.ev(`document.querySelector('.modal-container .dse-modal').outerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, '<svg/>').slice(0, 9000)`);
+		}
+		fs.writeFileSync(path.join(RX_OUT, `sc538-r2-${process.env.S538_VAR ?? 'x'}-explore2.json`), JSON.stringify(out, null, 1));
+		await t.ev(`${prefs}.set('authoringControls', false)`);
+		return 'explored2';
+	},
+});
+// ===== end exploration =====

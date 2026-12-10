@@ -1,0 +1,26 @@
+#!/bin/bash
+# SC-538 r1 mkbundle.sh <name> <git-rev> [file old new]: git-archive <rev> into scratch bundles/<name>/tree, optional one exact
+# replacement (probe-only instrumentation), build there with the worktree's node_modules symlinked. The worktree is never edited.
+S=/tmp/claude-1000/-home-scott-code-steelCompendium-workspace/be71a0a9-199f-4e14-967b-191935312b05/scratchpad/sc538-r1-q4m7
+W=/home/scott/code/steelCompendium/worktrees/sc538-embed-stale-tracker/draw-steel-elements
+N=$1; REV=$2
+D="$S/bundles/$N/tree"
+mkdir -p "$D" "$S/logs"
+git -C "$W" archive "$REV" | tar -x -C "$D"
+ln -sfn "$W/node_modules" "$D/node_modules"
+if [ -n "$3" ]; then
+python3 -I - "$D/$3" "$4" "$5" <<'EOF'
+import sys
+p, old, new = sys.argv[1:4]
+old = old.encode().decode('unicode_escape'); new = new.encode().decode('unicode_escape')
+s = open(p).read()
+assert s.count(old) == 1, ('old text count', s.count(old))
+open(p, 'w').write(s.replace(old, new))
+EOF
+[ $? -eq 0 ] || { echo "variant $N: replace failed"; exit 8; }
+fi
+cd "$D" || exit 9
+node esbuild.config.mjs production > "$S/bundles/$N/build.log" 2>&1
+rc=$?
+for f in main.js styles.css manifest.json; do cp "$D/$f" "$S/bundles/$N/$f"; done
+echo "$N rev=$REV main.js $(sha256sum $S/bundles/$N/main.js | cut -c1-12) styles.css $(sha256sum $S/bundles/$N/styles.css | cut -c1-12) rc=$rc" | tee -a "$S/logs/bundles-summary.log"

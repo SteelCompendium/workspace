@@ -1,0 +1,428 @@
+{
+ "info": {
+  "version": "1.15.1",
+  "plugin": true
+ },
+ "rows": [
+  {
+   "flow": "b1",
+   "pair": "dmg",
+   "aMode": "reading",
+   "bPane": null,
+   "rep": 0,
+   "adoption": "{}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "damage Alice 5 (modal Damage+Apply)",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n    current_stamina: 25\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n"
+    },
+    {
+     "name": "heal Alice 5 (modal Healing+Apply)",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n"
+    }
+   ],
+   "startCard": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": false,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": []
+   },
+   "refused": false
+  },
+  {
+   "flow": "b1",
+   "pair": "cond",
+   "aMode": "reading",
+   "bPane": null,
+   "rep": 0,
+   "adoption": "{}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "add condition to Bob",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n    conditions:\n      - key: bleeding\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n"
+    },
+    {
+     "name": "remove it",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n"
+    }
+   ],
+   "startCard": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": false,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": []
+   },
+   "refused": false
+  },
+  {
+   "flow": "b1",
+   "pair": "turn",
+   "aMode": "reading",
+   "bPane": null,
+   "rep": 0,
+   "adoption": "{}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "mark Cara turn taken",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n    has_taken_turn: true\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n"
+    },
+    {
+     "name": "unmark it",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n"
+    }
+   ],
+   "startCard": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": false,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": []
+   },
+   "refused": false
+  }
+ ]
+}

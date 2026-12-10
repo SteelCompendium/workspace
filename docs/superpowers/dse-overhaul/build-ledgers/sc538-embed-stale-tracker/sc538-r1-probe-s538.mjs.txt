@@ -1,0 +1,400 @@
+// ===== SC-538 r1 PROBES (scratch harness copy only; never in the tree) =====
+const S538_OUT = process.env.S538_OUT ?? work;
+const S538_VAR = process.env.S538_VAR ?? 'unknown';
+const S538_REPS = Number(process.env.S538_REPS ?? 2);
+const S538_PRE = (n) => Array.from({ length: n }, (_, i) => `Q-PRE filler ${i}.`).join('\n\n');
+const S538_POST = (n) => Array.from({ length: n }, (_, i) => `Q-POST filler ${i}.`).join('\n\n');
+Object.assign(FIXTURES, {
+	// the non-DSE control: B is a plain note, embedded in a tall host exactly like lpembhosttall embeds the tracker
+	'S538/plainb.md': '# plainb\n\nPLAIN-OLD marker one.\n\nP-2 text.\n',
+	'S538/plainhost.md': `# plainhost\n\n${S538_PRE(80)}\n\n![[plainb]]\n\n${S538_POST(80)}\n`,
+});
+const S538_B = 'Lifecycle/lpembtracker.md';
+const S538_A = 'Lifecycle/lpembhosttall.md';
+const S538_B26 = FIXTURES[S538_B].replace('enemy_groups: []', '  - name: "Added 538"\n    max_stamina: 30\nenemy_groups: []');
+const S538_B24 = FIXTURES[S538_B].replace('  - name: "Hero 25"\n    max_stamina: 30\n', '');
+if (S538_B26 === FIXTURES[S538_B] || S538_B24 === FIXTURES[S538_B]) throw new Error('S538 fixture edits did not apply');
+function s538Write(id, data) {
+	fs.mkdirSync(S538_OUT, { recursive: true });
+	fs.writeFileSync(path.join(S538_OUT, `sc538-r1-${S538_VAR}-${id}.json`), JSON.stringify(data, null, 1));
+}
+const S538_INSTALL = `(() => {
+  if (window.__s538) return true;
+  const S = window.__s538 = { t0: performance.now(), log: [], n: 0 };
+  const now = () => Math.round(performance.now() - S.t0);
+  const H = (txt) => txt == null ? null : (String(txt).match(/- name:/g) || []).length;
+  const M = (txt) => { if (txt == null) return null; const m = String(txt).match(/(PLAIN|MARK)-[A-Z]+/); return m ? m[0] : null; };
+  S.H = H; S.M = M; S.now = now;
+  S.L = (o) => { o.t = now(); S.log.push(o); if (S.log.length > 20000) S.log.shift(); return true; };
+  const watch = new Set(['Lifecycle/lpembtracker.md', 'S538/plainb.md']);
+  // processor hook (probex bundle only: registerFrameworkElements calls window.__dse538 first thing in every DSE code-block processor call)
+  window.__dse538 = (source, el, ctx) => { if (!watch.has(ctx.sourcePath)) return; const emb = el.closest('.internal-embed'); S.L({ k: 'proc', path: ctx.sourcePath, heroes: H(source), inCM: !!el.closest('.cm-content'), inReading: !!el.closest('.markdown-reading-view'), inEmbed: !!emb, embedConnected: !!(emb && emb.isConnected), connected: el.isConnected }); };
+  const v = app.vault;
+  const cr = v.cachedRead.bind(v);
+  v.cachedRead = function (f) { const p = f && f.path; const ok = watch.has(p); if (ok) S.L({ k: 'cachedRead', path: p }); return cr(f).then((c) => { if (ok) S.L({ k: 'cachedRead-done', path: p, heroes: H(c), mark: M(c) }); return c; }); };
+  app.metadataCache.on('changed', (f, data) => { if (watch.has(f.path)) S.L({ k: 'mc-changed', path: f.path, heroes: H(data), mark: M(data) }); });
+  v.on('modify', (f) => { if (watch.has(f.path)) S.L({ k: 'modify', path: f.path }); });
+  const ow = console.warn.bind(console); console.warn = (...a) => { const m = a.map(String).join(' '); if (/Draw Steel Elements/.test(m)) S.L({ k: 'warn', msg: m.slice(0, 200) }); return ow(...a); };
+  // every DSE tracker root / plain-embed content that enters the document gets a tag with its arrival time
+  new MutationObserver((recs) => { for (const r of recs) for (const n of r.addedNodes) { if (n.nodeType !== 1) continue; const roots = n.matches('[data-dse-element="initiative"]') ? [n] : Array.from(n.querySelectorAll('[data-dse-element="initiative"]')); for (const root of roots) { if (root.parentElement && root.parentElement.closest('[data-dse-element]')) continue; if (!root.__s538tag) { root.__s538tag = 'r' + (++S.n) + '@' + now(); const emb = root.closest('.internal-embed'); S.L({ k: 'root-in', tag: root.__s538tag, heroes: root.querySelectorAll('.dse-init__name').length, inCM: !!root.closest('.cm-content'), inReading: !!root.closest('.markdown-reading-view'), embSrc: emb ? emb.getAttribute('src') : null }); } } } }).observe(document.body, { childList: true, subtree: true });
+  S.findChild = (root, el, depth, seen) => { depth = depth || 0; seen = seen || new Set(); if (!root || depth > 5 || seen.has(root)) return null; seen.add(root); for (const c of (root._children || [])) { if (c.containerEl === el) return c; const r = S.findChild(c, el, depth + 1, seen); if (r) return r; } return null; };
+  S.lpEmbeds = (leaf, src) => { const cm = leaf.view.editor && leaf.view.editor.cm; if (!cm) return []; return Array.from(cm.contentDOM.children).filter((e) => e.classList.contains('internal-embed') && e.getAttribute('src') === src); };
+  S.rdEmbeds = (leaf, src) => Array.from(leaf.view.previewMode.containerEl.querySelectorAll('.internal-embed')).filter((e) => e.getAttribute('src') === src);
+  S.reg = () => app.plugins.plugins['draw-steel-elements'].viewRegistry;
+  S.describe = (leaf, e) => {
+    const root = e.querySelector('[data-dse-element="initiative"]');
+    const c = S.findChild(leaf.view, e);
+    const en = root ? S.reg().liveEntries().find((x) => x.root === root) : null;
+    return {
+      connected: e.isConnected, heroes: e.querySelectorAll('.dse-init__name').length, mark: M(e.textContent), rootTag: root ? (root.__s538tag || 'untagged') : null,
+      child: c ? { cls: c.constructor && c.constructor.name, loaded: !!c._loaded, data: H(c.data), dataMark: M(c.data), lastSaved: H(c.lastSavedData), lastSavedMark: M(c.lastSavedData), dirty: c.dirty, rendererText: c.previewMode ? H(c.previewMode.renderer.text) : null, rendererMark: c.previewMode ? M(c.previewMode.renderer.text) : null } : null,
+      entry: en ? { knownHeroes: H(en.host.lastKnownBody), knownLine: en.host.lastKnownLineStart, released: en.released, viewLoaded: !!en.view._loaded, renderChildLoaded: en.host.renderChildLoaded, sec: (() => { try { const si = en.host.ctx.getSectionInfo(en.host.containerEl); return si ? { heroes: H(si.text), lineStart: si.lineStart, lineEnd: si.lineEnd } : null; } catch (x) { return 'throw ' + x.message; } })() } : null,
+    };
+  };
+  S.snap = (leaf, src, kind) => {
+    const list = kind === 'lp' ? S.lpEmbeds(leaf, src) : S.rdEmbeds(leaf, src);
+    const B = src === 'plainb' ? 'S538/plainb.md' : 'Lifecycle/lpembtracker.md';
+    const entries = S.reg().liveEntries().filter((x) => x.host.sourcePath === B).map((x) => ({ tag: x.root.__s538tag || 'untagged', known: H(x.host.lastKnownBody), released: x.released, connected: x.root.isConnected, inCM: !!x.root.closest('.cm-content'), inReading: !!x.root.closest('.markdown-reading-view') }));
+    return { kind, mode: leaf.view.getMode(), file: leaf.view.file && leaf.view.file.path, embeds: list.map((e) => S.describe(leaf, e)), entries };
+  };
+  return true;
+})()`;
+
+SCENARIOS.push({
+	id: 'S538',
+	async run(t) {
+		await t.ev(S538_INSTALL);
+		const plain = process.env.S538_PLAIN === '1';
+		const B = plain ? 'S538/plainb.md' : S538_B;
+		const A = plain ? 'S538/plainhost.md' : S538_A;
+		const SRC = plain ? 'plainb' : 'lpembtracker';
+		const MID = plain ? FIXTURES[B].replace('PLAIN-OLD', 'MARK-MID') : S538_B26;
+		// FIN: 'reset' (default) = B goes back to the text it had when the host's embed first loaded it (what G-S52 / the ticket do);
+		// 'distinct' = a text the embed has never shown.
+		const distinct = process.env.S538_FINAL === 'distinct';
+		const FIN = plain ? (distinct ? FIXTURES[B].replace('PLAIN-OLD', 'MARK-FINAL') : FIXTURES[B]) : distinct ? S538_B24 : FIXTURES[B];
+		// S538_PATCHKE=1: counterfactual — before the change, patch Obsidian's markdown-embed component (kE, app.js 1.15.0) so its
+		// guard compares against what it last loaded: set each live embed's `data` (the text it loaded FIRST; never updated by a reload) to its `lastSavedData` (the text it shows).
+		// (Patching the prototype cannot work: the component registered `this.onFileChanged` by reference at load.)
+		const patchKE = process.env.S538_PATCHKE === '1';
+		const val = (txt) => (plain ? (String(txt).match(/(PLAIN|MARK)-[A-Z]+/) || [null])[0] : (String(txt).match(/- name:/g) || []).length);
+		const cases = (process.env.S538_CASES ?? 'lp-r-lp,r-lp,rfresh-lp,closed,lp-only,r-only').split(',');
+		const writers = (process.env.S538_WRITERS ?? 'process,disk').split(',');
+		const LEAF = 'window.__s538A';
+		const step = (name) => t.ev(`window.__s538.L({ k: 'step', name: ${JSON.stringify(name)} })`);
+		await t.ev(`(() => { if (!document.getElementById('s538-notice')) { const st = document.createElement('style'); st.id = 's538-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } return true; })()`);
+		const setView = async (rel, mode) => {
+			await step(`setView ${rel} ${mode}`);
+			const st = mode === 'lp' ? { mode: 'source', source: false } : { mode: 'preview' };
+			await t.ev(`(async () => { const l = window.__s538A = app.workspace.getMostRecentLeaf(); await l.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(rel)} }, ${JSON.stringify(st)}), active: true }); return true; })()`);
+			await t.waitFor(`!!(${LEAF}.view.file && ${LEAF}.view.file.path === ${JSON.stringify(rel)} && ${LEAF}.view.getMode() === ${JSON.stringify(mode === 'lp' ? 'source' : 'preview')})`, `view ${rel} ${mode}`);
+			await t.sleep(1000);
+		};
+		const write = async (content, how) => {
+			await step(`write ${how} ${val(content)}`);
+			const m = await t.mark();
+			if (how === 'disk') fs.writeFileSync(path.join(vault, B), content);
+			else await t.ev(`app.vault.process(app.vault.getAbstractFileByPath(${JSON.stringify(B)}), () => ${JSON.stringify(content)})`);
+			for (let i = 0; i < 60 && (await t.modsSince(m, B)) === 0; i++) await t.sleep(100);
+			await t.sleep(1500);
+			return (await t.modsSince(m, B)) > 0;
+		};
+		const parkLP = async () => {
+			const s = `${LEAF}.view.editor.cm.scrollDOM`;
+			await t.ev(`(() => { ${s}.scrollTop = 0; return true; })()`);
+			for (let i = 0; i < 60 && !(await t.ev(`window.__s538.lpEmbeds(${LEAF}, ${JSON.stringify(SRC)}).length > 0`)); i++) {
+				await t.ev(`(() => { const s = ${s}; s.scrollTop += Math.round(s.clientHeight * 0.6); return true; })()`);
+				await t.sleep(150);
+			}
+			for (let i = 0; i < 3; i++) {
+				await t.ev(`(() => { const s = ${s}; const e = window.__s538.lpEmbeds(${LEAF}, ${JSON.stringify(SRC)})[0]; if (!e) return false; const sr = s.getBoundingClientRect(); s.scrollTop = e.getBoundingClientRect().top - sr.top + s.scrollTop - 80; return true; })()`);
+				await t.sleep(350);
+			}
+		};
+		const parkRD = async () => {
+			const s = `${LEAF}.view.previewMode.renderer.previewEl`;
+			await t.ev(`(() => { ${s}.scrollTop = 0; return true; })()`);
+			for (let i = 0; i < 80 && !(await t.ev(`window.__s538.rdEmbeds(${LEAF}, ${JSON.stringify(SRC)}).some((e) => e.isConnected)`)); i++) {
+				await t.ev(`(() => { const s = ${s}; s.scrollTop += Math.round(s.clientHeight * 0.6); return true; })()`);
+				await t.sleep(150);
+			}
+			for (let i = 0; i < 3; i++) {
+				await t.ev(`(() => { const s = ${s}; const e = window.__s538.rdEmbeds(${LEAF}, ${JSON.stringify(SRC)}).find((x) => x.isConnected); if (!e) return false; const sr = s.getBoundingClientRect(); s.scrollTop = e.getBoundingClientRect().top - sr.top + s.scrollTop - 80; return true; })()`);
+				await t.sleep(350);
+			}
+		};
+		const snap = (kind) => t.ev(`window.__s538.snap(${LEAF}, ${JSON.stringify(SRC)}, ${JSON.stringify(kind)})`);
+		const shown = (sn) => (sn.embeds.find((e) => e.connected) || sn.embeds[0] || {})[plain ? 'mark' : 'heroes'];
+		const waitShows = async (kind, content) => {
+			const want = val(content);
+			let sn = null;
+			for (let i = 0; i < 40; i++) {
+				sn = await snap(kind);
+				if (shown(sn) === want) return { ok: true, sn };
+				await t.sleep(200);
+			}
+			return { ok: false, sn };
+		};
+		const click = async (kind) => {
+			const scope = kind === 'lp' ? `${LEAF}.view.editor.cm.scrollDOM` : `${LEAF}.view.previewMode.renderer.previewEl`;
+			const list = kind === 'lp' ? `window.__s538.lpEmbeds(${LEAF}, ${JSON.stringify(SRC)})` : `window.__s538.rdEmbeds(${LEAF}, ${JSON.stringify(SRC)})`;
+			const at = await t.ev(`(() => { const s = ${scope}; const sr = s.getBoundingClientRect(); const e = ${list}.find((x) => x.isConnected); if (!e) return null; const b = Array.from(e.querySelectorAll('button.dse-init__portrait-toggle')).find((x) => { const r = x.getBoundingClientRect(); return r.top > sr.top + 20 && r.bottom < sr.bottom - 20 && r.width > 0; }); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+			if (!at) return { clicked: false };
+			const m0 = await t.mark();
+			const before = t.read(B);
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at.x, y: at.y });
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', x: at.x, y: at.y, button: 'left', buttons: 1, clickCount: 1 });
+			await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', x: at.x, y: at.y, button: 'left', buttons: 0, clickCount: 1 });
+			for (let i = 0; i < 40 && t.read(B) === before; i++) await t.sleep(100);
+			const landed = t.read(B) !== before;
+			await t.sleep(600);
+			const after = t.read(B);
+			return { clicked: true, landed, notices: await t.noticesSince(m0), afterHeroes: val(after) };
+		};
+		const rows = [];
+		for (const kase of cases) {
+			for (const writer of writers) {
+				for (let rep = 0; rep < S538_REPS; rep++) {
+					const row = { kase, writer, rep, plain };
+					const tStart = await t.ev('window.__s538.now()');
+					await step(`=== case ${kase} ${writer} #${rep}`);
+					try {
+						await t.reset(B);
+						await setView('Lifecycle/other.md', 'reading');
+						// pre-state: the host's embed shows MID
+						if (['lp-r-lp', 'r-lp', 'closed', 'lp-only'].includes(kase)) {
+							await setView(A, 'lp');
+							await parkLP();
+							await write(MID, 'process');
+							const w = await waitShows('lp', MID);
+							row.pre = { ok: w.ok, shown: shown(w.sn) };
+						} else if (kase === 'rfresh-lp') {
+							await write(MID, 'process');
+							await setView(A, 'reading');
+							await parkRD();
+							const w = await waitShows('reading', MID);
+							row.pre = { ok: w.ok, shown: shown(w.sn) };
+						} else if (kase === 'r-only') {
+							await setView(A, 'reading');
+							await parkRD();
+							await write(MID, 'process');
+							const w = await waitShows('reading', MID);
+							row.pre = { ok: w.ok, shown: shown(w.sn) };
+						}
+						if (kase === 'r-lp') {
+							await setView(A, 'reading');
+							await parkRD();
+							row.preR = shown(await snap('reading'));
+						}
+						if (kase === 'closed') await setView('Lifecycle/other.md', 'reading');
+						if (patchKE) {
+							row.patched = await t.ev(`(() => { const S = window.__s538; const leaf = ${LEAF}; const out = []; const es = S.lpEmbeds(leaf, ${JSON.stringify(SRC)}).concat(S.rdEmbeds(leaf, ${JSON.stringify(SRC)})); for (const e of es) { const c = S.findChild(leaf.view, e); if (!c) continue; out.push((c.constructor && c.constructor.name) + ' data ' + S.H(c.data) + '/' + S.M(c.data) + ' -> ' + S.H(c.lastSavedData) + '/' + S.M(c.lastSavedData)); c.data = c.lastSavedData; } return out.join('; ') || 'no-child'; })()`);
+						}
+						// the change
+						await step('CHANGE');
+						row.changeLanded = await write(FIN, writer);
+						const curKind = kase === 'lp-r-lp' || kase === 'lp-only' ? 'lp' : kase === 'closed' ? null : 'reading';
+						if (curKind) {
+							const sn = await snap(curKind);
+							row.afterChange = { kind: curKind, shown: shown(sn), snap: sn };
+						}
+						// after
+						if (kase === 'lp-r-lp' || kase === 'closed') {
+							await setView(A, 'reading');
+							await parkRD();
+							row.midR = shown(await snap('reading'));
+							await setView(A, 'lp');
+						} else if (kase === 'r-lp' || kase === 'rfresh-lp') {
+							await setView(A, 'lp');
+						}
+						const finKind = kase === 'r-only' ? 'reading' : 'lp';
+						if (finKind === 'lp') await parkLP();
+						else await parkRD();
+						await t.sleep(400);
+						const sn = await snap(finKind);
+						row.final = { kind: finKind, shown: shown(sn), disk: val(t.read(B)), snap: sn };
+						row.stale = row.final.shown !== row.final.disk;
+						if (!plain) row.click = await click(finKind);
+					} catch (e) {
+						row.error = String((e && e.message) || e).slice(0, 400);
+					}
+					row.log = (await t.ev(`window.__s538.log.filter((x) => x.t >= ${tStart})`)).map((x) => { const { t: tt, k, ...rest } = x; return `${tt} ${k} ${JSON.stringify(rest)}`; });
+					rows.push(row);
+				}
+			}
+		}
+		await t.reset(B);
+		await setView('Lifecycle/other.md', 'reading');
+		s538Write(process.env.S538_ID ?? 'S538', rows);
+		const fmt = (r) => r.error ? `${r.kase}/${r.writer}#${r.rep}: ERROR ${r.error}` : `${r.kase}/${r.writer}#${r.rep}: pre ${JSON.stringify(r.pre)}${r.preR !== undefined ? ' preR ' + r.preR : ''} ${r.patched ? 'patched[' + r.patched + '] ' : ''}change ${r.changeLanded} afterChange ${r.afterChange ? r.afterChange.kind + ':' + r.afterChange.shown : '-'}${r.midR !== undefined ? ' midR ' + r.midR : ''} FINAL ${r.final.kind} shows ${r.final.shown} disk ${r.final.disk} stale=${r.stale}${r.click ? ` click ${r.click.clicked ? (r.click.landed ? 'LANDED' : 'REFUSED') : 'no-target'} ${JSON.stringify(r.click.notices || [])}` : ''} | embed ${JSON.stringify((r.final.snap.embeds[0] || {}).child)} entry ${JSON.stringify((r.final.snap.embeds[0] || {}).entry)}`;
+		return '\n  ' + rows.map(fmt).join('\n  ');
+	},
+});
+// S538P — the everyday trigger: A (LP or Reading) shows B's embed; a SECOND pane showing B toggles one hero's turn ON and then OFF again
+// (two real DSE writes; the second puts B back to the exact text A's embed first loaded). Then: what does A's embed show, and does a real
+// click in it land?
+SCENARIOS.push({
+	id: 'S538P',
+	async run(t) {
+		await t.ev(S538_INSTALL);
+		const B = S538_B;
+		const A = S538_A;
+		const SRC = 'lpembtracker';
+		const LEAF = 'window.__s538A';
+		const turns = (txt) => (String(txt).match(/has_taken_turn: true/g) || []).length;
+		const modes = (process.env.S538P_MODES ?? 'lp,reading').split(',');
+		const rows = [];
+		await t.ev(`(() => { if (!document.getElementById('s538-notice')) { const st = document.createElement('style'); st.id = 's538-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } return true; })()`);
+		for (const mode of modes) {
+			for (let rep = 0; rep < S538_REPS; rep++) {
+				const row = { mode, rep };
+				const tStart = await t.ev('window.__s538.now()');
+				try {
+					await t.reset(B);
+					await t.open('Lifecycle/other.md');
+					const st = mode === 'lp' ? { mode: 'source', source: false } : { mode: 'preview' };
+					await t.ev(`(async () => { const l = window.__s538A = app.workspace.getMostRecentLeaf(); await l.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(A)} }, ${JSON.stringify(st)}), active: true }); return true; })()`);
+					await t.sleep(1500);
+					const scroller = mode === 'lp' ? `${LEAF}.view.editor.cm.scrollDOM` : `${LEAF}.view.previewMode.renderer.previewEl`;
+					const list = mode === 'lp' ? `window.__s538.lpEmbeds(${LEAF}, ${JSON.stringify(SRC)})` : `window.__s538.rdEmbeds(${LEAF}, ${JSON.stringify(SRC)})`;
+					const park = async () => {
+						await t.ev(`(() => { ${scroller}.scrollTop = 0; return true; })()`);
+						for (let i = 0; i < 80 && !(await t.ev(`${list}.some((e) => e.isConnected)`)); i++) {
+							await t.ev(`(() => { const s = ${scroller}; s.scrollTop += Math.round(s.clientHeight * 0.6); return true; })()`);
+							await t.sleep(150);
+						}
+						for (let i = 0; i < 3; i++) {
+							await t.ev(`(() => { const s = ${scroller}; const e = ${list}.find((x) => x.isConnected); if (!e) return false; const sr = s.getBoundingClientRect(); s.scrollTop = e.getBoundingClientRect().top - sr.top + s.scrollTop - 80; return true; })()`);
+							await t.sleep(350);
+						}
+					};
+					await park();
+					const pressedA = () => t.ev(`(() => { const e = ${list}.find((x) => x.isConnected); return e ? e.querySelectorAll('button.dse-init__portrait-toggle[aria-pressed="true"]').length : null; })()`);
+					row.pre = await pressedA();
+					// second pane: B in Reading view
+					await t.ev(`(async () => { const b = app.workspace.getLeaf('split', 'vertical'); window.__s538B = b; await b.setViewState({ type: 'markdown', state: { file: ${JSON.stringify(B)}, mode: 'preview' }, active: false }); app.workspace.setActiveLeaf(window.__s538A, { focus: true }); return true; })()`);
+					await t.waitFor(`!!${t.root(TRACKER, 'window.__s538B')}`, 'tracker drawn in the second pane');
+					await t.sleep(800);
+					const clickB = async () => {
+						const before = t.read(B);
+						const ok = await t.ev(`(() => { const b = ${t.readingScope('window.__s538B')}.querySelector('button.dse-init__portrait-toggle'); if (!b) return false; b.click(); return true; })()`);
+						for (let i = 0; i < 40 && t.read(B) === before; i++) await t.sleep(100);
+						await t.sleep(1800);
+						return ok && t.read(B) !== before;
+					};
+					row.on = await clickB();
+					row.afterOn = { disk: turns(t.read(B)), embedA: await pressedA() };
+					row.off = await clickB();
+					row.afterOff = { disk: turns(t.read(B)), embedA: await pressedA(), diskIsOriginal: t.read(B) === FIXTURES[B] };
+					await t.ev(`(() => { if (window.__s538B) window.__s538B.detach(); window.__s538B = null; app.workspace.setActiveLeaf(window.__s538A, { focus: true }); return true; })()`);
+					await t.sleep(800);
+					await park();
+					row.final = { disk: turns(t.read(B)), embedA: await pressedA() };
+					row.stale = row.final.embedA !== row.final.disk;
+					// a real click on a visible toggle in A's embed
+					const at = await t.ev(`(() => { const s = ${scroller}; const sr = s.getBoundingClientRect(); const e = ${list}.find((x) => x.isConnected); if (!e) return null; const b = Array.from(e.querySelectorAll('button.dse-init__portrait-toggle')).find((x) => { const r = x.getBoundingClientRect(); return r.top > sr.top + 20 && r.bottom < sr.bottom - 20 && r.width > 0; }); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+					if (at) {
+						const m0 = await t.mark();
+						const before = t.read(B);
+						await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at.x, y: at.y });
+						await t.cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', x: at.x, y: at.y, button: 'left', buttons: 1, clickCount: 1 });
+						await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', x: at.x, y: at.y, button: 'left', buttons: 0, clickCount: 1 });
+						for (let i = 0; i < 40 && t.read(B) === before; i++) await t.sleep(100);
+						row.click = { landed: t.read(B) !== before, notices: await t.noticesSince(m0) };
+						await t.sleep(600);
+					} else row.click = { landed: null, why: 'no visible toggle' };
+				} catch (e) {
+					row.error = String((e && e.message) || e).slice(0, 400);
+				}
+				row.log = (await t.ev(`window.__s538.log.filter((x) => x.t >= ${tStart})`)).map((x) => { const { t: tt, k, ...rest } = x; return `${tt} ${k} ${JSON.stringify(rest)}`; });
+				rows.push(row);
+			}
+		}
+		await t.reset(B);
+		await t.open('Lifecycle/other.md');
+		s538Write(process.env.S538_ID ?? 'S538P', rows);
+		return '\n  ' + rows.map((r) => r.error ? `${r.mode}#${r.rep}: ERROR ${r.error}` : `${r.mode}#${r.rep}: A pre pressed ${r.pre}; pane-B toggle ON ${r.on} -> disk ${r.afterOn.disk} A ${r.afterOn.embedA}; toggle OFF ${r.off} -> disk ${r.afterOff.disk} (original ${r.afterOff.diskIsOriginal}) A ${r.afterOff.embedA}; FINAL disk ${r.final.disk} A shows ${r.final.embedA} stale=${r.stale}; click in A ${r.click.landed === true ? 'LANDED' : r.click.landed === false ? 'REFUSED' : 'n/a'} ${JSON.stringify(r.click.notices || r.click.why || [])}`).join('\n  ');
+	},
+});
+// S538U — "edit, then undo": A (LP) shows B's embed; a second pane has B open in Source mode; an edit there renames "Hero 01" to
+// "Hero 01x" (editor change, Obsidian autosaves it), then Undo in that editor restores the original text (autosaved again).
+SCENARIOS.push({
+	id: 'S538U',
+	async run(t) {
+		await t.ev(S538_INSTALL);
+		const B = S538_B;
+		const A = S538_A;
+		const SRC = 'lpembtracker';
+		const LEAF = 'window.__s538A';
+		const rows = [];
+		await t.ev(`(() => { if (!document.getElementById('s538-notice')) { const st = document.createElement('style'); st.id = 's538-notice'; st.textContent = '.notice-container { display: none !important; }'; document.head.appendChild(st); } return true; })()`);
+		for (const mode of (process.env.S538U_MODES ?? 'lp,reading').split(',')) {
+			for (let rep = 0; rep < S538_REPS; rep++) {
+				const row = { mode, rep };
+				try {
+					await t.reset(B);
+					await t.open('Lifecycle/other.md');
+					const st = mode === 'lp' ? { mode: 'source', source: false } : { mode: 'preview' };
+					await t.ev(`(async () => { const l = window.__s538A = app.workspace.getMostRecentLeaf(); await l.setViewState({ type: 'markdown', state: Object.assign({ file: ${JSON.stringify(A)} }, ${JSON.stringify(st)}), active: true }); return true; })()`);
+					await t.sleep(1500);
+					const scroller = mode === 'lp' ? `${LEAF}.view.editor.cm.scrollDOM` : `${LEAF}.view.previewMode.renderer.previewEl`;
+					const list = mode === 'lp' ? `window.__s538.lpEmbeds(${LEAF}, ${JSON.stringify(SRC)})` : `window.__s538.rdEmbeds(${LEAF}, ${JSON.stringify(SRC)})`;
+					const park = async () => {
+						await t.ev(`(() => { ${scroller}.scrollTop = 0; return true; })()`);
+						for (let i = 0; i < 80 && !(await t.ev(`${list}.some((e) => e.isConnected)`)); i++) {
+							await t.ev(`(() => { const s = ${scroller}; s.scrollTop += Math.round(s.clientHeight * 0.6); return true; })()`);
+							await t.sleep(150);
+						}
+						for (let i = 0; i < 3; i++) {
+							await t.ev(`(() => { const s = ${scroller}; const e = ${list}.find((x) => x.isConnected); if (!e) return false; const sr = s.getBoundingClientRect(); s.scrollTop = e.getBoundingClientRect().top - sr.top + s.scrollTop - 80; return true; })()`);
+							await t.sleep(350);
+						}
+					};
+					await park();
+					const nameA = () => t.ev(`(() => { const e = ${list}.find((x) => x.isConnected); if (!e) return null; const n = Array.from(e.querySelectorAll('.dse-init__name')).map((x) => x.textContent); return n.includes('Hero 01x') ? 'Hero 01x' : n.includes('Hero 01') ? 'Hero 01' : 'other:' + n[0]; })()`);
+					row.pre = await nameA();
+					await t.ev(`(async () => { const b = app.workspace.getLeaf('split', 'vertical'); window.__s538B = b; await b.setViewState({ type: 'markdown', state: { file: ${JSON.stringify(B)}, mode: 'source', source: true }, active: true }); return true; })()`);
+					await t.sleep(1200);
+					const waitDisk = async (pred) => { for (let i = 0; i < 60 && !pred(t.read(B)); i++) await t.sleep(100); await t.sleep(1500); return pred(t.read(B)); };
+					row.edit = await t.ev(`(() => { const ed = window.__s538B.view.editor; const text = ed.getValue(); const i = text.indexOf('"Hero 01"'); if (i < 0) return false; const from = ed.offsetToPos(i + 8); ed.replaceRange('x', from); return true; })()`);
+					row.editSaved = await waitDisk((s) => s.includes('"Hero 01x"'));
+					row.afterEdit = await nameA();
+					row.undo = await t.ev(`(() => { window.__s538B.view.editor.undo(); return true; })()`);
+					row.undoSaved = await waitDisk((s) => s === FIXTURES[B]);
+					row.afterUndo = await nameA();
+					await t.ev(`(() => { if (window.__s538B) window.__s538B.detach(); window.__s538B = null; app.workspace.setActiveLeaf(window.__s538A, { focus: true }); return true; })()`);
+					await t.sleep(800);
+					await park();
+					row.final = { diskIsOriginal: t.read(B) === FIXTURES[B], embedA: await nameA() };
+					row.stale = row.final.embedA !== 'Hero 01';
+					if (rep === 0) {
+						const r = await t.cdp.call('Page.captureScreenshot', { format: 'png' });
+						row.shot = path.join(S538_OUT, `sc538-r1-${S538_VAR}-undo-${mode}-stale.png`);
+						fs.writeFileSync(row.shot, Buffer.from(r.data, 'base64'));
+						// the same embed on disk text: hero names in B's file vs the card
+						row.diskFirstHero = (t.read(B).match(/name: "([^"]+)"/) || [])[1];
+					}
+					const at = await t.ev(`(() => { const s = ${scroller}; const sr = s.getBoundingClientRect(); const e = ${list}.find((x) => x.isConnected); if (!e) return null; const b = Array.from(e.querySelectorAll('button.dse-init__portrait-toggle')).find((x) => { const r = x.getBoundingClientRect(); return r.top > sr.top + 20 && r.bottom < sr.bottom - 20 && r.width > 0; }); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+					if (at) {
+						const m0 = await t.mark();
+						const before = t.read(B);
+						await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at.x, y: at.y });
+						await t.cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', x: at.x, y: at.y, button: 'left', buttons: 1, clickCount: 1 });
+						await t.cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', x: at.x, y: at.y, button: 'left', buttons: 0, clickCount: 1 });
+						for (let i = 0; i < 40 && t.read(B) === before; i++) await t.sleep(100);
+						row.click = { landed: t.read(B) !== before, notices: await t.noticesSince(m0) };
+						await t.sleep(600);
+					} else row.click = { landed: null, why: 'no visible toggle' };
+				} catch (e) {
+					row.error = String((e && e.message) || e).slice(0, 400);
+				}
+				rows.push(row);
+			}
+		}
+		await t.reset(B);
+		await t.open('Lifecycle/other.md');
+		s538Write(process.env.S538_ID ?? 'S538U', rows);
+		return '\n  ' + rows.map((r) => r.error ? `${r.mode}#${r.rep}: ERROR ${r.error}` : `${r.mode}#${r.rep}: A pre ${r.pre}; edit ${r.edit} saved ${r.editSaved} A ${r.afterEdit}; undo saved-as-original ${r.undoSaved} A ${r.afterUndo}; FINAL disk original ${r.final.diskIsOriginal} A shows ${r.final.embedA} stale=${r.stale}; click in A ${r.click.landed === true ? 'LANDED' : r.click.landed === false ? 'REFUSED' : 'n/a'} ${JSON.stringify(r.click.notices || r.click.why || [])}${r.shot ? ' shot ' + r.shot + ' disk first hero ' + r.diskFirstHero : ''}`).join('\n  ');
+	},
+});
+// ===== end SC-538 r1 PROBES =====

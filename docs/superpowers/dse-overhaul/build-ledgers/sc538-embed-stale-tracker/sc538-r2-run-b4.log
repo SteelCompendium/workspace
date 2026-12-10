@@ -1,0 +1,15 @@
+bundle stock main.js 8e969de241ee loadavg 3.56 4.50 5.95 7/3303 686293
+OBSIDIAN-LIFECYCLE start: obsidian 1.15.1, display :161, port 44501, 1 scenario(s)
+R2B info {"version":"1.15.1","plugin":true} fixture canon data {"experimental":true} flow b4
+R2B row b4/A:reading#0: steps[L,L] bytesReverted=true STALE=true card.malice=2 disk.malice=1 click=LANDED(WROTE A STATE THAT IS NOT disk+Dan-toggled) []
+R2B row b4/A:reading#1: steps[L,L] bytesReverted=true STALE=true card.malice=2 disk.malice=1 click=LANDED(WROTE A STATE THAT IS NOT disk+Dan-toggled) []
+R2B row b4/A:reading#2: steps[L,L] bytesReverted=true STALE=true card.malice=2 disk.malice=1 click=LANDED(WROTE A STATE THAT IS NOT disk+Dan-toggled) []
+R2B row b4/A:lp#0: steps[L,L] bytesReverted=true STALE=true card.malice=2 disk.malice=1 click=LANDED(WROTE A STATE THAT IS NOT disk+Dan-toggled) []
+R2B row b4/A:lp#1: steps[L,L] bytesReverted=true STALE=true card.malice=2 disk.malice=1 click=LANDED(WROTE A STATE THAT IS NOT disk+Dan-toggled) []
+R2B row b4/A:lp#2: steps[L,L] bytesReverted=true STALE=true card.malice=2 disk.malice=1 click=LANDED(WROTE A STATE THAT IS NOT disk+Dan-toggled) []
+OBSIDIAN-LIFECYCLE R2B ok (
+  b4/form edit+revert/A:reading/B:-: {"n":3,"reverted":3,"stale":3,"refused":0,"noEffect":0,"err":0}
+  b4/form edit+revert/A:lp/B:-: {"n":3,"reverted":3,"stale":3,"refused":0,"noEffect":0,"err":0})
+OBSIDIAN-LIFECYCLE done: 1/1 ok, 0 failed
+rc=0
+porcelain-after: [] head: d689b719

@@ -1,0 +1,826 @@
+{
+ "info": {
+  "version": "1.15.1",
+  "plugin": true
+ },
+ "rows": [
+  {
+   "flow": "b4",
+   "pair": "form edit+revert",
+   "aMode": "reading",
+   "bPane": null,
+   "rep": 0,
+   "adoption": "{\"experimental\":true}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "form: malice value 1 -> 2, Save",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 2\n```\n\nS-BOTTOM\n",
+     "rawBefore": "heroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1"
+    },
+    {
+     "name": "form: set it back to the original text, Save",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n",
+     "rawBefore": "heroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1"
+    }
+   ],
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 2,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": true,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": [],
+    "exact": false,
+    "afterSum": {
+     "title": "",
+     "round": 1,
+     "malice": 2,
+     "heroes": [
+      {
+       "name": "Alice",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Bob",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Cara",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Dan",
+       "stam": 30,
+       "conds": 0,
+       "turn": true
+      }
+     ]
+    }
+   },
+   "refused": false
+  },
+  {
+   "flow": "b4",
+   "pair": "form edit+revert",
+   "aMode": "reading",
+   "bPane": null,
+   "rep": 1,
+   "adoption": "{\"experimental\":true}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "form: malice value 1 -> 2, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    },
+    {
+     "name": "form: set it back to the original text, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    }
+   ],
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 2,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": true,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": [],
+    "exact": false,
+    "afterSum": {
+     "title": "",
+     "round": 1,
+     "malice": 2,
+     "heroes": [
+      {
+       "name": "Alice",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Bob",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Cara",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Dan",
+       "stam": 30,
+       "conds": 0,
+       "turn": true
+      }
+     ]
+    }
+   },
+   "refused": false
+  },
+  {
+   "flow": "b4",
+   "pair": "form edit+revert",
+   "aMode": "reading",
+   "bPane": null,
+   "rep": 2,
+   "adoption": "{\"experimental\":true}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "form: malice value 1 -> 2, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    },
+    {
+     "name": "form: set it back to the original text, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    }
+   ],
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 2,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": true,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": [],
+    "exact": false,
+    "afterSum": {
+     "title": "",
+     "round": 1,
+     "malice": 2,
+     "heroes": [
+      {
+       "name": "Alice",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Bob",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Cara",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Dan",
+       "stam": 30,
+       "conds": 0,
+       "turn": true
+      }
+     ]
+    }
+   },
+   "refused": false
+  },
+  {
+   "flow": "b4",
+   "pair": "form edit+revert",
+   "aMode": "lp",
+   "bPane": null,
+   "rep": 0,
+   "adoption": "{\"experimental\":true}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "form: malice value 1 -> 2, Save",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 2\n```\n\nS-BOTTOM\n",
+     "rawBefore": "heroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1"
+    },
+    {
+     "name": "form: set it back to the original text, Save",
+     "landed": true,
+     "err": null,
+     "notices": [],
+     "diskAfter": "# r2trk\n\nS-TOP\n\n```ds-initiative\nheroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1\n```\n\nS-BOTTOM\n",
+     "rawBefore": "heroes:\n  - name: Alice\n    max_stamina: 30\n  - name: Bob\n    max_stamina: 30\n  - name: Cara\n    max_stamina: 30\n  - name: Dan\n    max_stamina: 30\nenemy_groups: []\nmalice:\n  value: 1"
+    }
+   ],
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 2,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": true,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": [],
+    "exact": false,
+    "afterSum": {
+     "title": "",
+     "round": 1,
+     "malice": 2,
+     "heroes": [
+      {
+       "name": "Alice",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Bob",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Cara",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Dan",
+       "stam": 30,
+       "conds": 0,
+       "turn": true
+      }
+     ]
+    }
+   },
+   "refused": false
+  },
+  {
+   "flow": "b4",
+   "pair": "form edit+revert",
+   "aMode": "lp",
+   "bPane": null,
+   "rep": 1,
+   "adoption": "{\"experimental\":true}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "form: malice value 1 -> 2, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    },
+    {
+     "name": "form: set it back to the original text, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    }
+   ],
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 2,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": true,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": [],
+    "exact": false,
+    "afterSum": {
+     "title": "",
+     "round": 1,
+     "malice": 2,
+     "heroes": [
+      {
+       "name": "Alice",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Bob",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Cara",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Dan",
+       "stam": 30,
+       "conds": 0,
+       "turn": true
+      }
+     ]
+    }
+   },
+   "refused": false
+  },
+  {
+   "flow": "b4",
+   "pair": "form edit+revert",
+   "aMode": "lp",
+   "bPane": null,
+   "rep": 2,
+   "adoption": "{\"experimental\":true}",
+   "fix": "canon",
+   "steps": [
+    {
+     "name": "form: malice value 1 -> 2, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    },
+    {
+     "name": "form: set it back to the original text, Save",
+     "landed": true,
+     "err": null,
+     "notices": []
+    }
+   ],
+   "finalBytesEqualStart": true,
+   "diff": {
+    "onlyStart": [],
+    "onlyEnd": [],
+    "lenStart": 21,
+    "lenEnd": 21
+   },
+   "cardA": {
+    "title": "",
+    "round": 1,
+    "malice": 2,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false,
+      "acts": 0
+     }
+    ]
+   },
+   "disk": {
+    "title": "",
+    "round": 1,
+    "malice": 1,
+    "heroes": [
+     {
+      "name": "Alice",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Bob",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Cara",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     },
+     {
+      "name": "Dan",
+      "stam": 30,
+      "conds": 0,
+      "turn": false
+     }
+    ]
+   },
+   "stale": true,
+   "click": {
+    "landed": true,
+    "err": null,
+    "notices": [],
+    "exact": false,
+    "afterSum": {
+     "title": "",
+     "round": 1,
+     "malice": 2,
+     "heroes": [
+      {
+       "name": "Alice",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Bob",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Cara",
+       "stam": 30,
+       "conds": 0,
+       "turn": false
+      },
+      {
+       "name": "Dan",
+       "stam": 30,
+       "conds": 0,
+       "turn": true
+      }
+     ]
+    }
+   },
+   "refused": false
+  }
+ ]
+}

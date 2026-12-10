@@ -1,0 +1,10 @@
+2355203 1 onFileChanged(e,i,r){
+2355397 1 async loadFile(){let{app:e,file:i,headerEl:r
+2356156 2 loadFileInternal(e,i){
+1837694 3 this.registerEvent(this.app.metadataCache.on("changed",this.onFileChan
+2652081 1 Lt=R1(B,ct=>ct.sourcePath===F&&ct.href===kt)
+1764915 1 toDOM(e){let i=this.containerEl;return i||
+2638843 1 initDOM(e){let{app:i,sourcePath:r,href:n,title:a,depth:s}=this
+2348680 1 this.registerExtensions(qr,(e,i,r)=>e.displayMode?new t3(e,i,r):new dr
+2355546 1 n.registerEvent(e.workspace.on("quick-preview"
+onFileChanged(e,i,r){e===this.file&&i!==this.data&&!this.dirty&&this.loadFileInternal(i,r)}onFileRename(e,i){e instanceo

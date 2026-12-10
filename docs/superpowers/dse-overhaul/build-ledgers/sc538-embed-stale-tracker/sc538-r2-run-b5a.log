@@ -1,0 +1,19 @@
+bundle stock main.js 8e969de241ee loadavg 3.19 3.66 5.12 5/3300 693161
+OBSIDIAN-LIFECYCLE start: obsidian 1.15.1, display :161, port 37725, 1 scenario(s)
+R2B info {"version":"1.15.1","plugin":true} fixture canon data {} flow b5
+R2B row b5/action/A:reading/B:-#0: steps[L,L] bytesReverted=false STALE=false click=LANDED toggle:other(stale=false,click=LANDED) back(stale=false) 
+R2B row b5/action/A:reading/B:-#1: steps[L,L] bytesReverted=false STALE=false click=LANDED toggle:other(stale=false,click=LANDED) back(stale=false) 
+R2B row b5/action/A:reading/B:-#2: steps[L,L] bytesReverted=false STALE=false click=LANDED toggle:other(stale=false,click=LANDED) back(stale=false) 
+R2B row b5/malice/A:reading/B:-#0: steps[L,L] bytesReverted=true STALE=false click=LANDED toggle:other(stale=true,click=REFUSED) back(stale=false) 
+R2B row b5/malice/A:reading/B:-#1: steps[L,L] bytesReverted=true STALE=false click=LANDED toggle:other(stale=true,click=REFUSED) back(stale=false) 
+R2B row b5/malice/A:reading/B:-#2: steps[L,L] bytesReverted=true STALE=false click=LANDED toggle:other(stale=true,click=REFUSED) back(stale=false) 
+R2B row b5/title/A:reading/B:-#0: steps[L,L] bytesReverted=true STALE=false click=LANDED toggle:other(stale=true,click=REFUSED) back(stale=false) 
+R2B row b5/title/A:reading/B:-#1: steps[L,L] bytesReverted=true STALE=false click=LANDED toggle:other(stale=true,click=REFUSED) back(stale=false) 
+R2B row b5/title/A:reading/B:-#2: steps[L,L] bytesReverted=true STALE=false click=LANDED toggle:other(stale=true,click=REFUSED) back(stale=false) 
+OBSIDIAN-LIFECYCLE R2B ok (
+  b5/action/A:reading/B:-: {"n":3,"reverted":0,"stale":0,"refused":0,"noEffect":0,"err":0}
+  b5/malice/A:reading/B:-: {"n":3,"reverted":3,"stale":0,"refused":0,"noEffect":0,"err":0}
+  b5/title/A:reading/B:-: {"n":3,"reverted":3,"stale":0,"refused":0,"noEffect":0,"err":0})
+OBSIDIAN-LIFECYCLE done: 1/1 ok, 0 failed
+rc=0
+porcelain-after: [] head: d689b719

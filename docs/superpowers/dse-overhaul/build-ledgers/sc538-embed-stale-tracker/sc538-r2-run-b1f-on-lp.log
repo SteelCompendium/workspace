@@ -1,0 +1,19 @@
+bundle stock main.js 8e969de241ee loadavg 4.05 4.04 5.44 5/3281 690713
+OBSIDIAN-LIFECYCLE start: obsidian 1.15.1, display :161, port 39335, 1 scenario(s)
+R2B info {"version":"1.15.1","plugin":true} fixture canon data {} flow b1
+R2B row b1/dmg/A:lp/B:-#0: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/dmg/A:lp/B:-#1: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/dmg/A:lp/B:-#2: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/cond/A:lp/B:-#0: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/cond/A:lp/B:-#1: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/cond/A:lp/B:-#2: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/turn/A:lp/B:-#0: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/turn/A:lp/B:-#1: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+R2B row b1/turn/A:lp/B:-#2: steps[L,L] bytesReverted=true STALE=false click=LANDED 
+OBSIDIAN-LIFECYCLE R2B ok (
+  b1/dmg/A:lp/B:-: {"n":3,"reverted":3,"stale":0,"refused":0,"noEffect":0,"err":0}
+  b1/cond/A:lp/B:-: {"n":3,"reverted":3,"stale":0,"refused":0,"noEffect":0,"err":0}
+  b1/turn/A:lp/B:-: {"n":3,"reverted":3,"stale":0,"refused":0,"noEffect":0,"err":0})
+OBSIDIAN-LIFECYCLE done: 1/1 ok, 0 failed
+rc=0
+porcelain-after: [] head: d689b719
