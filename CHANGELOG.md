@@ -35,6 +35,10 @@ go under an *Internal* sub-heading.
   Now nothing is written, the cursor stays, and a message says "The cursor is inside another block, so nothing was inserted" (or "...inside the note's properties..."). This covers any block: any language, in a callout, under a list item, one that is not closed. The start of a block's opening line and the end of its closing line count as outside, so the new block lands above or below. With several cursors, one of them inside is enough to refuse.
   Not covered: the `/ds` list still appears in those places (SC-676); picking from it there is refused with the same message.
 
+- **DSE plugin: Montage Test, Set limits… has Easy, Moderate and Hard buttons (SC-691).**
+  The **Set limits…** window in the montage's menu has three new buttons. Each fills the success limit and failure limit with the book's numbers for the number of heroes on the board, for example 4 / 2 for Moderate with three heroes. Nothing is saved until you press **Save**, and you can still type your own numbers.
+  With no heroes on the board the buttons show the numbers for five heroes. The limits do not change on their own when a hero is added or removed later; press the button again for new numbers. The labels and fields in the window now line up.
+
 - **DSE plugin: Montage Test, a hero can now be removed (SC-690).**
   The montage's menu (hover the card) has a new item, **Remove a hero**, right after **Add a hero**. It opens a small window listing the heroes on the board; pick one and press the button, which names the hero (for example **Remove Bram**).
   The hero's row, their skills and every action logged for them are taken out of the note, and the successes and failures totals drop to match. The window says how many logged actions go before you press the button. Removing a hero cannot be undone. Cancel or Escape closes the window and changes nothing.
