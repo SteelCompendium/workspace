@@ -112,6 +112,11 @@ origin/main` reset. Commit/stash it, or move it into an env, then re-run.
 
 ## Gotchas
 
+- **Archived env tips live under `refs/archive/<effort>/<env>/…`** in the main checkout's repos (SC-387,
+  2026-12-10: the six finished envs removed then: sc191-montage-design, sc-201, sc201-finish,
+  sc201-project-cards, sc-277, sc-300). They are hidden from `git branch`; list them with
+  `git -C <repo> for-each-ref refs/archive/`. Unmerged work parked for later sits on GitHub as `wip/<env>`
+  branches (dse: sc471, sc663, sc667, sc691; workspace: sc471, sc667).
 - **Step-by-step landing mechanics (pre-flight, cleanliness, verification order) now live
   in the `land-stack` skill** — the items below are the short version.
 - **`wt-finish` hazards (one caused real commit loss, 2026-07-18):**
