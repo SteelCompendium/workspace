@@ -247,3 +247,12 @@ on develop (545a4804) — rebase onto it and keep its changes.
   CHANGELOG bullet) on main 3f2a00df; dse pointer bump left to the lander.
   Result comment posted to SC-419 (no ask; ticket stays Awaiting until landed).
   LAND-READY reported to dispatcher.
+
+## LANDED (2026-12-11)
+- dse develop 48b4c2c5 (pushed 1c7e9c73..48b4c2c5, 61 commits); workspace main merge 89531295,
+  bookkeeping 0dc852c5. Worktree removed. Ledger preserved at
+  docs/superpowers/dse-overhaul/build-ledgers/sc419-dse-7-docs/ (copy taken before this
+  section). dse-verify CURRENT carries SC-419 numbers + the SC-725 workaround.
+- develop CI (Plugin CI + docs ci, which publishes the `dev` docs) started on push.
+- Ticket -> Done; landed comment posted. Follow-ups: SC-717, SC-718, SC-720, SC-721, SC-722, SC-725
+  (all Backlog), plus SC-707 (landed before this ticket).
