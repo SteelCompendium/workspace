@@ -195,3 +195,12 @@ a07ec3404ce4c614e. No trailers.
 **O16.** G-S112 → filed **SC-719** (High, Backlog, DSE 7.0.0). Report land-ready with lifecycle 63/64
   explained; the dispatcher decides whether 63/64 with a base-identical failure meets the gate.
   Authoring e2e flakes under load → drop (pass alone; not our code; SC-668-class load flakes known).
+
+## LANDED (2026-12-10)
+
+Landed by the dispatcher: dse develop 545a4804..1c7e9c73 (pushed); workspace main merge 765d6ac1
+(bookkeeping ca49e16e). Worktree removed. Ledger preserved here. dse-verify CURRENT carries the
+numbers: jest 15116/2, e2e 951/970 ok 0 failed 19 known-bug 540/540, lifecycle 63/64 (G-S112 →
+SC-719, base-identical), shots/freeze/parity carry. Follow-ups filed: SC-710 (migrated edited note
+trashed after upstream removal), SC-714 (revisit keep vs replace; Scott's S1), SC-719 (G-S112 gate).
+SC-694 → Done.
