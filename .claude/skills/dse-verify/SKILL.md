@@ -102,7 +102,8 @@ future changes"). A landing without a green full run (0 failed, coverage Y/Y) is
   load flakes (128 tests never started; 13 failures that all passed alone). Wrap every FULL e2e or lifecycle run:
   `flock /tmp/dse-full-gate.lock <the usual command>` (`/home/linuxbrew/.linuxbrew/bin/flock`; blocks until
   free). Single-test / single-element reruns skip it. A failure outside your code under high load is a flake
-  suspect: rerun those tests alone before acting on it.
+  suspect: rerun those tests alone before acting on it. Threshold seen by the SC-710 owner: a full e2e run becomes
+  unreliable once host load passes about 15, because Obsidian misses the runner's 60 s startup wait. Check `uptime` first.
 - **One shared private display; the runner parks the X pointer (SC-539).** All shards' Obsidian windows live on
   the one private Xvfb (no window manager; each window opens at 1024x800+288+200, then the driver resizes it to
   1440x1100+288+200; both rectangles contain the screen centre). Xvfb starts its pointer at the screen centre,
@@ -1556,7 +1557,10 @@ devbox run -- bash -c 'cd /abs/path/draw-steel-elements && npm run build-no-chec
 
 ## Current expected numbers (drift — verify against current main)
 
-**CURRENT — dse `develop` @ `5561e4c3` (2026-12-11; SC-393 landed on `a6dc9321`; the initiative tracker no longer shows `NaN` for text Stamina: a companion or champion under heroes is a "Stamina not set" row with a Set max Stamina button, a hero-side creature under Enemy groups is a message row (the rest of its group keeps working), `5 | 5` / `6 | 6 | 6` read as per-minion Stamina, `.nan` in notes repaired; **shots 636 → 656**; no freeze rebaseline; filed SC-715, SC-716, SC-729, SC-730, SC-731):**
+**CURRENT — dse `develop` @ `294372be` (2026-12-11; SC-710 landed on `5561e4c3`; in a vault that ran the 7.0.0 migration, a compendium note you edited stays put on every later Sync after a release removes it (the migration's moved-notes list is emptied by the first real Sync just before it saves its sync record, and "Sync without moving" / "Sync the compendium now" bring moved notes into the sync record first); `styles.css` identical to a clean `5561e4c3` build; filed SC-732):**
+tsc (incl. `tsc -p e2e`) and lint clean · jest **15413 passed / 2 skipped** (fresh) · e2e **`OBSIDIAN-E2E done: 1006/1022 ok, 0 failed, 16 known-bug, coverage: 558/558 pairs`** · lifecycle **63/64** — G-S112 is SC-719 · shots **656**, freeze **280/280**, parity **0 / 0 / 24** carry. Numbers as reported by the SC-710 owner (Opus 5.5); the dispatcher relayed, not re-ran.
+
+**PREVIOUS — dse `develop` @ `5561e4c3` (2026-12-11; SC-393 landed on `a6dc9321`; the initiative tracker no longer shows `NaN` for text Stamina: a companion or champion under heroes is a "Stamina not set" row with a Set max Stamina button, a hero-side creature under Enemy groups is a message row (the rest of its group keeps working), `5 | 5` / `6 | 6 | 6` read as per-minion Stamina, `.nan` in notes repaired; **shots 636 → 656**; no freeze rebaseline; filed SC-715, SC-716, SC-729, SC-730, SC-731):**
 tsc (incl. `tsc -p e2e`) and lint clean · jest **15385 passed / 1 skipped** · e2e **`OBSIDIAN-E2E done: 1005/1021 ok, 0 failed, 16 known-bug, coverage: 558/558 pairs`** (reviewer's fresh full run under the gate lock; the implementer's last run had one CTR-W12 failure, passes alone) · lifecycle **63/64** — G-S112 is SC-719 · shots **656**, freeze **280/280**, parity **0 / 0 / 24**. Numbers as reported by the SC-393 owner (Opus 5.5); the dispatcher relayed, not re-ran.
 
 **PREVIOUS — dse `develop` @ `a6dc9321` (2026-12-11; SC-693 landed on `bcaf10bc`; an Enter pressed before the `/ds` list catches up inserts the block for the full typed name with no stray letters, and the same fix covers the in-block field-name lists, including SC-707's nested ones (Scott's ruling "1"); `styles.css` identical to a clean `bcaf10bc` build; ⚠️ e2e ids `CTR-U01`, `CTR-W01`, `CTR-W02` are each used twice on develop):**
