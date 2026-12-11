@@ -233,3 +233,13 @@ SC-719); styles.css cd9f2a2b… = clean base -> shots 656 / freeze 280/280 / par
 At landing: delete local backup branches sc710-pre-rebase-r4, -r4b, -r4c, -r4d, -r6 (dse +
 superproject); preserve this ledger to docs/superpowers/dse-overhaul/build-ledgers/. Follow-up filed:
 SC-732. No Scott ask open.
+
+## LANDED (2026-12-11)
+
+Landed by the dispatcher: dse develop 5561e4c3..294372be; workspace pointer bump 1922323c, merge
+4d90c515, bookkeeping 4cb7da98 (ledger preserved, dse-verify CURRENT + the load-above-15 note on the
+flock bullet, handoff). Worktree removed (dse backup branches went with it); the five superproject
+sc710-pre-rebase-* branches deleted. Owner verified origin/develop = 294372be and origin/main has
+4cb7da98. Landed comment posted (`sc710-comment-landed.md`), SC-710 -> Done. Follow-up filed during
+the effort: SC-732 (Low, Backlog). Workers used: r1 designer aad86a2113a06ae24, implementer
+ad2976391753840bc (r2/r4/r6), reviewer acc93f3a9c577dd91 (r3/r5/r7).
