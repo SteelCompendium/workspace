@@ -8,6 +8,11 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **DSE plugin: the initiative tracker no longer shows or saves "NaN" Stamina for creatures whose statblock has no number, and hero-side creatures stay out of Enemy groups (SC-393).**
+  A beastheart companion (Stamina "= yours"), a summoner champion ("SPECIAL") or a summoner minion ("5 | 5") in a tracker read `NaN/NaN` with the label "Steady", and the first click wrote `max_stamina: .nan` into your note, which then stayed broken.
+  Now a companion or champion in Heroes shows "Stamina not set" with the statblock's own text quoted, an empty grey bar and a Set max Stamina button that writes `max_stamina:` onto that entry; on canvas the badge shows without the button. Enemy minions written `6 | 6 | 6` read as 6 per minion. Any hand-typed `max_stamina` that is not a whole number above 0 (`0`, `-3`, `60.5`) shows the same badge instead of an error card, and a quoted `"60"` works. Notes already holding `.nan` are repaired silently.
+  A companion, champion, retainer or summoner minion placed in Enemy groups shows a message row ("Wolf is a beastheart companion. It belongs to a hero, so it can't be an enemy.") with no controls; the rest of the encounter, including the rest of that squad and its captain, keeps working, and the tracker never changes that entry. Summoner minions can't be tracked on the hero side yet (SC-715). The encounter builder reads Stamina the same way and refuses the same creatures.
+
 - **DSE plugin: the plugin's docs are rewritten for people who have never written YAML (SC-419).**
   A "YAML in 5 minutes" page, a glossary, and one page per element that shows how to use it at the table first and then how to set it up, with numbered notes on every example.
   New help pages: "Something isn't working" and "What works and what doesn't yet". The docs now say blocks work in Live Preview, and every docs screenshot and GIF is regenerated.
