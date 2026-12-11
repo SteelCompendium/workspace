@@ -214,3 +214,12 @@ lifecycle 63/64 (G-S112 = SC-719); shots 636; freeze 280/280; parity 0/0/24; sty
   If Scott answers "yes" to comment 3 after landing: a small follow-on (authored max_stamina on a summoner-minion
   entry in Enemy groups = not refused) — new ticket or reopen per dispatcher.
 - 2026-12-11: workspace CHANGELOG bullet committed on superproject branch: c5d32739 (parent f67b19c3), dse pointer left unstaged. Sent sha to dispatcher.
+
+## LANDED / close-out (2026-12-11)
+- Landed by the dispatcher: dse develop 5561e4c3, workspace merge 538c4fbd, bookkeeping 96a9fcaf. Worktree removed.
+  Ledger preserved at docs/superpowers/dse-overhaul/build-ledgers/sc393-stamina-nan/.
+- Owner close-out: posted landed note; SC-393 -> Done, Needs Review removed.
+- The open comment-3 question (summoner minion with authored max_stamina in Enemy groups) moved to SC-733
+  (In Progress + Needs Review, related SC-393, no project), self-contained ask. Shipped behaviour = "No" (refused)
+  until Scott answers.
+- Backlog follow-ups from this effort: SC-715, SC-716, SC-729, SC-730, SC-731 (+ SC-452 from r1).
