@@ -97,6 +97,12 @@ future changes"). A landing without a green full run (0 failed, coverage Y/Y) is
   caveat: this holds once every worktree is on SC-546 or later. Until then, an un-rebased lifecycle or docs-shots
   run started in the same instant can still land on a new run's display, so rebase before running lifecycle
   concurrently.
+- **Full e2e / lifecycle runs take one shared host lock (dispatcher rule, 2026-12-11).** Several owners' full
+  runs overlapping drove load to 20–50 and made SC-693's full e2e fail on Obsidian setup timeouts and
+  load flakes (128 tests never started; 13 failures that all passed alone). Wrap every FULL e2e or lifecycle run:
+  `flock /tmp/dse-full-gate.lock <the usual command>` (`/home/linuxbrew/.linuxbrew/bin/flock`; blocks until
+  free). Single-test / single-element reruns skip it. A failure outside your code under high load is a flake
+  suspect: rerun those tests alone before acting on it.
 - **One shared private display; the runner parks the X pointer (SC-539).** All shards' Obsidian windows live on
   the one private Xvfb (no window manager; each window opens at 1024x800+288+200, then the driver resizes it to
   1440x1100+288+200; both rectangles contain the screen centre). Xvfb starts its pointer at the screen centre,
