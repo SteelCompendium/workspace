@@ -1,0 +1,180 @@
+// SC-393 r1 SCRATCH PROBE — deleted after the survey. Not a gate.
+import * as fs from 'fs';
+import * as path from 'path';
+import { ElementPipeline } from '../../../src/framework/pipeline';
+import { PERSIST_DEBOUNCE_MS } from '../../../src/framework/view';
+import { initiativeElement } from '../../../src/elements/initiative/definition';
+import { parse, serialize } from '../../../src/elements/initiative/model';
+import { resolveInitiativeRefs } from '../../../src/elements/initiative/resolveRefs';
+import { parseEncounterData } from '@drawSteelAdmonition/EncounterData';
+import { DEFAULT_SETTINGS } from '@model/Settings';
+import { parseYaml, stringifyYaml, App } from '../../mocks/obsidian';
+import { createReferenceService } from '../../../src/framework/seams/refs';
+import { makeCompendiumDeps } from './_refHarness';
+import { makeHost, lastWrite, openStaminaModal, pressDamage, pressHealing, applyBtn, btn } from '../_staminaHarness';
+
+const OUT = '/home/scott/code/steelCompendium/workspace/.superpowers/sdd/sc393-stamina-nan/sc393-r1-probe.json';
+const MD = '/home/scott/code/steelCompendium/workspace/data/data-unified/en/unified/md-dse';
+const results: Record<string, unknown> = {};
+const J = (v: unknown) => JSON.parse(JSON.stringify(v, (_k, x) => (typeof x === 'number' && isNaN(x) ? 'NaN' : x)));
+
+const REAL = {
+	SPECIAL: 'monster/champion/summoner/demon/statblock/demon-lords-aspect.md',
+	'17 | 17': 'monster/minion/summoner/demon/statblock/gorrre.md',
+	'5 | 5': 'monster/minion/summoner/demon/statblock/archer-spittlich.md',
+	'6 | 6 | 6 (rival)': 'monster/rival/2nd-echelon/summoner/minion/statblock/ceaseless-mournling.md',
+	'= yours': 'monster/companion/beastheart/statblock/wolf.md',
+	'"5" (control)': 'monster/goblin/statblock/goblin-spinecleaver.md',
+};
+const sccOf = (rel: string) => /^scc: (.*)$/m.exec(fs.readFileSync(path.join(MD, rel), 'utf8'))![1];
+
+function seed(vault: any) {
+	for (const rel of Object.values(REAL)) {
+		vault.setFile(`${DEFAULT_SETTINGS.compendiumDestinationDirectory}/${rel}`, fs.readFileSync(path.join(MD, rel), 'utf8'));
+	}
+}
+
+afterAll(() => {
+	fs.writeFileSync(OUT, JSON.stringify(results, null, 2));
+});
+
+afterEach(() => {
+	jest.useRealTimers();
+	document.body.innerHTML = '';
+});
+
+// ---------- 1. model level: legacy oracle vs live pipeline (bare-path refs, one note per string)
+describe('model', () => {
+	const strings = ['SPECIAL', '5 | 5', '17 | 17', '= yours', '40'];
+	for (const s of strings) {
+		test(`model ${s}`, async () => {
+			const app = new App();
+			(app.vault as any).setFile('SB.md', ['```ds-sb', 'name: Probe', `stamina: ${s}`, '```'].join('\n'));
+			const src = `heroes:\n  - statblock: SB\nenemy_groups:\n  - name: Solo\n    creatures:\n      - statblock: SB\n        amount: 2\n  - name: Squad\n    is_squad: true\n    creatures:\n      - statblock: SB\n        amount: 4\n        squad_role: minion\nmalice:\n  value: 0\n`;
+			const out: Record<string, unknown> = {};
+			try {
+				const legacy = await parseEncounterData(src, app as any, DEFAULT_SETTINGS);
+				out.legacy = J(legacy);
+			} catch (e) {
+				out.legacyError = (e as Error).message;
+			}
+			try {
+				const refs = createReferenceService(app as any, DEFAULT_SETTINGS);
+				const m = await resolveInitiativeRefs(parse(parseYaml(src), src), refs);
+				out.live = J(m);
+				const ser = serialize(m);
+				out.serialized = ser;
+				const back = parseYaml(ser);
+				out.reparsedHeroMax = String(back.heroes[0].max_stamina);
+				out.reparsedTypeof = typeof back.heroes[0].max_stamina;
+				// second load of the written note (statblock still NaN-yielding)
+				const m2 = await resolveInitiativeRefs(parse(parseYaml(ser), ser), refs);
+				out.secondLoadHero = J(m2.heroes[0]);
+			} catch (e) {
+				out.liveError = (e as Error).message;
+			}
+			results[`model:${s}`] = out;
+		});
+	}
+
+	test('escape hatches', async () => {
+		const app = new App();
+		(app.vault as any).setFile('SB.md', ['```ds-sb', 'name: Probe', 'stamina: SPECIAL', '```'].join('\n'));
+		const refs = createReferenceService(app as any, DEFAULT_SETTINGS);
+		const out: Record<string, unknown> = {};
+		for (const [label, max] of [['explicit 60', 60], ['explicit 0 (builder parseInt||0)', 0], ['explicit "60" string', '"60"']] as const) {
+			const src = `heroes: []\nenemy_groups:\n  - name: G\n    creatures:\n      - statblock: SB\n        max_stamina: ${max}\n        amount: 1\nmalice:\n  value: 0\n`;
+			try {
+				const m = await resolveInitiativeRefs(parse(parseYaml(src), src), refs);
+				out[label] = J(m.enemy_groups[0].creatures[0]);
+			} catch (e) {
+				out[label] = { error: (e as Error).message };
+			}
+		}
+		out.builderParseInt = Object.fromEntries(['SPECIAL', '5 | 5', '17 | 17', '= yours', '40'].map((s) => [s, parseInt(s, 10) || 0]));
+		out.unaryPlus = Object.fromEntries(['SPECIAL', '5 | 5', '17 | 17', '= yours', '40'].map((s) => [s, String(+s)]));
+		out.yamlNaN = { stringify: stringifyYaml({ x: NaN }), parseBack: String(parseYaml('x: .nan').x) };
+		results['escapeHatches'] = out;
+	});
+});
+
+// ---------- 2. real pipeline render of ds-initiative with real data-unified statblocks via scc refs
+describe('render', () => {
+	for (const [label, rel] of Object.entries(REAL)) {
+		test(`render ${label}`, async () => {
+			const { deps, vault } = makeCompendiumDeps();
+			seed(vault);
+			const code = `scc.v1:${sccOf(rel)}`;
+			const minion = label.includes('|');
+			const companion = label === '= yours';
+			const src = companion
+				? `heroes:\n  - statblock: ${code}\nenemy_groups: []\nmalice:\n  value: 0\n`
+				: minion
+					? `heroes: []\nenemy_groups:\n  - name: Squad\n    is_squad: true\n    creatures:\n      - statblock: ${code}\n        amount: 2\n        squad_role: minion\nmalice:\n  value: 0\n`
+					: `heroes: []\nenemy_groups:\n  - name: Solo\n    creatures:\n      - statblock: ${code}\n        amount: 1\nmalice:\n  value: 0\n`;
+			const host = makeHost('ds-initiative');
+			const out: Record<string, unknown> = { src };
+			await new ElementPipeline(deps).run(initiativeElement, src, host);
+			const root = host.containerEl.firstElementChild as HTMLElement | null;
+			out.rootClass = root?.className;
+			out.errorText = root?.querySelector('[class*="error"]')?.textContent ?? null;
+			out.staminaTexts = Array.from(host.containerEl.querySelectorAll('.dse-init__stamina, .dse-init__cell-stamina')).map((e) => `${e.textContent} [state=${e.getAttribute('data-state')}]`);
+			out.barNumbers = Array.from(host.containerEl.querySelectorAll('.dse-stamina__ccur, .dse-stamina__cmax, [class*="stamina__c"]')).map((e) => `${e.className}=${e.textContent}`).slice(0, 12);
+			out.barStyleWidths = Array.from(host.containerEl.querySelectorAll('[style*="width"], [style*="--"]')).map((e) => (e as HTMLElement).getAttribute('style')).filter((s) => s && /stamina|width|nan/i.test(s)).slice(0, 8);
+			out.anyNaNInDom = /NaN/.test(host.containerEl.textContent ?? '') || /NaN/.test(host.containerEl.innerHTML);
+			// trigger an ordinary persist: Advance round
+			jest.useFakeTimers();
+			const adv = host.containerEl.querySelector<HTMLElement>('[aria-label="Advance round"]');
+			out.advanceFound = !!adv;
+			adv?.click();
+			await jest.advanceTimersByTimeAsync(PERSIST_DEBOUNCE_MS + 50);
+			out.writes = host.replaceSource.mock.calls.length;
+			out.lastWrite = lastWrite(host);
+			out.lastWriteHasNan = /\.nan|NaN/i.test(lastWrite(host) ?? '');
+			// re-render from what was written
+			jest.useRealTimers();
+			if (lastWrite(host)) {
+				const host2 = makeHost('ds-initiative');
+				await new ElementPipeline(deps).run(initiativeElement, lastWrite(host)!, host2);
+				out.reRenderStaminaTexts = Array.from(host2.containerEl.querySelectorAll('.dse-init__stamina, .dse-init__cell-stamina')).map((e) => e.textContent);
+				out.reRenderError = host2.containerEl.querySelector('[class*="error"]')?.textContent ?? null;
+			}
+			results[`render:${label}`] = out;
+		});
+	}
+});
+
+// ---------- 3. downstream math: the stamina modal over a NaN max
+describe('modal', () => {
+	for (const isHero of [true, false]) {
+		test(`modal NaN max isHero=${isHero}`, async () => {
+			const out: Record<string, unknown> = {};
+			const { content, bar, updateCallback } = openStaminaModal({ max: NaN, current: NaN, temp: 0, isHero });
+			out.maxText = content.querySelector('.dse-sedit__max')?.textContent ?? null;
+			out.allText = (content.textContent ?? '').replace(/\s+/g, ' ').slice(0, 400);
+			pressDamage(content, 5);
+			out.afterDamageLabel = applyBtn(content).textContent;
+			applyBtn(content).click();
+			out.afterApplyCurrent = String(bar.current_stamina);
+			out.updateCalls = updateCallback.mock.calls.length;
+			results[`modal:hero=${isHero}`] = out;
+		});
+	}
+	test('modal NaN max but real current 30 (explicit current_stamina in note)', async () => {
+		const out: Record<string, unknown> = {};
+		const { content, bar } = openStaminaModal({ max: NaN, current: 30, temp: 0, isHero: false });
+		pressDamage(content, 5);
+		out.damageLabel = applyBtn(content).textContent;
+		pressHealing(content, 3);
+		out.afterHealLabel = applyBtn(content).textContent;
+		try {
+			btn(content, 'Full Heal').click();
+			out.afterFullHealLabel = applyBtn(content).textContent;
+		} catch (e) {
+			out.fullHealErr = (e as Error).message;
+		}
+		applyBtn(content).click();
+		out.afterApplyCurrent = String(bar.current_stamina);
+		results['modal:creature current30'] = out;
+	});
+});
