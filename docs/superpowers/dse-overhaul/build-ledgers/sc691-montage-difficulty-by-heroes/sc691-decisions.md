@@ -272,3 +272,18 @@ Owner rulings on the three new INFO items:
 - Tickets filed by this effort: SC-723, SC-724, SC-726, SC-728 (all Backlog).
 - Comment 2 (`sc691-comment-2.md`) posted: "can this close?"; ticket In Progress + `Needs Review`.
 - For the dse-verify CURRENT line after landing: jest 15171 / 1 skipped; e2e 965/984 ok, 0 failed, 19 known-bug, 549/549 pairs.
+
+## LANDED — 2026-12-11 (dispatcher)
+
+dse `develop` @ `c4e67a05`; workspace merge `81cb09f3`; bookkeeping commit `0408feb6`; worktree removed; ledger
+preserved at `docs/superpowers/dse-overhaul/build-ledgers/sc691-montage-difficulty-by-heroes/`. Owner verified on
+origin: `origin/develop` = `c4e67a05`, `origin/main` pins `draw-steel-elements` at `c4e67a05` and contains both commits.
+
+## Close-out — 2026-12-11 (owner)
+
+- Comment 3 (`sc691-comment-3.md`, log `sc691-post-3.log`) posted: landed note with the ask restated in full
+  ("can this close?", the three owner calls, one real-Obsidian picture), so the last comment is self-contained.
+- Ticket left **In Progress + `Needs Review`**: the only thing outstanding is Scott's answer. No agent work is in flight.
+- On his answer: "yes" → set Done, remove `Needs Review`. A change to one of the three owner calls (menu item name,
+  initial focus, title spacing) → a new small change in a fresh worktree off current `develop`; the worktree for this effort is gone.
+- Open Backlog tickets filed by this effort: SC-723, SC-724, SC-726, SC-728.
