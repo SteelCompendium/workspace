@@ -182,3 +182,17 @@ dse `develop` → `bcaf10bc` (SC-653 landed). Workspace main `4f85564f`. Baselin
 | r13 rebase + landing battery | ab4bf2ca3afd5a269 (resume, author) | orchestration:implementer | DONE 2026-12-11: plugin `a6dc9321` on `bcaf10bc` (range-diff 12/12 `=` vs `d767e92a`, no conflicts), superproject `2a51b01e` on `ef423a9c` (pointer conflicts only); submodules at pins, trees clean; jest 15255/2 fresh (+35; one SC-699 jsdom flake in a first run, green on re-run and on base alone); lifecycle 63/64 (G-S112 only); full e2e under the lock `999/1015 ok, 0 failed, 16 known-bug, coverage: 553/553 pairs`; styles.css identical to `bcaf10bc`; report `sc693-r13-rebase-report.md`. Owner re-verified heads, ancestry, range-diff, gate summary lines, no AI trailers. |
 
 **State 2026-12-11: LAND-READY — plugin `a6dc9321` on dse `bcaf10bc`, superproject `2a51b01e` on `ef423a9c`. Reported to the dispatcher.**
+
+## Close-out (2026-12-11)
+
+- **Landed** (dispatcher): dse `develop` at `a6dc9321`; workspace merge `3009f093`, bookkeeping `e2651431`. Worktree removed. Ledger
+  preserved at `docs/superpowers/dse-overhaul/build-ledgers/sc693-ds-list-enter-stale-token/`; dse-verify CURRENT updated (incl. the
+  SC-719 Obsidian 1.16.1 note and the CTR-U01/W01/W02 duplicate-id note).
+- **SC-693 → Done** (convention for landed DSE bug fixes, e.g. SC-694, SC-650, SC-701). Landed note posted (`sc693-comment-landed.md`,
+  `sc693-post-4.log`).
+- **SC-719**: the r10 INFO-2 diagnosis (Obsidian self-update to 1.16.1 on 2026-12-09; green on 1.15.1; product correct; only the
+  scenario's stray-line-break precondition fails) posted there (`sc693-comment-sc719.md`, `sc693-post-5-sc719.log`). Its state left
+  as is (Backlog).
+- **Left for the dispatcher/Scott:** local superproject backup branches `sc693-pre-rebase-*` in the workspace repo (never pushed);
+  safe to delete. Duplicate e2e ids CTR-U01/W01/W02 on `develop` (noted in dse-verify; no ticket filed by this owner).
+- No deferred findings from this effort: every LOW across r2/r4/r10 was fixed in-branch; no Backlog tickets filed.
