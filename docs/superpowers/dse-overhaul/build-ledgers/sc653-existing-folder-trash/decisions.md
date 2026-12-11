@@ -192,3 +192,12 @@ Expected for SC-653 at c4e67a05: e2e 0 failed, 16 known-bug, coverage ≥553/553
 - **LAND-READY (2026-12-11)** dse `bcaf10bc` on develop `c4e67a05`; superproject `5922be23` on origin/main `47c9f4c9`
   (dse pointer unstaged). Comment posted (ask: close once landed? + optional second confirmation, INFO-7); ticket
   In Progress + Needs Review. On landing SC-701 is fixed too (D7) — close it with SC-653.
+
+## LANDED + close-out (2026-12-11)
+
+Landed by the dispatcher: dse develop `bcaf10bc`; workspace merge `95fd1c14`, bookkeeping `4f85564f`; worktree removed;
+ledger preserved at `docs/superpowers/dse-overhaul/build-ledgers/sc653-existing-folder-trash/`.
+Close-out (owner): landed note posted on SC-653; SC-653 stays **In Progress + Needs Review** (ask stands: "can this
+close?" + optional second confirmation / wording — Scott's call). SC-701 (folded, D7): landed note posted, state
+**Done** (verified). Filed during the effort: SC-727 (G-S59 load flake, Backlog, Low). Note posted on SC-699 (flaky
+`test.failing` marker). No open workers.
