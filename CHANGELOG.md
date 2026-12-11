@@ -8,6 +8,10 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **DSE plugin: the plugin's docs are rewritten for people who have never written YAML (SC-419).**
+  A "YAML in 5 minutes" page, a glossary, and one page per element that shows how to use it at the table first and then how to set it up, with numbered notes on every example.
+  New help pages: "Something isn't working" and "What works and what doesn't yet". The docs now say blocks work in Live Preview, and every docs screenshot and GIF is regenerated.
+
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **DSE plugin: an insert with several cursors lays the block out for each cursor's own line (SC-692).**
   With two or more cursors (Alt-click) and an Insert Draw Steel command, the block used to be worked out for the main cursor's line only and written at every cursor. With the main cursor on an empty line and another at the end of a line of text, the second copy was glued onto the text: not drawn, and the text below it could turn into code.
