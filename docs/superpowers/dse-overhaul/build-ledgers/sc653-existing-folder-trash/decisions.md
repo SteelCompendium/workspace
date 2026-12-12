@@ -201,3 +201,10 @@ Close-out (owner): landed note posted on SC-653; SC-653 stays **In Progress + Ne
 close?" + optional second confirmation / wording — Scott's call). SC-701 (folded, D7): landed note posted, state
 **Done** (verified). Filed during the effort: SC-727 (G-S59 load flake, Backlog, Low). Note posted on SC-699 (flaky
 `test.failing` marker). No open workers.
+
+## Scott, 2026-12-12 (relayed verbatim by the dispatcher)
+
+> There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention
+
+Applied to SC-653's open asks: close once landed → yes (landed bcaf10bc); second "are you sure?" step → no (D3, the
+recommendation); window wording → as shipped. No code needed. Ticket → Done, `Needs Review` removed.

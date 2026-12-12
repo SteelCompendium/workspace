@@ -138,3 +138,13 @@ jest 14724 / 1 skipped with the shots cache (14723 / 2 without), e2e `841/851 ok
   Comment source `sc682-comment-landready.md`, log `sc682-post-1.log`.
 - For the dse-verify CURRENT line: SC-682 adds 9 jest tests and 8 e2e tests on `a0e55f6b`; the `/ds` list now closes after
   every pick; `expectNoList()` is a new e2e driver helper (asserts no list, sends no key).
+
+## R2 — Scott, 2026-12-12 (relayed verbatim by the dispatcher)
+
+> There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention
+
+Applied to SC-682 (owner, 2026-12-12): the only open item was the land-ready comment's ask ("try it after landing and
+close the ticket if it behaves"). The fix landed on 2026-11-25: dse `develop` holds `23f3e61b` (verified in `origin/develop`
+@ `326bc19c`; `selectSuggestion` still closes the list in a `finally`), workspace main merged it (`e3202399`), ledger
+preserved (`db000a3a`). No code needed. Recommended approach = close: short close-out comment, `Needs Review` removed,
+state Done. SC-693 has since landed too (its stale-pick guard is in `suggest.ts` on develop).

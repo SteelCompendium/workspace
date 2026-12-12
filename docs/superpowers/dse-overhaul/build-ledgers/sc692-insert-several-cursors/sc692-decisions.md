@@ -101,3 +101,9 @@ Ticket text (agent-written, quoted for the spec):
 - dse `develop` @ `e38f7838`; workspace merge `99d656b2`; bookkeeping `5c6dcc61`. Ledger preserved at
   `docs/superpowers/dse-overhaul/build-ledgers/sc692-insert-several-cursors/`; worktree removed; dse-verify CURRENT updated.
 - Ticket stays In Progress + `Needs Review`: the per-cursor vs refusal ask (O1) is open with Scott.
+
+## Scott ruling 2026-12-12 (relayed verbatim by the dispatcher)
+
+> "There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention"
+
+Applied: O1 (a block laid out for each cursor's line, no refusal) stands. It is already landed (`e38f7838`), so no code is needed. Ticket closed Done.

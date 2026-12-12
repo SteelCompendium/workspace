@@ -144,3 +144,12 @@ plain words ("Removed Kira from the montage"), like Reset progress posts one. Re
 - Comment 1 posted to SC-690 2026-11-24 (`sc690-comment-1.md`, 3 images): asks Scott to confirm the Remove a hero flow; reports O1 (menu item, not a per-row button) and O3 (logged actions go with the hero, totals follow) as the two calls he can reverse; O4/O5/O6 reported. Ticket **In Progress + Needs Review** (verified in the save response).
 - LAND-READY reported to the dispatcher 2026-11-24: plugin `sc690-montage-remove-hero` @ `a0e55f6b` (ff of `develop` @ `bb3a3d10`), superproject @ `80b0934c` (ff of `origin/main` @ `61af335e`), submodule pointer uncommitted for `wt-finish`. No freeze rebaseline. New dse-verify CURRENT numbers for the dispatcher to record: jest 14716 / 1 skipped (with shots cache), lifecycle 64/64, e2e 833/843 ok, 0 failed, 10 known-bug, 486/486 pairs, shots 592, freeze 280/280, parity 0/0/24.
 - On Scott's yes: ticket -> Done, remove `Needs Review`. If he reverses O1 or O3: new round on a fresh worktree from the then-current `develop`.
+- LANDED 2026-11-24 by the dispatcher (verified by the owner 2026-12-12): dse `develop` contains `a0e55f6b` (ancestor of today's `326bc19c`); workspace merge `64e739f3`, pointer bump `21095ac5`, ledger preserved by `0d6f4897`. Worktree removed.
+
+### 2026-12-12 — Scott: go with the recommended approach
+
+Relayed by the dispatcher from its session (not seen by the owner first-hand; no Scott comment on the ticket as of this entry), verbatim as relayed:
+
+> There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention
+
+Effect on SC-690: the two reversible owner calls (O1 menu item rather than a per-row button; O3 logged actions go with the hero and the totals follow) stand as recommended, which is exactly what landed at `a0e55f6b`. No code needed, nothing needs Scott. Ticket -> Done, `Needs Review` removed. Comment 2 (`sc690-comment-2.md`) is the close-out.

@@ -47,3 +47,7 @@ Counts: skill 57, monster (group lore) 51, saint 28, chapter 26, project 16, mov
   - INFO-1 (test pins CSS text) -> drop (shots are the behavioural evidence). INFO-2 (stale counts in `CardLayout.ts:39,179`, `withReference.ts:72`) -> drop: comment-only, not worth another round + re-review.
 - LAND-READY 2026-11-27: dse `sc391-scc-prose-renderers` @ `44bab481` on develop `4b233886`. Reported to dispatcher. Scott comment `sc391-c1-landready.md` (non-blocking ask on the 4 owner defaults).
 - LANDED 2026-11-27 (dispatcher): dse develop `44bab481`, workspace merge `39eaf219`, bookkeeping `a9bc0105`; worktree removed; ledger preserved at `docs/superpowers/dse-overhaul/build-ledgers/sc391-scc-prose-renderers/`. Posted `sc391-c2-landed.md`. Ticket stays In Progress + `Needs Review` (Scott's non-blocking four-choice ask open).
+
+## Rulings (Scott)
+- **2026-12-12 (Scott, relayed verbatim by the dispatcher):** "There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention"
+  -> Applied to the four open owner defaults (nine-type explicit list; compact chapters; prose card for projects with SC-704 for a dedicated card; plain type label). All four already shipped as recommended in dse `44bab481`, so no code is needed. Ticket closed Done (close-out comment `sc391-c3-closeout.md`).

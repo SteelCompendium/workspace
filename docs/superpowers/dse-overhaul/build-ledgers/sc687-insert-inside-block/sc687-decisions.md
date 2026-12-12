@@ -169,3 +169,13 @@ No comments on the ticket at dispatch (2026-11-24).
   move-below; nothing blocks landing). SC-676 note posted. Filed SC-692 (Backlog, multi-cursor insert layout).
 - For the dispatcher at landing: update `dse-verify` CURRENT with the numbers above; copy this ledger dir to
   `docs/superpowers/dse-overhaul/build-ledgers/` before `just wt-rm`.
+
+## Scott's ruling — 2026-12-12 (relayed by the dispatcher from its session, not seen by the owner first-hand; verbatim as relayed)
+
+> There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention
+
+Effect on SC-687: the open ask (reword either message / move the block below instead of refusing) is answered with the
+owner's recommendation. O1 (refuse, with a Notice), O2 (the two message texts), O4 edges and O8 (unclosed `---` is not
+properties) stand as built. No open question remains.
+- 2026-12-12 close-out: the fix was already landed (dse `develop` contains `bb3a3d10`; current `326bc19c`), so no code
+  and no new worktree. Close-out comment posted, ticket -> Done, `Needs Review` removed (labels now DSE Plugin, Bug).
