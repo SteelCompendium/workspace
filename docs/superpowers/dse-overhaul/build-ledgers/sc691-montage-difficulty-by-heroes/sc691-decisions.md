@@ -287,3 +287,18 @@ origin: `origin/develop` = `c4e67a05`, `origin/main` pins `draw-steel-elements` 
 - On his answer: "yes" → set Done, remove `Needs Review`. A change to one of the three owner calls (menu item name,
   initial focus, title spacing) → a new small change in a fresh worktree off current `develop`; the worktree for this effort is gone.
 - Open Backlog tickets filed by this effort: SC-723, SC-724, SC-726, SC-728.
+
+## Scott ruling — 2026-12-12 (given in the dispatcher session, relayed by the dispatcher; covers every In Progress ticket)
+
+Verbatim, as relayed:
+
+> There are still sc tickets that are marked "in progress" - can we land those?  Im not gonna lie, I dont have much energy to look at all that text.  Can you go with the recommended approach for them unless they desperately need my attention
+
+Applied to SC-691: the only open question was "can this close?", with three owner calls recommended as built (menu
+item keeps "Set limits…"; the window opens with the cursor in the Success limit field; title spacing left alone).
+The recommendation is to close as built. **No code needed. Nothing lands; the release sha does not move.**
+
+## CLOSED — 2026-12-12 (owner)
+
+Comment 4 (`sc691-comment-4.md`, log `sc691-post-4.log`) posted; ticket set **Done**, `Needs Review` removed.
+Backlog tickets filed by this effort stay open: SC-723, SC-724, SC-726, SC-728.
