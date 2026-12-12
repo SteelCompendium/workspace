@@ -831,3 +831,23 @@ Companions.
 
 SCC API: the 14 `resolve/*.json` and `scc.json` entries flip `type`; `types.json` drops
 the `feature-group` bucket (its 14 entries join `statblock`).
+
+## 2026-12-12 — Time Raider's Unstoppable Mind trait gets its own code (steel-etl#20)
+
+One code added: `mcdm.heroes.v1/feature.trait.time-raider/unstoppable-mind`. The purchased
+trait "Unstoppable Mind (2 Points)" was the only Time Raider trait heading without a
+`<!-- @type: feature -->` annotation, so it had no record and its text was folded into the
+`feature.trait.time-raider/time-raider-traits` container's effect. High Elf's trait of the
+same name was already coded (`feature.trait.high-elf/unstoppable-mind`). Contributor PR
+steel-etl#20 (closes steel-etl#19), landed as steel-etl `670aacb2`.
+
+Registry 3,096 → **3,097** codes (heroes 1,962 → 1,963; beastheart 241, monsters 662,
+summoner 231 unchanged), counted from a `gen --all` registry at steel-etl `6970c079`. No
+existing code changed or was removed: `validate --scc-stable` passes against the previous
+registry. The container keeps its code and loses only the folded trait text.
+
+The other contributor PRs landed the same day (steel-etl#14–#18, #21) changed no code:
+#14 re-pointed two complication-table links that named the wrong entity (`class/talent`,
+`complication/infernal-contract`) to `complication/rogue-talent` and
+`complication/infernal-contract-but-like-bad`, per the whole-entity rule in
+`steel-etl/docs/linking-guide.md`.
