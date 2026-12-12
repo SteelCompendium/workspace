@@ -1,7 +1,7 @@
 # SC-11 — DSE 7.0.0 release. Scott runs this, step by step. No agent runs steps 3 or 5.
 # Paste into a bash shell from any directory.
 
-SHA=cc14c530dbcbbaac53898318804577476420e176
+SHA=326bc19c80d1afa5215252569ccffc820b912550
 NOTES=/home/scott/code/steelCompendium/workspace/.superpowers/sdd/sc11-release-7-0-0/sc11-release-notes-7.0.0.md
 REL=/tmp/dse-7.0.0-release        # must not exist yet
 
@@ -14,7 +14,7 @@ grep '"version": "7.0.0"' "$REL/manifest.json"  # must print one line
 # 2. Build (the plugin's own devbox, node 24)
 devbox run -c "$REL" -- bash -c "cd $REL && npm ci && npm run build"
 sha256sum "$REL/main.js" "$REL/styles.css"
-#   expect main.js    4604d97cbd0bad6eb3e1d696cc3507a9dd4a9a5d7b1d918b8d822e2c092312ce
+#   expect main.js    e7c3b72050e3f90a8b9b00f43447a913b41264bb84500685aa13a595a8960174
 #   expect styles.css cd9f2a2b0a5dff987b423edb6159d31c5b4f2a597e187e530515a2f6befb49d1
 
 # 3. Publish the release. GitHub creates the tag 7.0.0 at $SHA.
