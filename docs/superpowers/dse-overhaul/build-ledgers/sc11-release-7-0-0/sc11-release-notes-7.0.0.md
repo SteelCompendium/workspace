@@ -55,6 +55,7 @@ The migration guide has the details: https://steelcompendium.io/draw-steel-eleme
 - An embedded tracker (`![[Tracker note]]`) can show an old state after its note goes back to earlier text, for example after Undo, or after damage that is later healed. A click on the old card is refused and the note is not changed. Reopening the note that holds the embed fixes it. This comes from how Obsidian refreshes embeds.
 - Live Preview doesn't draw a block inside a plain quote (a line starting with `>` that is not a callout). Use a callout, or Reading view. This is an Obsidian limit.
 - A block inside a list item draws, but a click on it can't be saved, and a notice says so. Move the block out of the list or into a callout.
+- Picking a field name from the suggestion list while the cursor is in the middle of a word doubles the rest of the word.
 - On a Canvas, elements are read-only.
 - Summoner minions can't be added to an initiative tracker yet.
 - Field suggestions while you type exist only for the initiative tracker, the Stamina bar and Skills.

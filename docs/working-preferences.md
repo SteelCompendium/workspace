@@ -130,6 +130,9 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   Latest). Same rule: every later rc needs his explicit go in the session that cuts it.
 - **2026-11-23:** Scott explicitly asked, in-session, for `7.0.0-rc.3` ("Land this and cut
   the rc.3 release"), cut from `develop` `aee83dc1` by the same procedure. Same rule again.
+- **2026-12-12:** Scott explicitly asked, in-session, for a new rc ("Lets cut a new rc (make
+  sure NOT to release 7.0.0 full)"): `7.0.0-rc.4`, cut from `develop` `cc14c530` (the sha staged
+  for the final 7.0.0) by the same procedure. Same rule again.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
