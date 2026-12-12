@@ -1725,7 +1725,7 @@ go under an *Internal* sub-heading.
   change — freeze and parity gates stayed green throughout. Groundwork only,
   for user-customizable fonts (SC-112).
 
-## 2026-12-12 — Contributor fixes: perk groups, a missing Time Raider trait, cleaner data, book-text and link repairs (steel-etl 6970c07)
+## 2026-12-12 — Contributor fixes: perk groups, a missing Time Raider trait, cleaner data, book-text and link repairs; data-unified release v4.20261212194525 (steel-etl 6970c07, v2 d726e3ba64)
 
 Seven pull requests from LegendaryGatz, plus one to the SDK.
 
