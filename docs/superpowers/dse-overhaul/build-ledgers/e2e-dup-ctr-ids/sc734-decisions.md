@@ -32,3 +32,10 @@ Base: dse develop 294372be; workspace origin/main c70665fa (worktree cut there).
   bundle proven byte-identical; the owner re-ran the strictly-stronger check (no bracketed [ID] token appears
   twice anywhere in e2e/specs on HEAD, 985 tokens) and read the diff. Release prep (SC-11) is blocked on this.
   The prepared brief sc734-brief-r2-review.md stays unused. Follow-ups: none. Status: LAND-READY.
+
+## Close-out (2026-12-12)
+
+- Landed by the dispatcher: dse develop `3a6b97e5`; workspace merge `7ba39788`; bookkeeping `cb5f035f`
+  (ledger preserved at docs/superpowers/dse-overhaul/build-ledgers/e2e-dup-ctr-ids/; dse-verify CURRENT
+  records the a6dc9321 warning as a double count). Worktree removed.
+- Owner posted the landed note on SC-734 and set it to Done. No follow-ups, no tickets filed.

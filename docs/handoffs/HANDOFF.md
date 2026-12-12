@@ -75,7 +75,7 @@ No owners are running. Still open in the DSE 7.0.0 project:
 SC-733 (summoner minion as an enemy, moved out of SC-393) is In Progress + Needs Review with no project.
 SC-719 diagnosis (posted by SC-693's owner): Obsidian self-updated to 1.16.1 on 2026-12-09. G-S112 passes on 1.15.1 but fails on 1.16.1 because the test expects a line break that 1.16.1 no longer writes. This is a test fix, not a plugin bug.
 2026-12-12: Scott approved the SC-11 release prep ("Sure thats fine"). Fresh owners (Opus) started: SC-11 in `sc11-release-7-0-0` (prep only; no tag, release or dse-main push), and the duplicate e2e ids fix in `e2e-dup-ctr-ids` (Scott: "please just fix this now"; that owner files its own ticket). Land the dup-id fix first; SC-11 stages the release sha after it.
-SC-734 (the duplicate e2e ids) landed 2026-12-12: dse develop `3a6b97e5`, workspace merge `7ba39788`. Comment-only; no test id was ever duplicated. Ledger preserved at `build-ledgers/e2e-dup-ctr-ids/` (owner `a744d629770c6b2ff`).
+SC-734 (the duplicate e2e ids) landed 2026-12-12: dse develop `3a6b97e5`, workspace merge `7ba39788`. Comment-only; no test id was ever duplicated. Ledger preserved at `build-ledgers/e2e-dup-ctr-ids/`; owner closed it **Done** (owner `a744d629770c6b2ff`).
 Open asks to Scott: SC-714 scope.
 
 **2026-11-26: Scott: "Let the ticket owners run under opus 5.5 and continue"** → owners spawned with `model: "opus"` for the rest of this wave (Fable limit hit). Not a standing preference.
