@@ -8,6 +8,9 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **DSE plugin: a summoner minion with its own `max_stamina:` is tracked as an enemy in the initiative tracker (SC-733).**
+  Before, every summoner minion in Enemy groups was refused, even one a Director had converted into an enemy as the Summoner book describes. Now one whose entry has a `max_stamina:` (a whole number above 0) runs like any enemy minion: that number is each minion's Stamina and the squad's pool is that number times `amount`. Without that line, or with `0`, a decimal or text, it is still refused, and the message says to give it its own `max_stamina`. Companions, champions, retainers and summons are still refused, and the encounter builder still leaves summoner minions out.
+
 - **DSE plugin: the initiative tracker no longer shows or saves "NaN" Stamina for creatures whose statblock has no number, and hero-side creatures stay out of Enemy groups (SC-393).**
   A beastheart companion (Stamina "= yours"), a summoner champion ("SPECIAL") or a summoner minion ("5 | 5") in a tracker read `NaN/NaN` with the label "Steady", and the first click wrote `max_stamina: .nan` into your note, which then stayed broken.
   Now a companion or champion in Heroes shows "Stamina not set" with the statblock's own text quoted, an empty grey bar and a Set max Stamina button that writes `max_stamina:` onto that entry; on canvas the badge shows without the button. Enemy minions written `6 | 6 | 6` read as 6 per minion. Any hand-typed `max_stamina` that is not a whole number above 0 (`0`, `-3`, `60.5`) shows the same badge instead of an error card, and a quoted `"60"` works. Notes already holding `.nan` are repaired silently.
