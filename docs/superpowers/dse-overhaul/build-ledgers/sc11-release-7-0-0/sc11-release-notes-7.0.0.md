@@ -57,7 +57,7 @@ The migration guide has the details: https://steelcompendium.io/draw-steel-eleme
 - A block inside a list item draws, but a click on it can't be saved, and a notice says so. Move the block out of the list or into a callout.
 - Picking a field name from the suggestion list while the cursor is in the middle of a word doubles the rest of the word.
 - On a Canvas, elements are read-only.
-- Summoner minions can't be added to an initiative tracker yet.
+- A summoner minion can't be tracked on the hero side of an initiative tracker yet. A Director can still track one as an enemy by giving it its own `max_stamina`.
 - Field suggestions while you type exist only for the initiative tracker, the Stamina bar and Skills.
 
 The full list is on the "What works and what doesn't yet" page: https://steelcompendium.io/draw-steel-elements/latest/known-limitations/
