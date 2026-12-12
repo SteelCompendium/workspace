@@ -13,7 +13,7 @@
 >
 > **Release gate: 7.0.0 ships only when SC-97 (Steel UI parity) is complete.**
 
-> **2026-11-27 — project wind-down.** Scott: MCDM said he needs to shut down (their community policy bars AI use). Plan: finish the DSE 7.0.0 release. **Revised 2026-12-10, Scott: "The deferred tickets will be worked on after 7.0.0 - do not delete them"** — keep every `Deferred from 7.0.0` ticket, worktree and branch. Both home pages (steelcompendium.io and /v2) now carry a "no longer actively developed" notice (v2 `457b617f5d`, org site `2e587120`, workspace `c34ec65f`; deployed and checked live).
+> **2026-11-27 — project wind-down.** Scott: MCDM said he needs to shut down (their community policy bars AI use). Plan: finish the DSE 7.0.0 release. **Revised 2026-12-10, Scott: "The deferred tickets will be worked on after 7.0.0 - do not delete them"** — keep every `Deferred from 7.0.0` ticket, worktree and branch. Both home pages (steelcompendium.io and /v2) now carry a "no longer actively developed" notice (v2 `457b617f5d`, org site `2e587120`, workspace `c34ec65f`; deployed and checked live). **2026-12-12, Scott, asked whether the plugin README, docs or release notes should get that line:** "skip for now. I will likely make a few hotfix releases in the coming weeks/months. Also others has asked to make PRs and I said I would merge". So no notice in the plugin. Hotfix releases after 7.0.0 are expected, and community PRs will be merged.
 
 
 ### 2026-11-22 — DSE 7.0.0 in-progress wave (dispatcher session `e255a3cd-5cdb-4dc4-83be-b58e80eb1057`)
@@ -74,8 +74,8 @@ No owners are running. Still open in the DSE 7.0.0 project:
 - Seven In Progress + Needs Review tickets that are landed and waiting on Scott: SC-687/690/682/391/441/692/691. SC-653 has also landed and waits on him, but it has no project.
 SC-733 (summoner minion as an enemy, moved out of SC-393) is In Progress + Needs Review with no project.
 SC-719 diagnosis (posted by SC-693's owner): Obsidian self-updated to 1.16.1 on 2026-12-09. G-S112 passes on 1.15.1 but fails on 1.16.1 because the test expects a line break that 1.16.1 no longer writes. This is a test fix, not a plugin bug.
-Next, on Scott's go: run the SC-11 release prep (CHANGELOG heading, release notes, the exact `gh release create` line). Tagging and releasing are Scott's alone.
-Open asks to Scott: whether the plugin README, docs or release notes get the "no longer actively developed" line; SC-714 scope; and a ticket for the duplicate e2e ids `CTR-U01`/`CTR-W01`/`CTR-W02`.
+2026-12-12: Scott approved the SC-11 release prep ("Sure thats fine"). Fresh owners (Opus) started: SC-11 in `sc11-release-7-0-0` (prep only; no tag, release or dse-main push), and the duplicate e2e ids fix in `e2e-dup-ctr-ids` (Scott: "please just fix this now"; that owner files its own ticket). Land the dup-id fix first; SC-11 stages the release sha after it.
+Open asks to Scott: SC-714 scope.
 
 **2026-11-26: Scott: "Let the ticket owners run under opus 5.5 and continue"** → owners spawned with `model: "opus"` for the rest of this wave (Fable limit hit). Not a standing preference.
 Queue (dispatcher's order, refreshed 2026-11-27 from the DSE 7.0.0 Backlog; sync/migration tickets one at a time since they share code): sync lane (held until SC-694 lands — same code) SC-710 (High), SC-695, SC-698, SC-702, SC-700, SC-701, SC-699, SC-697, SC-696, SC-703, SC-357; other lane: empty.
