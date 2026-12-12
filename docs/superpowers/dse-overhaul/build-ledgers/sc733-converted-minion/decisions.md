@@ -41,3 +41,7 @@ shots 656; freeze 280/280; parity 0/0/24. Full e2e/lifecycle under `/home/linuxb
   Posted short note on SC-733 (state stays Awaiting until landed). REPORTED LAND-READY: sc733-converted-minion,
   dse 2822d4ab on develop 326bc19c (3 commits), superproject 42f05581 (CHANGELOG only, dse pointer unstaged).
   Close-out after landing: landed note + Done.
+
+## LANDED / close-out (2026-12-12)
+- Landed by the dispatcher: dse develop 2822d4ab, workspace merge f9c9d17f; ledger copied (workspace c9ae5954);
+  worktree removed. Owner posted landed note; SC-733 -> Done.
