@@ -59,11 +59,11 @@ likely just noise. Decided 2026-06-18.
 
 ## Registry
 
-3,096 codes across four books (exact as of 2026-09-23):
+3,097 codes across four books (exact as of 2026-12-12):
 
 | Book | Codes |
 |------|------:|
-| heroes | 1,962 |
+| heroes | 1,963 |
 | beastheart | 241 |
 | monsters | 662 |
 | summoner | 231 |

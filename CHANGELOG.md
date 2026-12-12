@@ -1725,6 +1725,19 @@ go under an *Internal* sub-heading.
   change — freeze and parity gates stayed green throughout. Groundwork only,
   for user-customizable fonts (SC-112).
 
+## 2026-12-12 — Contributor fixes: perk groups, a missing Time Raider trait, cleaner data, book-text and link repairs (steel-etl 6970c07)
+
+Seven pull requests from LegendaryGatz, plus one to the SDK.
+
+- **Compendium: every perk now says which group it belongs to (steel-etl#18).** All 55 perks (47 in Heroes, 8 in Beastheart) carry `perk_group`: Crafting, Exploration, Interpersonal, Intrigue, Lore or Supernatural. The field was already in the schema and was always empty. The plugin shows it on a perk card after the next data release and a compendium re-sync.
+- **Compendium: Time Raider's Unstoppable Mind trait has its own page and record (steel-etl#20).** New code `mcdm.heroes.v1/feature.trait.time-raider/unstoppable-mind` (2 Points; you can't be made dazed), with its own Browse page and permalink. Its text used to be folded into the "Time Raider Traits" entry, which no longer repeats it. Requested in steel-etl#19.
+- **Data: a list with nothing in it is now left out instead of written as `null` or `[]` (steel-etl#21).** A dash in the book for "no keywords", "no Immunity" or "no Weakness" used to give `"keywords": null` in JSON and `keywords: []` in YAML and markdown frontmatter, on 188 records (164 statblocks and 24 abilities). The key is now absent. If your tool read these keys, treat a missing key as an empty list.
+- **Data: a feature that grants an ability may carry it under `ability`, and the schema now says so (steel-etl#21, data-sdk-npm#16).** 67 trait and class-feature records already embedded the granted ability, but `feature.schema.json` did not declare the field, so they failed validation. With both changes, records that fail the SDK schema drop from 264 to 13 (thirteen careers whose `project_points` and `renown` are text). The SDK side reaches npm with the next `steel-compendium-sdk` release.
+- **Complications: every entry in the d100 table and the alphabetical list links to its own complication (steel-etl#14).** Gnoll-Mauled, Self-Taught and Sibling's Shield were plain text. "Rogue Talent" linked to the talent class, and "Infernal Contract... But, Like, Bad" linked to Infernal Contract.
+- **Careers: the Quick Build perk is a link on every career (steel-etl#15).** Aristocrat (I've Read About This Place), Laborer (Brawny), Sailor (Put Your Back Into It!) and Soldier (Teamwork) were the four without one.
+- **Montage challenges: Bucket Brigades and Push Ahead have their labels in italics like the rest (steel-etl#16).**
+- **Monsters: ten typos and broken words from the PDF extraction are fixed (steel-etl#17).** For example "affiliate d wit h th queen" (shadow elves), "horrifi c solutio n t o thi problem" (bonecage), "difficu terrain" (hulking brain's Lumber, now linked) and "lycanthpy" (werewolf).
+
 ## 2026-10-18 — Beastheart companions are statblocks; data-unified release v4.20261018225007 (SC-390; steel-etl 1b57338, v2 0b9571dbd3)
 
 - **Beastheart companions now render in the DSE plugin (SC-390).** The 14 companions
