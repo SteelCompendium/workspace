@@ -136,6 +136,12 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
 - **2026-12-12 (later):** after community PRs #83/#84 went into `develop`, Scott asked for
   another rc ("they can go in now and we can get another rc out the door and we restage
   adn check again"): `7.0.0-rc.5`, cut from `develop` `326bc19c` by the same procedure.
+- **2026-12-12 (evening):** Scott explicitly told the dispatcher, in-session, "Go ahead and
+  release 7.0.0". The dispatcher ran the five steps of the SC-11 release commands file:
+  a clean clone and build at `develop` `2822d4ab` with matching hashes, then
+  `gh release create 7.0.0 … --latest`, then the dse `main` fast-forward `e38d4de4..2822d4ab`.
+  7.0.0 is Latest. **The standing order still holds for every later tag or release**,
+  including 7.0.x hotfixes: each one needs his explicit go in the session that cuts it.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
