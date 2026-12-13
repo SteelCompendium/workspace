@@ -161,14 +161,22 @@ repo docs using the routing table below (collaboration preferences →
 | Change the SCC scheme / registry / linking | append a dated entry to [`docs/scc-log.md`](docs/scc-log.md) **and** update [`docs/scc-reference.md`](docs/scc-reference.md) + the SCC summary above |
 | Change the git remotes / branching workflow | [`docs/git-workflow.md`](docs/git-workflow.md) (and the must-obey callout above) |
 | Learn a working preference of Scott's or a cross-cutting collaboration convention | [`docs/working-preferences.md`](docs/working-preferences.md) |
-| Hit a small in-scope tangent (deferred bug/gap) | file a Linear **Backlog** ticket linking the parent ticket (workers: report it to your ticket-owner, who files it — workers never touch the tracker) |
-| Plan a new feature or larger effort | a Linear **Backlog** ticket (or a Linear project for multi-ticket efforts) |
+| Hit a small in-scope tangent (deferred bug/gap) | file a Linear **Backlog** ticket linking the parent ticket (workers: report it to your ticket-owner, who files it — workers never touch the tracker). **DSE plugin: a GitHub issue instead** (see below the table) |
+| Plan a new feature or larger effort | a Linear **Backlog** ticket (or a Linear project for multi-ticket efforts). **DSE plugin: a GitHub issue instead** |
 | Ship a user-facing change (site feature/fix, API change) | a bullet under `## Unreleased` in [`CHANGELOG.md`](CHANGELOG.md); promote to a dated header at deploy |
 | Write a per-effort plan/spec | the sub-repo's `docs/superpowers/` if confined to one repo; the workspace `docs/superpowers/` if it spans repos or changes a workspace-level contract (SCC scheme, deploy flow, schemas) |
 | Write a deep single-topic reference | the owning repo's `docs/` + its `docs/index.md` |
 | Find non-obvious "funky logic" (workaround, footgun, magic number) | capture it where it lives: inline comment if local, `ARCHITECTURE.md` / the relevant sub-repo doc if cross-cutting |
 | Pause mid-task / hand off | `docs/handoffs/HANDOFF.md` (the `creating-handoffs` skill owns this) |
 | Document a repeatable multi-step workflow with footguns (exact commands, gate semantics) | a repo-local skill in `.claude/skills/` |
+
+**DSE plugin tickets live in GitHub issues**
+([`SteelCompendium/draw-steel-elements`](https://github.com/SteelCompendium/draw-steel-elements/issues)),
+not Linear, so outside contributors can work on them; the site, pipeline and other repos are
+still on Linear. A Linear `SC-###` id cited in DSE code or commits: search the GitHub issues
+for it (every moved issue's footer reads `Moved from Linear SC-###`); not found there means
+finished work — `git log --grep SC-###`. Labels and conventions:
+[`draw-steel-elements/AGENTS.md`](draw-steel-elements/AGENTS.md) → "Issues".
 
 Historical `FOLLOWUPS.md`/`ROADMAP.md` `#N` references resolve via
 `docs/{followups,roadmap}-archive/` (see the 2026-08-27 Linear-migration records) — both
