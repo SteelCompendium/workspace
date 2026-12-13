@@ -8,8 +8,91 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
+- **v2 site: the display face is now Cinzel, at the weight the design always wanted
+  (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
+  with an outline — and an outline is the wrong tool, because one thickness never
+  suits both a 96px page title and a 25px band title. Cinzel is a variable family, so
+  headings now use a genuine 900 and the outline is gone. The 900 is deliberate: the
+  target is Beaufort, the face the site was originally designed around and the closest
+  match to the MCDM book, which is far heavier than Forum ever was. Headings are sized
+  to restore Beaufort's exact line breaks. The Settings panel's heading-font choices
+  list Cinzel in Forum's place.
+
+- **Display headers: the outline now scales with size (SC-315).** The Forum display role painted a fixed 2px stroke on every header, from the page title down to 32px card heads, so card names and the goal numeral looked bloated. The stroke is now 0.02em, unchanged on the page title and a hairline on card heads and stat values.
+
+### Internal
+
+- **Filter abilities by condition (SC-90).** The feature Search & Filter page gained a
+  **Condition** chip row — bleeding, dazed, frightened, grabbed, prone, restrained,
+  slowed, taunted, weakened — so "show me everything that deals with *prone*" is one
+  click (44 abilities), and it combines with the existing Type/Source/Level/Action/
+  Keyword facets and the any/all toggle (prone **and** slowed → 1). Every ability card
+  now chips the conditions it involves, so a filtered result shows on its face why it
+  matched. A condition counts when it appears in the ability's **rules text** —
+  whether the ability inflicts it, requires it, or removes it; flavor text doesn't
+  count, so Assassinate's "an already weakened foe" and Accelerate's "the world has
+  slowed down" stay out of those lists.
+- **Site: crest glyphs optically centered (SC-129)** — the shield-crest icons across
+  browse cards, category headers, folder/kit tiles, ability/trait cards and preview lists
+  sat 0.4-1.5px off the shield's optical center; nudges are now measured (polygon-erosion
+  pixel audit), verified in both schemes and across card-scale/zoom settings.
+
+- **SC-4 (D2/D3 polish) audited to closure** — the six code items on the ticket's list
+  were re-verified against current `draw-steel-elements` main (97c71d2) rather than
+  assumed stale: five were already fixed by earlier D3/D4 commits and by SC-4's own prior
+  session (`b1d33a0`, 2026-07-18) — the kit `head:''`→`false` normalize (`a1945bf`),
+  `aria-selected` on role-less divs (`ConditionSelectModal.ts`, `b1d33a0`), the
+  cardHead-contract test's `.dse-head {` grep (now anchored `^\.dse-head\s*\{`,
+  `cardHead.test.ts:154`), kit-index color-function scan symmetry
+  (`kit-index.test.ts:116,135`), and `void prefs.set` hardening (every call site is now
+  `.catch`-ed or `await`-ed, `theme.ts:108`). `CodeBlocks.ts` and `labeledIcon` were
+  confirmed production-import-dead (only two test suites still import `CodeBlocks.ts`, as
+  an intentional byte-compat oracle; `labeledIcon` is fully gone). The provisional Steel
+  taste-calls item closed separately as SC-106 (2026-08-04). One item stayed open: whether
+  Legacy prints should mute their tier/stamina fill colors to fully monochrome — that's a
+  taste call for Scott, tracked on the ticket rather than decided here. No code changed;
+  full battery reconfirmed green (tsc clean, jest 2414/156, shots 229, freeze 137/137,
+  parity 0/0/16).
+
+### Fixed
+
+- **Circle of Storms minions were missing their essence-cost traits (SC-137)** — 9 of the
+  13 Elemental-portfolio minions (Walking Boulder, Crux of Ash, Flow of Magma, Desolation
+  of Sand, Dancing Silk, Principle of the Swamp, Iron Reaver, Knight of Blood, Light of
+  the Sun) each lost a whole trait — Pile Up, Ashen Cloud, Eruption, Shifting Sand Pit,
+  Web, Sludgefoot, Iron Barricade, Red River, Radiant Field. Their essence cost had been
+  transcribed after the bold name ("**Pile Up** 1 Essence") instead of in the corpus-wide
+  cost parenthetical ("**Pile Up (1 Essence)**"), and a title the statblock parser can't
+  match is discarded outright rather than rendered plainly, so the trait vanished from
+  every format with no warning. The nine titles now use the standard form and the traits
+  are back, with the cost in the same head chip every other cost uses. A corpus guard test
+  now scans all four books for unparseable feature titles.
+- **Portfolio Champion Level 10 advancements are labelled again (SC-138)** — Size Increase
+  and each champion's eidos-costed Champion Action rendered as ordinary innate features on
+  the Demon Lord's Aspect / Dragon's Portent / Celestial Attendant / Avatar of Death stat
+  blocks, with nothing marking them as 10th-level. They now sit in their own
+  "<Champion> Advancement Features" card under a **Level 10 Advancement** band — the same
+  presentation beastheart companion and summoner fixture advancements already get — shown
+  both on its own page and inline on the champion's page. Those four abilities also had
+  their eidos cost sitting in the spec table's action-type cell, which pushed "Champion
+  Action" out below the table as a stray bold line under the effect. The source now uses
+  the standard form the rest of the corpus uses — cost in the title parenthetical
+  ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
+  book: **1 Eidos** beside the name and a **Champion Action** chip under it.
+
+## 2026-12-13 — DSE plugin 7.0.0 released (draw-steel-elements 2822d4ab)
+
 - **DSE plugin: a summoner minion with its own `max_stamina:` is tracked as an enemy in the initiative tracker (SC-733).**
   Before, every summoner minion in Enemy groups was refused, even one a Director had converted into an enemy as the Summoner book describes. Now one whose entry has a `max_stamina:` (a whole number above 0) runs like any enemy minion: that number is each minion's Stamina and the squad's pool is that number times `amount`. Without that line, or with `0`, a decimal or text, it is still refused, and the message says to give it its own `max_stamina`. Companions, champions, retainers and summons are still refused, and the encounter builder still leaves summoner minions out.
+
+- **DSE plugin: a Negotiation's ⋮ menu has a new Reset argument item that clears just the argument in progress (community PR #84, GitHub issue #21).**
+  Before, you could only reset the whole negotiation, or complete the argument to clear it.
+  Now **Reset argument**, right after **Reset negotiation**, clears the chosen motivation and pitfall chips, the three modifiers and the chosen tier, so you can start the argument over without completing it. Keys you added inside `currentArgument` go with it, as they do when an argument is completed. Interest, Patience and the motivations already appealed to are not changed. The item is not offered on a read-only card.
+
+- **DSE plugin: an initiative tracker creature written without `amount` counts as one creature instead of showing an error (community PR #83, GitHub issue #27).**
+  Before, a creature with no `amount` line showed the error "is missing or has an invalid 'amount' field" instead of the tracker.
+  Now it counts as one creature, or as many creatures as its `instances` list holds, and a missing `amount` stays missing in your note. An empty `amount:` is filled in with the number and saved. A text `amount` is still an error.
 
 - **DSE plugin: the initiative tracker no longer shows or saves "NaN" Stamina for creatures whose statblock has no number, and hero-side creatures stay out of Enemy groups (SC-393).**
   A beastheart companion (Stamina "= yours"), a summoner champion ("SPECIAL") or a summoner minion ("5 | 5") in a tracker read `NaN/NaN` with the label "Steady", and the first click wrote `max_stamina: .nan` into your note, which then stayed broken.
@@ -20,7 +103,6 @@ go under an *Internal* sub-heading.
   A "YAML in 5 minutes" page, a glossary, and one page per element that shows how to use it at the table first and then how to set it up, with numbered notes on every example.
   New help pages: "Something isn't working" and "What works and what doesn't yet". The docs now say blocks work in Live Preview, and every docs screenshot and GIF is regenerated.
 
-- **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **DSE plugin: "Move old compendium to trash" is only offered for a folder that looks like a compendium, and it never deletes anything for good (SC-653).**
   The first Sync into a Destination folder that held any files opened "Existing compendium folder found" with a button that moved the whole folder to the trash, your own notes included. Under Obsidian's "Deleted files: Permanently delete" it deleted the folder for good and the window did not say so. A folder with only empty subfolders opened the window too.
   Now the trash button appears only when the folder holds at least 20 compendium files, the window says how many files it holds and how many are not compendium files, and the folder always goes to the hidden `.trash` folder at the top of your vault, whatever "Deleted files" says. Any other folder with files (your notes, or the parent of the compendium folder after you changed the Destination) opens "This folder already has files in it" with no trash button: Cancel does nothing, "Sync into" adds the compendium beside your files and never changes or removes them. A folder with no files syncs at once. This covers the first Sync and a Sync after you changed the Destination folder.
@@ -1094,18 +1176,6 @@ go under an *Internal* sub-heading.
   its own white page with black text, like the PDF export, instead of inheriting your
   Obsidian theme's dark colors.
 
-- **v2 site: the display face is now Cinzel, at the weight the design always wanted
-  (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
-  with an outline — and an outline is the wrong tool, because one thickness never
-  suits both a 96px page title and a 25px band title. Cinzel is a variable family, so
-  headings now use a genuine 900 and the outline is gone. The 900 is deliberate: the
-  target is Beaufort, the face the site was originally designed around and the closest
-  match to the MCDM book, which is far heavier than Forum ever was. Headings are sized
-  to restore Beaufort's exact line breaks. The Settings panel's heading-font choices
-  list Cinzel in Forum's place.
-
-- **Display headers: the outline now scales with size (SC-315).** The Forum display role painted a fixed 2px stroke on every header, from the page title down to 32px card heads, so card names and the goal numeral looked bloated. The stroke is now 0.02em, unchanged on the page title and a hairline on card heads and stat values.
-
 - **DSE plugin: the light color scheme has its own, darker status colors, and three
   color-only signals now show a hover tooltip (SC-196).** Every color-coded state —
   Stamina healthy (green), winded (amber), dying (red), and temporary Stamina (purple);
@@ -1259,16 +1329,6 @@ go under an *Internal* sub-heading.
   always affected standalone Features were filed under Statblock display; they now have
   a **Feature display** page of their own (still part of the statblock preset, so
   nothing changes for existing vaults).
-- **Filter abilities by condition (SC-90).** The feature Search & Filter page gained a
-  **Condition** chip row — bleeding, dazed, frightened, grabbed, prone, restrained,
-  slowed, taunted, weakened — so "show me everything that deals with *prone*" is one
-  click (44 abilities), and it combines with the existing Type/Source/Level/Action/
-  Keyword facets and the any/all toggle (prone **and** slowed → 1). Every ability card
-  now chips the conditions it involves, so a filtered result shows on its face why it
-  matched. A condition counts when it appears in the ability's **rules text** —
-  whether the ability inflicts it, requires it, or removes it; flavor text doesn't
-  count, so Assassinate's "an already weakened foe" and Accelerate's "the world has
-  slowed down" stay out of those lists.
 - **DSE plugin: the initiative tracker wears the stamina instruments, and the portrait
   is the turn control (SC-183).** Every hero row and expanded enemy row now mounts the
   real stamina bar — state word, big readout, temp plate, forged gauge — on a rebalanced
@@ -1447,35 +1507,12 @@ go under an *Internal* sub-heading.
   every Steel surface: all 200 Steel screenshots are identical before and after. The visual
   freeze baseline retires from 200 to 66 lines (print only), removals-only, with no hash
   changed.
-- **Site: crest glyphs optically centered (SC-129)** — the shield-crest icons across
-  browse cards, category headers, folder/kit tiles, ability/trait cards and preview lists
-  sat 0.4-1.5px off the shield's optical center; nudges are now measured (polygon-erosion
-  pixel audit), verified in both schemes and across card-scale/zoom settings.
 - **Plugin: hero sheet grid panels hug their own content (SC-107)** — Characteristics /
   Conditions / Skills (and any sparse region sharing a row with a fuller one, e.g.
   Stamina) no longer stretch to their row's tallest neighbour and show a slab of blank
   space below a couple of lines of content; Steel-scoped fix, Legacy is unchanged.
 
-### Internal
-
-- **SC-4 (D2/D3 polish) audited to closure** — the six code items on the ticket's list
-  were re-verified against current `draw-steel-elements` main (97c71d2) rather than
-  assumed stale: five were already fixed by earlier D3/D4 commits and by SC-4's own prior
-  session (`b1d33a0`, 2026-07-18) — the kit `head:''`→`false` normalize (`a1945bf`),
-  `aria-selected` on role-less divs (`ConditionSelectModal.ts`, `b1d33a0`), the
-  cardHead-contract test's `.dse-head {` grep (now anchored `^\.dse-head\s*\{`,
-  `cardHead.test.ts:154`), kit-index color-function scan symmetry
-  (`kit-index.test.ts:116,135`), and `void prefs.set` hardening (every call site is now
-  `.catch`-ed or `await`-ed, `theme.ts:108`). `CodeBlocks.ts` and `labeledIcon` were
-  confirmed production-import-dead (only two test suites still import `CodeBlocks.ts`, as
-  an intentional byte-compat oracle; `labeledIcon` is fully gone). The provisional Steel
-  taste-calls item closed separately as SC-106 (2026-08-04). One item stayed open: whether
-  Legacy prints should mute their tier/stamina fill colors to fully monochrome — that's a
-  taste call for Scott, tracked on the ticket rather than decided here. No code changed;
-  full battery reconfirmed green (tsc clean, jest 2414/156, shots 229, freeze 137/137,
-  parity 0/0/16).
-
-### Added (pending plugin 7.0.0 release)
+### Added
 
 > The plugin major below was drafted as "6.0.0". That number is **retired** after the
 > `6.0.0-rc1` incident (an RC published as a regular release; `6.0.1` was cut as a
@@ -1676,29 +1713,6 @@ go under an *Internal* sub-heading.
 
 ### Fixed
 
-- **Circle of Storms minions were missing their essence-cost traits (SC-137)** — 9 of the
-  13 Elemental-portfolio minions (Walking Boulder, Crux of Ash, Flow of Magma, Desolation
-  of Sand, Dancing Silk, Principle of the Swamp, Iron Reaver, Knight of Blood, Light of
-  the Sun) each lost a whole trait — Pile Up, Ashen Cloud, Eruption, Shifting Sand Pit,
-  Web, Sludgefoot, Iron Barricade, Red River, Radiant Field. Their essence cost had been
-  transcribed after the bold name ("**Pile Up** 1 Essence") instead of in the corpus-wide
-  cost parenthetical ("**Pile Up (1 Essence)**"), and a title the statblock parser can't
-  match is discarded outright rather than rendered plainly, so the trait vanished from
-  every format with no warning. The nine titles now use the standard form and the traits
-  are back, with the cost in the same head chip every other cost uses. A corpus guard test
-  now scans all four books for unparseable feature titles.
-- **Portfolio Champion Level 10 advancements are labelled again (SC-138)** — Size Increase
-  and each champion's eidos-costed Champion Action rendered as ordinary innate features on
-  the Demon Lord's Aspect / Dragon's Portent / Celestial Attendant / Avatar of Death stat
-  blocks, with nothing marking them as 10th-level. They now sit in their own
-  "<Champion> Advancement Features" card under a **Level 10 Advancement** band — the same
-  presentation beastheart companion and summoner fixture advancements already get — shown
-  both on its own page and inline on the champion's page. Those four abilities also had
-  their eidos cost sitting in the spec table's action-type cell, which pushed "Champion
-  Action" out below the table as a stray bold line under the effect. The source now uses
-  the standard form the rest of the corpus uses — cost in the title parenthetical
-  ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
-  book: **1 Eidos** beside the name and a **Champion Action** chip under it.
 - **Steel dark mode reads flat — the sunken-surface polarity (SC-117)** — every recessed
   panel inside a Steel card (ability sections, power-roll frames, Distance/Targets cells,
   statblock stat and field boxes, hero regions, initiative cells, the encounter summary)
