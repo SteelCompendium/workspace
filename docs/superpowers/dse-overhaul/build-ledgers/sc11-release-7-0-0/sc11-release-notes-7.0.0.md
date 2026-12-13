@@ -48,7 +48,7 @@ Things to know about the move:
 
 The migration guide has the details: https://steelcompendium.io/draw-steel-elements/latest/migrating-to-7/
 
-**Using the 7.0.0-rc.3 beta through BRAT?** Update it through BRAT. Or remove it from BRAT's list and install 7.0.0 from the community store.
+**Using a 7.0.0 beta (any 7.0.0-rc) through BRAT?** Update it through BRAT. Or remove it from BRAT's list and install 7.0.0 from the community store.
 
 ## Known issues
 
