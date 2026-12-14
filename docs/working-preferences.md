@@ -142,6 +142,10 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   `gh release create 7.0.0 … --latest`, then the dse `main` fast-forward `e38d4de4..2822d4ab`.
   7.0.0 is Latest. **The standing order still holds for every later tag or release**,
   including 7.0.x hotfixes: each one needs his explicit go in the session that cuts it.
+- **2026-12-14:** Obsidian's automated community review rejected 7.0.0, and SC-736 fixed it.
+  Scott then said, in-session, "go ahead and release 7.0.1". The dispatcher ran the same five
+  steps at `develop` `1c7300bd`, with matching hashes. 7.0.1 is Latest, and dse `main` went
+  `2822d4ab..1c7300bd`. The same rule holds for every later release.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
