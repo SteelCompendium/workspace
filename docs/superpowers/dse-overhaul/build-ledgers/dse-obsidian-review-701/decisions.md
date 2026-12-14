@@ -142,3 +142,7 @@ Standing orders (adapter §9): never create a tag or release on `draw-steel-elem
   superproject worktree `221e04e6` (CHANGELOG), submodule pointer unstaged. Landing gates: full e2e `1008/1024 ok,
   0 failed, 16 known-bug, coverage: 560/560 pairs` at `8a2771d6` (delta to `1c7300bd` is one markdown file); full
   lifecycle 63/64 (G-S112 = SC-719) at `e0fbe811` (same main.js). Release kit filled with this sha + main.js hash.
+- **LANDED (dispatcher, 2026-12-14):** dse develop `1c7300bd` (fast-forward, no rebase), workspace merge `ca6fd6b3`,
+  bookkeeping `d5b27fa9` (dse-verify CURRENT + lint:review row; ledger copied to build-ledgers/dse-obsidian-review-701/).
+  Worktree removed. dse main still `2822d4ab`. Commands file SHA= still correct. Ticket stays open (In Progress +
+  Needs Review) until 7.0.1 is out; Scott's go is collected by the dispatcher.
