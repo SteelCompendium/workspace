@@ -21,6 +21,8 @@ go under an *Internal* sub-heading.
 
 - **Display headers: the outline now scales with size (SC-315).** The Forum display role painted a fixed 2px stroke on every header, from the page title down to 32px card heads, so card names and the goal numeral looked bloated. The stroke is now 0.02em, unchanged on the page title and a hairline on card heads and stat values.
 
+- **DSE plugin 7.0.2 (prepared, not released): no feature changes; the plugin no longer bundles an unused library that could read files outside the vault, and a dependency with a security advisory is updated (SC-737).** Obsidian's review of 7.0.1 passed with warnings. The "Direct Filesystem Access" one came from a Markdown front-matter library the plugin never calls; the build now leaves it out and fails if a file-system `require` or `eval` ever returns. `fast-uri` (used by the schema checker) is updated to a version with no advisory.
+
 ### Internal
 
 - **Filter abilities by condition (SC-90).** The feature Search & Filter page gained a
