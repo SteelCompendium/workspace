@@ -119,3 +119,8 @@ Standing orders (adapter §9): never create a tag or release on `draw-steel-elem
   `1008/1024 ok, 0 failed, 16 known-bug, coverage: 560/560 pairs` and full lifecycle 63/64 (G-S112 = SC-719) at
   `530cd7b5` (main.js identical to `bd07269a`). Release kit filled (SHA, main.js hash). Land-ready comment posted with
   two asks (release 7.0.2; attestations).
+- **LANDED (dispatcher, 2026-12-14):** dse develop `bd07269a` (fast-forward from `1c7300bd`, no rebase), workspace
+  merge `bd87deb0` (CHANGELOG auto-merged beside steel-etl #22). Bookkeeping: dse-verify CURRENT `bd07269a`; ledger
+  copied to `docs/superpowers/dse-overhaul/build-ledgers/dse-review-warnings-701/`. Worktree removed. dse main still
+  `1c7300bd`. Release kit SHA= correct. Dispatcher watching Plugin CI on `bd07269a` and has put both asks (release
+  7.0.2? attestations?) to Scott. Ticket stays In Progress + Needs Review until he answers.
