@@ -8,7 +8,6 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
-- **DSE plugin 7.0.1 (prepared, not released): passes Obsidian's community review (lint fixes only; no feature changes) (SC-736).** Obsidian's automated review rejected 7.0.0 for lint findings. They are fixed in code, and `npm run lint` and a new `npm run lint:review` (a local mirror of the review) now guard against a repeat.
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **v2 site: the display face is now Cinzel, at the weight the design always wanted
   (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
@@ -81,6 +80,10 @@ go under an *Internal* sub-heading.
   the standard form the rest of the corpus uses — cost in the title parenthetical
   ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
   book: **1 Eidos** beside the name and a **Champion Action** chip under it.
+
+## 2026-12-14 — DSE plugin 7.0.1 released (draw-steel-elements 1c7300bd)
+
+- **DSE plugin 7.0.1: passes Obsidian's community review (lint fixes only; no feature changes) (SC-736).** Obsidian's automated review rejected 7.0.0 for lint findings. They are fixed in code, and `npm run lint` and a new `npm run lint:review` (a local mirror of the review) now guard against a repeat.
 
 ## 2026-12-13 — DSE plugin 7.0.0 released (draw-steel-elements 2822d4ab)
 
