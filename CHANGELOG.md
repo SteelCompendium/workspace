@@ -81,6 +81,10 @@ go under an *Internal* sub-heading.
   ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
   book: **1 Eidos** beside the name and a **Champion Action** chip under it.
 
+## 2026-12-14 — Ancestry Quick Build traits are links (steel-etl cb2f05c, v2 86f1b88990)
+
+- **Heroes: every ancestry's "Quick Build" line links its recommended traits (steel-etl #22, thanks LegendaryGatz).** All 25 trait names on the twelve ancestry pages now link to their own trait records. Two existing links changed: Orc's "Glowing Recovery" is one link to the trait (it used to link only "Recovery" to the recoveries rule), and Dragon Knight's "Dragon Breath" links the trait, which contains the ability, instead of the ability itself.
+
 ## 2026-12-14 — DSE plugin 7.0.1 released (draw-steel-elements 1c7300bd)
 
 - **DSE plugin 7.0.1: passes Obsidian's community review (lint fixes only; no feature changes) (SC-736).** Obsidian's automated review rejected 7.0.0 for lint findings. They are fixed in code, and `npm run lint` and a new `npm run lint:review` (a local mirror of the review) now guard against a repeat.
