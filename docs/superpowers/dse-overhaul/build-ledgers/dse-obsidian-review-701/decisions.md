@@ -146,3 +146,15 @@ Standing orders (adapter §9): never create a tag or release on `draw-steel-elem
   bookkeeping `d5b27fa9` (dse-verify CURRENT + lint:review row; ledger copied to build-ledgers/dse-obsidian-review-701/).
   Worktree removed. dse main still `2822d4ab`. Commands file SHA= still correct. Ticket stays open (In Progress +
   Needs Review) until 7.0.1 is out; Scott's go is collected by the dispatcher.
+- **RELEASED (dispatcher, 2026-12-14T13:40:29Z) on Scott's verbatim "go ahead and release 7.0.1":** GitHub release
+  7.0.1 (Latest), tag at `1c7300bd`, assets cmp-identical to the clean build; dse main = develop = `1c7300bd`.
+- Step 6 (owner research, 2026-12-14): Obsidian staff on the forum — "the automated process will only rescan
+  automatically if it finds a new release" and "You can manually request a new scan for a new release with the
+  'Check for new releases' button" (needs a community-site account). At 2026-12-14 the plugin page
+  (community.obsidian.md/plugins/draw-steel-elements) still shows current version 7.0.0, Review "Risks".
+  Sources: https://forum.obsidian.md/t/score-card-review-update-interval/114714
+- Close-out: workspace CHANGELOG dated (`## 2026-12-14 — DSE plugin 7.0.1 released`) in worktree `sc736-changelog`
+  (chore). SC-736 → Done with a 2-line closing comment.
+- Close-out done (2026-12-14): workspace CHANGELOG dated in worktree `sc736-changelog`, commit `217fa407` (superproject
+  only; 7.0.1 bullet moved from Unreleased to `## 2026-12-14 — DSE plugin 7.0.1 released (draw-steel-elements
+  1c7300bd)`). Owner-reviewed (docs-only, 2 hunks). SC-736 → Done, Needs Review removed, closing comment posted.
