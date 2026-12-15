@@ -116,3 +116,6 @@ Every PR is a single commit. #308 and #309 both edit `src/elements/conditionDisp
   `## 2026-12-15 — DSE plugin 7.0.2 released (draw-steel-elements 59292597)` section + this ledger re-synced to
   build-ledgers, in worktree `sc738-closeout` (chore worker). #309: owner's call — tell the contributor what to change;
   draft `sc738-pr309-comment-draft.md` for the dispatcher to post.
+- Close-out done: SC-738 **Done** (closing comment posted, state verified). Worktree `sc738-closeout` commit `ce9280ef`
+  (CHANGELOG dated 2026-12-15 section + ledger re-sync), LAND-READY for the dispatcher. #309 comment drafted
+  (`sc738-pr309-comment-draft.md`) for the dispatcher to post.
