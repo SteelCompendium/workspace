@@ -124,3 +124,10 @@ Standing orders (adapter §9): never create a tag or release on `draw-steel-elem
   copied to `docs/superpowers/dse-overhaul/build-ledgers/dse-review-warnings-701/`. Worktree removed. dse main still
   `1c7300bd`. Release kit SHA= correct. Dispatcher watching Plugin CI on `bd07269a` and has put both asks (release
   7.0.2? attestations?) to Scott. Ticket stays In Progress + Needs Review until he answers.
+- **RELEASED (dispatcher, 2026-12-15)** on Scott's "…pull in what makes sense, then release 7.0.2": GitHub release
+  7.0.2 (Latest), tag at `59292597` = `bd07269a` + nine community PRs (SC-738) + a docs commit; dse main `59292597`.
+  Scott did not answer the attestation ask; dispatcher treats it as "not now".
+- **D5 → Backlog SC-743** (owner, 2026-12-15): release attestations, needs Scott's yes before work starts.
+- Close-out (2026-12-15): closing comment `sc737-comment-close.md` posted; SC-737 → Done, Needs Review removed.
+  Workspace CHANGELOG left to SC-738's owner (dating it). The tracked copy in `build-ledgers/dse-review-warnings-701/`
+  predates the LANDED/RELEASED/close-out entries — re-copy at the next bookkeeping pass.
