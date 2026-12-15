@@ -107,3 +107,12 @@ Every PR is a single commit. #308 and #309 both edit `src/elements/conditionDisp
   SC-737 kit.
 - **LAND-READY (2026-12-15)** — handed to dispatcher: merge list (nine PRs), gated tree `94abee38…`, then land worktree
   `pr-intake-2026-12-15` (docs commit rebased onto merged develop + superproject `7d7fc5fb` + pointer bump), then release.
+- **LANDED + RELEASED (dispatcher, 2026-12-15):** nine PRs squash-merged in order, develop `29fb65fa` tree `94abee38`
+  (= gated). Docs commit rebased `59292597` (tree `82eb217f`, as expected). Workspace merge `75299a05`; ledger copied
+  `d877ff46`. **7.0.2 published 2026-12-15T19:21:04Z**, Latest, tag at `59292597`, assets cmp-identical (main.js
+  `06527260…`, styles.css `0e8d6e3c…`). dse main `1c7300bd..59292597` (ff). CI green (Plugin CI 49624191521, ci
+  49624191518). Issues #78 #289 #290 #258 #286 #295 #285 #231 closed by hand; #288, #114 open; #309 untouched.
+- Close-out (owner, 2026-12-15): SC-738 → Done. Workspace CHANGELOG 7.0.2 bullet promoted to a dated
+  `## 2026-12-15 — DSE plugin 7.0.2 released (draw-steel-elements 59292597)` section + this ledger re-synced to
+  build-ledgers, in worktree `sc738-closeout` (chore worker). #309: owner's call — tell the contributor what to change;
+  draft `sc738-pr309-comment-draft.md` for the dispatcher to post.
