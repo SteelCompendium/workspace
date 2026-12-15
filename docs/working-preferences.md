@@ -146,6 +146,12 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   Scott then said, in-session, "go ahead and release 7.0.1". The dispatcher ran the same five
   steps at `develop` `1c7300bd`, with matching hashes. 7.0.1 is Latest, and dse `main` went
   `2822d4ab..1c7300bd`. The same rule holds for every later release.
+- **2026-12-15:** Scott, in-session: "Thre are new PRs in the repo - please look over these,
+  review the code, and pull in what makes sense, then release 7.0.2". SC-738 reviewed and gated the
+  PRs. The dispatcher squash-merged 9 of the 10 open PRs and released 7.0.2 at `develop` `59292597`
+  (the same five steps, with matching hashes), and dse `main` went `1c7300bd..59292597`. When Scott
+  says "pull in what makes sense", the reviewing owner decides which PRs, and the dispatcher merges
+  them. Scott is not asked about each PR.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
