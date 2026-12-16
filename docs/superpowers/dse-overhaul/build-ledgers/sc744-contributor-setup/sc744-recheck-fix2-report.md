@@ -1,0 +1,8 @@
+# SC-744 recheck of fix2 delta
+
+Verdict: LAND. No findings.
+
+1. dse range-diff 052e838a..b5b8ebce vs 052e838a..fc741146: commit 2 identical (`=`); commit 1 differs only in CONTRIBUTING.md:56 (lint:review row) and :58 (e2e row), each now ends "exit code 0" (I-a); commit 3 differs only in .repo-docs/troubleshooting.md:49, now "`Test Suites:` and `Tests:` with no `failed`" (N2). Nothing else changed or lost. Remaining "failed" on that line is the guidance text and the `OBSIDIAN-E2E ... 0 failed` quote, not a Test Suites:/Tests: line.
+2. Superproject: `git log 3268a3e3..HEAD` = d2ee63b4, 291d1da5, 8d53c1c3 only. `diff --stat` = only .claude/skills/dse-verify/SKILL.md (5+, 3-). Submodule pointer in HEAD and 3268a3e3 both 052e838a (not committed); `draw-steel-elements` shows ` M` unstaged, index empty (`diff --cached` empty). dse worktree clean.
+   SKILL.md diff has exactly 3 hunks, all SC-744: (a) contributor-copy paragraph (line ~17); (b) rows 2 / 2b (~32-33): row 2 cites `052e838a` (7.0.3), 1 warning; row 2b cites `052e838a`, 42 warnings, "A Plugin CI gate since SC-744 (fails on errors only...)", names globs `src`, `main.ts`, `e2e`, `visual-harness`, `jest.config.ts`, `package.json` = matches package.json:23 lint:review script exactly; no "whole repo", no "Not a CI gate"; (c) CURRENT block (~1564): "tsc clean · lint 0 errors (1 warning)". No `b5b8ebce` anywhere in the file. No main content reverted.
+3. dse commit messages 052e838a..fc741146: no `SC-`, no Co-Authored-By/Claude/Generated lines (grep count 0). Superproject skill commits: no attribution lines (grep count 0); their subjects carry SC-744, which is fine for the superproject.
