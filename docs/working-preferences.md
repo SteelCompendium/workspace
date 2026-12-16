@@ -152,6 +152,12 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   (the same five steps, with matching hashes), and dse `main` went `1c7300bd..59292597`. When Scott
   says "pull in what makes sense", the reviewing owner decides which PRs, and the dispatcher merges
   them. Scott is not asked about each PR.
+- **2026-12-16:** Scott, in-session, after asking for #310, #311, #312 and then #309 to be merged:
+  "Then we can cut a release: either minor or patch depending on what is going into it". All four
+  were bug fixes, so it was a patch: 7.0.3, released at `develop` `052e838a` by the same five
+  steps, with matching hashes, and dse `main` went `59292597..052e838a`. When Scott leaves the
+  version to the agent, fixes only means a patch and a new feature means a minor. The same rule
+  holds for every later release.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:

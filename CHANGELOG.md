@@ -8,7 +8,6 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
-- **DSE plugin: three community fixes merged to `develop`, not yet released (draw-steel-elements #310, #311, #312, thanks LegendaryGatz).** Compendium sync refuses a Destination folder that is `.obsidian`, `.trash`, any other dot-folder or an existing note, before anything is downloaded or written. A field suggestion picked with the cursor in the middle of a word replaces the whole word instead of doubling its tail. A Ctrl/Cmd-click copy in the compendium search that the clipboard refuses now shows a "Could not copy" notice.
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **v2 site: the display face is now Cinzel, at the weight the design always wanted
   (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
@@ -81,6 +80,10 @@ go under an *Internal* sub-heading.
   the standard form the rest of the corpus uses — cost in the title parenthetical
   ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
   book: **1 Eidos** beside the name and a **Champion Action** chip under it.
+
+## 2026-12-16 — DSE plugin 7.0.3 released (draw-steel-elements 052e838a)
+
+- **DSE plugin 7.0.3: four community bug fixes (draw-steel-elements #309, #310, #311, #312, thanks LegendaryGatz and hunkyukang).** A custom condition named in a non-Latin script can be added in the Conditions window. Compendium sync refuses a Destination folder that is `.obsidian`, `.trash`, any other dot-folder or an existing note, before anything is downloaded or written. A field suggestion picked with the cursor in the middle of a word replaces the whole word instead of doubling its tail. A Ctrl/Cmd-click copy in the compendium search that the clipboard refuses now shows a "Could not copy" notice.
 
 ## 2026-12-15 — DSE plugin 7.0.2 released (draw-steel-elements 59292597)
 
