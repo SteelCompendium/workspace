@@ -1,0 +1,18 @@
+# local DSE_SHOTS_STRICT=1 npm run shots: rc=0, 656 ok lines
+shots fonts: harness fontconfig (12 vendored files sha256-verified + emoji pinned-cache, rgba none) — visual-harness/dist/fonts.conf
+shots fonts: self-check OK (sans-serif -> Liberation Sans, system-ui -> DejaVu Sans, monospace -> DejaVu Sans Mono, serif -> Liberation Serif, Arial -> Liberation Sans, Times New Roman -> Liberation Serif; text grayscale-antialiased; emoji -> Noto Color Emoji,
+chrome host-leak OK (18 family/scheme combos: chrome buttons carry no host box-shadow, the panel's box is unchanged by Obsidian's `button` rule, and the card's top border is continuous under the panel AND around the top-right arc beside it)
+button host-leak OK (165 button kinds × 3 states (rest/hover/focus-visible) × dark/light = 990 comparisons: every sampled property is identical with and without Obsidian's `button` rules; user-select and -webkit-app-region are excluded by design)
+modal button host-leak OK (12 modal scenarios over 11 modal classes, 46 button kinds × 3 states (rest/hover/focus-visible) × dark/light = 276 comparisons: every sampled property is identical with and without Obsidian's `button` rules; user-select and -webkit
+input host-leak OK (15 input kinds × 6 states (rest/hover/disabled/focus-visible/placeholder/spinner) × dark/light = 176 comparisons against the real Obsidian app.css: every sampled property is identical with and without it; -webkit-app-region and unicode-bi
+table host-leak OK (4 table kinds × dark/light = 278 comparisons against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled table/row/cell property is identical with and without it; fontFamily excluded by d
+list host-leak OK (8 ul/ol [24] + 70 li box [156] + 70 li::marker [156] + 2 blockquote box [4] + 4 blockquote-child-margin (first+last) [8] + 1 hr [2] + 1 li>p synthetic probe [2] × dark/light = 352 comparisons against the real Obsidian app.css under a real .
+inline host-leak OK (0h1+2h2+12h3+5h4+0h5+2h6+35strong+11em+13b+5i+155a rest [490] + 2 external-link icon [2] + 2 external-link ::after glyph (SC-317, FIX ROUND 1) [2] + 2 external-link ::after glyph under :hover (SC-317 LOW-1) [2] + 2 external-link ::after gl
+checkbox host-leak OK (7 plugin-authored checkbox kinds × 7 states [98] + 1 synthetic task-list checkbox × 7 states [14] + 2 synthetic task-list <li> decoration [4] × dark/light = 116 comparisons against the real Obsidian app.css under a real .markdown-prev
+prose host-leak OK (108 bare <p> [216] + 9 <img> [18] + 7 root-inherited properties (caret-color + the SC-202 r6c fold's six) [490] × dark/light against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled pr
+print-twin delta self-test OK (the reviewer's can-fail pair: a synthetic backgroundColor-only divergence on a non-control node is caught; a synthetic color-only divergence outside an element root is correctly excused, and the SAME divergence inside an element 
+print-twin delta OK (160 capture ids: same DOM, no horizontal/size drift, max vertical drift 2.00px (< 24px), every differing computed-style property is one of the pinned sheet's own @media print properties: backgroundImage, color, fontFamily, webkitPrintColor
+capture clip OK (152 screen-media capture(s) whose element reached below the viewport were shot with it grown to cover them and then restored; 42 print-media capture(s) were grown the same way as a precaution — print media is never clipped, their bytes do no
+shots strict: OK (0 skipped gates; app.css pinned-cache; emoji font pinned-cache; host-copy pin checked)
+# npm run freeze: rc=0
+freeze OK (320/320 frozen print PNGs byte-identical — steel-print twin + steel-realprint)

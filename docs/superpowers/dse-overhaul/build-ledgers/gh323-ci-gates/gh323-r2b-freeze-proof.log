@@ -1,0 +1,29 @@
+3046f707c54a26330b74ce130a71b37db3fe6367c95c6d3722acc8b471eb6b9b  visual-harness/freeze/baseline.sha256
+### 1. npm run freeze (real shots dir)
+
+> draw-steel-elements@7.0.3 freeze
+> node visual-harness/freeze/check.mjs
+
+freeze OK (320/320 frozen print PNGs byte-identical — steel-print twin + steel-realprint)
+rc=0
+### 2. copy, one byte appended to characteristics--steel-print.png
+FREEZE VIOLATED (1 checksum mismatches, 0 missing)
+mismatch: characteristics--steel-print.png
+# ready-to-paste lines for the mismatched + unbaselined files; this script NEVER writes the baseline
+3b7f70696c9e7ec70cd1bd3e222d315a4e09ffe06ed3884e7d626ec15f562ee6  characteristics--steel-print.png
+rc=1
+### 3. copy with montage--steel-realprint.png removed: default mode, then --allow-missing
+FREEZE VIOLATED (0 checksum mismatches, 1 missing)
+missing: montage--steel-realprint.png
+rc=1
+freeze OK (319/320 producible OK, 1 not produced in this run (--allow-missing), 0 checksum mismatches)
+rc=0
+### 4. GITHUB_ACTIONS=true with one unbaselined fixture (baseline copy minus 2 lines)
+freeze OK (317/318 producible OK, 1 not produced in this run (--allow-missing), 0 checksum mismatches; 2 produced frozen-class PNGs have no baseline line (new fixtures, not checked))
+unbaselined: statblock-narrow--steel-print.png
+unbaselined: statblock-narrow--steel-realprint.png
+::warning title=freeze::2 frozen-class PNGs have no baseline line (new fixtures; widen visual-harness/freeze/baseline.sha256): statblock-narrow--steel-print.png, statblock-narrow--steel-realprint.png
+### 5. no shots dir / dup baseline
+freeze: no shots directory at /tmp/claude-1000/s/064837149387/scratchpad/gh323-r2b-impl/does-not-exist (run `npm run shots` first)
+rc=2
+3046f707c54a26330b74ce130a71b37db3fe6367c95c6d3722acc8b471eb6b9b  visual-harness/freeze/baseline.sha256

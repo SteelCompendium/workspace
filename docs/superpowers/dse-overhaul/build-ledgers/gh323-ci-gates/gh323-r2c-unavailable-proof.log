@@ -1,0 +1,14 @@
+# default run (cache moved aside, DSE_EMOJI_FONT_URL_OVERRIDE=http://127.0.0.1:1/...): rc=0
+shots fonts: WARNING — the pinned emoji font is unavailable (download failed (TypeError: fetch failed) from http://127.0.0.1:1/NotoColorEmoji.ttf); the ⭐ / ❇ icons in the featureblock review shots draw as boxes. Fix: go online and run `npm run emoji-font`.
+shots fonts: harness fontconfig (12 vendored files sha256-verified + emoji UNAVAILABLE: emoji draw as boxes, rgba none) — visual-harness/dist/fonts.conf
+shots fonts: self-check OK (sans-serif -> Liberation Sans, system-ui -> DejaVu Sans, monospace -> DejaVu Sans Mono, serif -> Liberation Serif, Arial -> Liberation Sans, Times New Roman -> Liberation Serif; text grayscale-antialiased)
+
+# DSE_SHOTS_STRICT=1, same switch: rc=1
+shots strict: FAIL (the pinned emoji font is unavailable (download failed (TypeError: fetch failed) from http://127.0.0.1:1/NotoColorEmoji.ttf); the ⭐ / ❇ icons in the featureblock review shots draw as boxes. Fix: go online and run `npm run emoji-font`.)
+
+# npm run emoji-font, same switch: rc=1
+
+emoji font UNAVAILABLE: download failed (TypeError: fetch failed) from http://127.0.0.1:1/x
+  Go online and re-run `npm run emoji-font` (pin: visual-harness/emoji-font.pin.mjs).
+
+# cache restored afterwards: sha256 39ee3c587e10e89669b9ff32703261d10d5f9c4dd5ad147b6b5a1c5200591817 (same as before)
