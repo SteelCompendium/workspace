@@ -8,6 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **DSE plugin: on Obsidian 1.16, + / - in a heading's hover preview is no longer refused in a note with mixed line endings (SC-719, GitHub #287).** A note whose heading line ends Windows-style (CRLF) over an empty line that ends Unix-style (LF) did nothing and showed "changed on disk first"; it now saves into the counter you are hovering. The real-Obsidian lifecycle gate is 64/64 again (it had read 63/64 on Obsidian 1.16.1 since 2026-12-09), and it can now be pinned to an older installed Obsidian with `DSE_LIFECYCLE_ASAR`.
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **v2 site: the display face is now Cinzel, at the weight the design always wanted
   (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
