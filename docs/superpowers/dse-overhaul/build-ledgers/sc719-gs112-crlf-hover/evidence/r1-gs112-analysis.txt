@@ -1,0 +1,46 @@
+==========================================================================================
+/tmp/claude-1000/s/064837149387/scratchpad/sc719-r1-investigate/r1-lc-gs112raw116.log
+a-rv obsidian 1.16.1: head="\r\n`" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=1 head=[13, 10, 96, 96] crlfHover=False result=6
+   values=[6, 5] names=['Twin', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+b-lp obsidian 1.16.1: head="\r\n`" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=1 head=[13, 10, 96, 96] crlfHover=False result=6
+   values=[6, 5] names=['Twin', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+c-rv obsidian 1.16.1: head="\r\n`" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=13 relLine=1 head=[13, 10, 96, 96] crlfHover=False result=15
+   values=[5, 6] names=['Twin', 'Twin'] changedFence=[1] (want [1]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+d-rv obsidian 1.16.1: head="\r\n`" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=1 head=[13, 10, 96, 96] crlfHover=False result=6
+   values=[5, 5] names=['Edited', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+e-rv obsidian 1.16.1: head="\r\n`" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=['Draw Steel Elements: a change to a block in gs112-e-rv-src was not saved — the block changed on disk first.']
+   cardLinkLine calls=2 last: start=4 relLine=1 head=[13, 10, 96, 96] crlfHover=False result=6
+   edited==expectedOutsideEdit=True note==edited=True oneNotice=True -> CORRECT
+f-rv obsidian 1.16.1: head="\r\n`" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/16 notices=['Draw Steel Elements: a change to a block in gs112-f-rv-src was not saved — the block changed on disk first.']
+   cardLinkLine calls=2 last: start=4 relLine=1 head=[13, 10, 96, 96] crlfHover=False result=None
+   edited==expectedOutsideEdit=True note==edited=True oneNotice=True -> CORRECT
+g-rv obsidian 1.16.1: head="```" fixtureMatch=True allCRLF(after)=True crlfCount before/after=23/23 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=0 head=[96, 96, 96, 100] crlfHover=False result=5
+   values=[6, 5] names=['Twin', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+==========================================================================================
+/tmp/claude-1000/s/064837149387/scratchpad/sc719-r1-investigate/r1-lc-gs112raw115.log
+a-rv obsidian 1.15.1: head="\n\r\n" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=2 head=[10, 13, 10, 96] crlfHover=True result=6
+   values=[6, 5] names=['Twin', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+b-lp obsidian 1.15.1: head="\n\r\n" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=2 head=[10, 13, 10, 96] crlfHover=True result=6
+   values=[6, 5] names=['Twin', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+c-rv obsidian 1.15.1: head="\n\r\n" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=13 relLine=2 head=[10, 13, 10, 96] crlfHover=True result=15
+   values=[5, 6] names=['Twin', 'Twin'] changedFence=[1] (want [1]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+d-rv obsidian 1.15.1: head="\n\r\n" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=2 head=[10, 13, 10, 96] crlfHover=True result=6
+   values=[5, 5] names=['Edited', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
+e-rv obsidian 1.15.1: head="\n\r\n" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/25 notices=['Draw Steel Elements: a change to a block in gs112-e-rv-src was not saved — the block changed on disk first.']
+   cardLinkLine calls=2 last: start=4 relLine=2 head=[10, 13, 10, 96] crlfHover=True result=6
+   edited==expectedOutsideEdit=True note==edited=True oneNotice=True -> CORRECT
+f-rv obsidian 1.15.1: head="\n\r\n" fixtureMatch=True allCRLF(after)=True crlfCount before/after=25/16 notices=['Draw Steel Elements: a change to a block in gs112-f-rv-src was not saved — the block changed on disk first.']
+   cardLinkLine calls=2 last: start=4 relLine=2 head=[10, 13, 10, 96] crlfHover=True result=None
+   edited==expectedOutsideEdit=True note==edited=True oneNotice=True -> CORRECT
+g-rv obsidian 1.15.1: head="\n``" fixtureMatch=True allCRLF(after)=True crlfCount before/after=23/23 notices=[]
+   cardLinkLine calls=2 last: start=4 relLine=1 head=[10, 96, 96, 96] crlfHover=True result=5
+   values=[6, 5] names=['Twin', 'Twin'] changedFence=[0] (want [0]) otherFenceByteIdentical=True outsideByteIdentical=True -> CORRECT
