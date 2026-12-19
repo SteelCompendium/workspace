@@ -1,0 +1,33 @@
+== 1.16.1: cells where pre-fix and fixed differ
+  m-mixA                 prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': 'NOOP ->[5, 5] N=0', 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': 'SAVED ->[7, 5] N=0', 'err': False}
+  m-mixA-lp              prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  m-mixA-single          prefix: {'+1': 'REFUSED [5]->[5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5]->[6] N=0', '+2': None, 'err': False}
+  m-mixC                 prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  a-blank-crlf-lf-crlf   prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  a-blank-crlf-lf-lf     prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  a-trail-mixA           prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  a-bothmix-other        prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[5, 6] N=0', '+2': None, 'err': False}
+  a-mixA-val             prefix: {'+1': 'REFUSED [7, 5]->[7, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED? [7, 5]->[8, 5] N=0', '+2': None, 'err': False}
+  a-mixA-above           prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  a-mixA-fs-above        prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-vp               prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': 'NOOP ->[5, 5] N=0', 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': 'SAVED ->[7, 5] N=0', 'err': False}
+  s-c2l-fs               prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': 'NOOP ->[5, 5] N=0', 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': 'SAVED ->[7, 5] N=0', 'err': False}
+  s-c2l-lp               prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-other            prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[5, 6] N=0', '+2': None, 'err': False}
+  s-c2l-above            prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-above-fs         prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-twinval          prefix: {'+1': 'REFUSED [5, 9]->[5, 9] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 9]->[6, 9] N=0', '+2': None, 'err': False}
+  s-mixA2lf              prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-single           prefix: {'+1': 'REFUSED [5]->[5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5]->[6] N=0', '+2': None, 'err': False}
+  (52 cells compared)
+== 1.15.1: cells where pre-fix and fixed differ
+  s-c2l-vp               prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': 'NOOP ->[5, 5] N=0', 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': 'SAVED ->[7, 5] N=0', 'err': False}
+  s-c2l-fs               prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': 'NOOP ->[5, 5] N=0', 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': 'SAVED ->[7, 5] N=0', 'err': False}
+  s-c2l-lp               prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-other            prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[5, 6] N=0', '+2': None, 'err': False}
+  s-c2l-above            prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-above-fs         prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-twinval          prefix: {'+1': 'REFUSED [5, 9]->[5, 9] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 9]->[6, 9] N=0', '+2': None, 'err': False}
+  s-mixA2lf              prefix: {'+1': 'REFUSED [5, 5]->[5, 5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5, 5]->[6, 5] N=0', '+2': None, 'err': False}
+  s-c2l-single           prefix: {'+1': 'REFUSED [5]->[5] N=1', '+2': None, 'err': False}  |  fixed: {'+1': 'SAVED [5]->[6] N=0', '+2': None, 'err': False}
+  (52 cells compared)

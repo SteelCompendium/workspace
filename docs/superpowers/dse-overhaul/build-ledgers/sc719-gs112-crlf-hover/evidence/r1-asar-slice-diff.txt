@@ -1,0 +1,7 @@
+== obsidian 1.15.1 app.js offset 678942
+function Mh(o,t,e,i=!1){let r="",n="",a="",s="";if(e.type==="block"&&e.list){let l=Sme(t,e.list),{start:c,end:d}=Mme(e.list,l);r=o.substring(0,c),n=o.substring(d);let h=Tme(o.substring(c,d));o=h.text,a=h.indent}else{let l=e.start.offset,c=e.end?e.end.offset:o.length,d=l;i&&e.type==="heading"&&(d=e.current.position.end.offset+1,s=o.substring(l,d)),r=o.substring(0,l),n=o.substring(c),o=o.substring(d,c)}if(e.type==="footnote"){let l=o.match(/^\[\^[^\]]+\]:\s*/);l&&(r+=l[0],o=o.slice(l[0].length)),o=o.replace(/\n(
+
+== obsidian 1.16.1 app.js offset 687142
+function hm(o,t,e,i=!1){let r="",n="",a="",s="";if(e.type==="block"&&e.list){let l=zke(t,e.list),{start:c,end:d}=_ke(e.list,l);r=o.substring(0,c),n=o.substring(d);let h=Wke(o.substring(c,d));o=h.text,a=h.indent}else{let l=e.start.offset,c=e.end?e.end.offset:o.length,d=l;i&&e.type==="heading"&&(d=e.current.position.end.offset,d+=o.startsWith(`\r
+`,d)?2:1,s=o.substring(l,d)),r=o.substring(0,l),n=o.substring(c),o=o.substring(d,c)}if(e.type==="footnote"){let l=o.match(/^\[\^[^\]]+\]:\s*/);l&&(r+=l[0],o=o.slice(l[0
+
