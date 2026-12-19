@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-- Status DONE. Submodule head `230514d0` (on develop `060eff11`, unchanged). Superproject head: see "Commits" (the pin commit is last). Nothing pushed, no tag, no tracker call.
+- Status DONE. Submodule head `230514d0` (on develop `060eff11`, unchanged). Superproject head `6b9f205a` (pin commit last). Nothing pushed, no tag, no tracker call.
 - Part A: all six folded findings done in one submodule commit (LOW-1, LOW-2, INFO-1, INFO-3, INFO-4, INFO-5); `main.js` is byte-identical to round 2 (sha `a1ded33f…b3af`, only a comment changed in `src/`).
 - Part B: workspace docs in the worktree superproject (dse-verify SKILL lines 35, 509, 512 and a new CURRENT block; CHANGELOG; HANDOFF entry; ledger preserved). The superproject fast-forwarded to `c82c9903` cleanly; the submodule checkout did not move.
 - Gates at `230514d0`: tsc RC 0; lint 0 errors / 1 warning; `lint:review` 0 errors / 42 warnings; jest **15587 passed / 2 skipped** (no tests added this round, delta 0 from round 2).
@@ -16,7 +16,15 @@ Submodule (`/home/scott/code/steelCompendium/worktrees/sc719-gs112-crlf-hover/dr
 
 - `230514d0` fix(hover): reword the converted-line-endings comment; test(lifecycle): exact old-slice heads, end-anchored semver, fail when the pinned asar runs another version (#287). Touches `ReadingModeBlockHost.ts` (comment only), `visual-harness/obsidian-lifecycle.mjs`, `visual-harness/README.md`, `CHANGELOG.md`.
 
-Superproject: see the list at the end of this file (filled in after the commits).
+Superproject (`/home/scott/code/steelCompendium/worktrees/sc719-gs112-crlf-hover`, fast-forwarded to `c82c9903` first; head `6b9f205a`):
+
+- `02230b6e` docs(dse-verify): SC-719 / #287 - both hover slices, as-is-first rule, lifecycle 64/64, DSE_LIFECYCLE_ASAR, new CURRENT numbers
+- `a655e998` docs: changelog - mixed-ending heading hover fixed on Obsidian 1.16, lifecycle gate 64/64 again (SC-719 / #287)
+- `1760b77b` docs: handoff entry for SC-719 / #287 (land-ready, not landed)
+- `ae8b4d3a` docs: preserve the SC-719 / #287 ledger (decisions, briefs, reports, evidence) (the copy of this report in the ledger was taken before the superproject shas were known: this section is only in the workspace copy)
+- `6b9f205a` chore: bump draw-steel-elements to 230514d0 (SC-719 / #287: mixed-ending heading hover fix, G-S112 version-exact)
+
+Ledger files skipped for size: none (all six evidence files are under 25 KB).
 
 ## Part A, per finding
 

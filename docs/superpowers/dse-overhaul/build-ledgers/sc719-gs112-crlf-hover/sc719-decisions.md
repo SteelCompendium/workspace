@@ -120,3 +120,21 @@ Owner rulings:
 Tracker: workspace `origin/main` (`ebd7a061`, 2026-12-1x) now says DSE plugin tickets live in GitHub issues, not
 Linear. The live issue is draw-steel-elements#287 (OPEN). The plugin's posting script only posts to Linear, so the
 owner posts nothing and hands the comment text to the dispatcher.
+
+## Round 4 result (2026-12-19, implementer; report `sc719-r4-implement-report.md`)
+
+Plugin head `230514d0` on develop `060eff11` (one commit on `b53ea027`; `main.js` sha256 unchanged `a1ded33f…b3af`,
+only a comment changed in `src/`). Superproject head `6b9f205a` on main `c82c9903` (4 docs commits + pin commit).
+Gates at `230514d0`: tsc clean; lint 0 / 1; `lint:review` 0 / 42; jest 15587 / 2; lifecycle 64/64 on 1.16.1
+(183 / 324 / 403 / 294 / 391 / 292 / 203 s); part 7 pinned to 1.15.1 3/3 (202 s); full e2e
+`OBSIDIAN-E2E done: 1017/1030 ok, 0 failed, 13 known-bug, coverage: 564/564 pairs` (496 s, one run).
+Owner verified the summary lines and RC=0 in the logs, both trees clean, both branches fast-forward of their
+tracked branch, no attribution trailers.
+
+## Round 5 result and rulings (2026-12-19, scoped re-review by the r3 reviewer; report `sc719-r5-rereview-report.md`)
+
+APPROVE WITH FIXES: 0 CRITICAL / 0 HIGH / 0 MEDIUM / 1 LOW / 3 INFO, all docs wording in the workspace files.
+The six folded findings are resolved; the below-1.16.0 head check is exact (mutations 8/8 red on both versions);
+the pin mismatch exits 2 before any scenario. Rulings: LOW-1, INFO-1, INFO-2, INFO-3 all folded into a docs-only
+round 6 (superproject only; the plugin head does not move). Owner reviews that docs delta personally (docs-only,
+wording prescribed by the reviewer).
