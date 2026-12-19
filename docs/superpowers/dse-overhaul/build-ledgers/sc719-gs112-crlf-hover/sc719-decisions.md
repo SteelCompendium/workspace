@@ -138,3 +138,14 @@ The six folded findings are resolved; the below-1.16.0 head check is exact (muta
 the pin mismatch exits 2 before any scenario. Rulings: LOW-1, INFO-1, INFO-2, INFO-3 all folded into a docs-only
 round 6 (superproject only; the plugin head does not move). Owner reviews that docs delta personally (docs-only,
 wording prescribed by the reviewer).
+
+## Round 6 result (2026-12-19, implementer, docs wording only) and LAND-READY
+
+Superproject head `60bcc498` on main `c82c9903` (three docs commits on `6b9f205a`: r5 LOW-1, INFO-1, INFO-2, INFO-3
+applied; ledger copy refreshed). Plugin head unchanged `230514d0` on develop `060eff11`. Owner read the word-diff
+of `SKILL.md` and `HANDOFF.md` and the new CURRENT block: matches the reviewer's prescription and the measured
+numbers. Both trees clean, both branches fast-forward of their tracked branch, no attribution trailers.
+
+**LAND-READY, not landed.** Nothing pushed. Landing is the dispatcher's. At landing: the CURRENT block and the
+handoff entry say "land-ready, NOT landed" and need the landed line; this section is not in the in-repo ledger
+copy (copy this file again). No comment was posted on GitHub #287; the draft is `sc719-comment-287-draft.md`.
