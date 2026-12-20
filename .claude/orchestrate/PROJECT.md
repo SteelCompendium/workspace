@@ -77,13 +77,16 @@ the two-commit rule: commit inside the submodule, then commit the superproject p
   with `coverage: Y/Y pairs`. Briefs must point at it *and* state the numbers current at
   dispatch — read them out of the skill at dispatch time; they move (baseline line counts,
   declared-deferral set).
-- **Plugin CI now runs lifecycle, shots and the freeze check too (GitHub #323, 2026-12-19)**, besides
-  tsc, lint, `lint:review`, jest, build, parity and e2e. The check names to make required on
-  `develop` and `main` are **`test`, `e2e`, `lifecycle`, `shots-freeze`** (not the seven
-  `lifecycle-part (N)` cells). Setting them is a repository setting and Scott's step; it was not
-  done by #323. Job details, caches and minutes: `dse-verify`, "CI: lifecycle, shots and freeze".
-  A green CI run is a second, independent run of the gates, not a replacement for running them
-  before landing.
+- **Plugin CI runs `test`, `e2e` and `shots-freeze` (GitHub #323, 2026-12-19/20)**: tsc, lint, `lint:review`,
+  jest, build, parity and the `--check-parts` drift guard in `test`; the full e2e in `e2e`; shots and the freeze
+  check in `shots-freeze`. **Lifecycle is NOT a CI job yet** (Scott, option B, 2026-12-20; issue #333 adds the jobs
+  back): `lifecycle` was red in 6 of 28 GitHub runs on four flaky scenarios (#331, #254, #237, #332). It stays a
+  required LOCAL gate for landing any `draw-steel-elements` change (the rule above is unchanged). The check names
+  to make required on `develop` and `main` are **`test` and `shots-freeze`** now, `e2e` at Scott's call, and the
+  aggregate `lifecycle` (never the `lifecycle-part (N)` cells) once #333 lands. Setting them is a repository
+  setting and Scott's step; #323 did not do it. Job details, caches, minutes and the stability tally: `dse-verify`,
+  "CI: shots and freeze are in; lifecycle is NOT a CI job yet". A green CI run is a second, independent run of the
+  gates, not a replacement for running them before landing.
 - **Everything else** gates through the sub-repo's own `CLAUDE.md` / `just` recipes. The dev
   environment is devbox everywhere — see footgun §8.1 before running anything.
 

@@ -69,6 +69,35 @@ related #199 lifecycle pin, #187, #126). Tracker for this effort is GitHub issue
 > anything machine-dependent, required-check names, what a contributor must install, whether landed, and
 > what was not verified.
 
+### 2026-12-20 — Scott's answer to the #323 ask (given in session, relayed verbatim by the dispatcher)
+
+> "lets go with option B."
+
+Dispatcher's instructions with it (verbatim):
+
+> Land everything on PR #326 except the two lifecycle CI jobs (the `lifecycle-part` matrix and the `lifecycle`
+> aggregate). Keep the pinned-Obsidian lifecycle runner, the parts + drift guard, shots, freeze and the docs, so
+> contributors can run lifecycle locally from day one.
+> Do, in order:
+> 1. The small workflow commit that removes the lifecycle jobs from plugin-ci.yml (keep whatever makes re-adding
+>    them a small diff; note in the issue/docs how to add them back).
+> 2. Fix the docs round you flagged: the real stability tally (28 runs / 6 red, the four scenarios and their
+>    issues #331, #254, #237, #332), the chosen landing shape (B), and "lifecycle is not a CI job yet" in
+>    CONTRIBUTING and the dse-verify skill / handoff.
+> 3. Rebase on current origin/develop, get test + e2e + shots-freeze green on the PR, then land on develop via the
+>    land-stack flow, and push the workspace docs + pointer bump.
+> 4. Post the outcome on #323 (no AI attribution). Leave #323 open or file a follow-up for "add lifecycle jobs to
+>    CI once #331/#254/#237/#332 are fixed", whichever you judge cleaner; say which.
+> Unchanged constraints: no repository settings, no tag or release, no AI attribution or co-author trailers.
+> Other work is in flight on develop at the same time: I am merging contributor PRs (#313–#322, #327–#329) into
+> develop while you work, so expect develop to move; rebase rather than merge, and tell me if a conflict is not
+> trivial. Separate agents will be started on the four flake issues only AFTER you report landed, so say clearly
+> when develop has your commit and give its sha.
+> Report: landed sha on develop, workspace sha, CI run result on develop, and anything left.
+
+This supersedes the "landing is the dispatcher's move" default for this effort: the dispatcher assigned the
+landing to the owner.
+
 ## Facts established by the owner at start (2026-12-19)
 
 - No existing issue covered this; #323 filed. #199 ("lifecycle runs whatever Obsidian is installed, not the
@@ -322,3 +351,124 @@ related #199 lifecycle pin, #187, #126). Tracker for this effort is GitHub issue
   3m26s / 5m21s / 6m44s / 5m21s / 6m59s / 5m16s / 3m54s. So at `b2905b84`: 3/3 whole-run attempts green on the
   pull_request event (33/33 jobs). (The owner's script exited 1 after attempt 3 only because its last shell test
   was false; all three attempt files were written. JSON in `scratchpad/ci-gates-owner/stab-b2905b84/`.)
+- r7 DONE: report `gh323-r7-fix-round.md`. Plugin `gh323-ci-gates` pushed fast-forward `b2905b84..90442d73` (12 commits
+  on the docs head `68ec9824`: M1 `f69beb3f`, M2 `5511c112`, L1 `e02124a5`, L2 `96542c4c`, L6 `745245d5`, LOW 1
+  `d521a201`, LOW 3 `7a074ea1`, L4 `9aaaf5fe`, L5 `37646a9e`, README `ee738794`, LOW 2 `c15556b9`, docs `90442d73`).
+  Superproject worktree commits `4b29d0c7` (dse-verify, HANDOFF), `259078ba` (ledger copy), not pushed. Gates at
+  `90442d73`: tsc clean · lint 0/1 · lint:review 0/42 · jest 15636 / 1 skipped · check-parts ok (7 parts, 64) ·
+  lifecycle part 1 21/21 178 s, part 7 3/3 200 s · strict shots rc 0, 707 s, 656 PNGs, host-copy pin OK, host-leak
+  165/990, modal 46/276, clip 152+42 · freeze 320/320 · 656 hashes == r4's (no byte moved) · `main.js`/`styles.css`
+  unchanged · parity 0 GAPs / 24 declared. Drive-by: the self-check page's quoting bug (a `Times New Roman` row
+  answered by the default font, passing by accident) fixed in the M2 commit. PR #326 run for this head:
+  50561713181.
+- r9 (reviewer ae2e395cd11ff1ed9, resumed r5a): scoped re-review of `b2905b84..90442d73`; report `gh323-r9-rereview.md`.
+- r8 (implementer a10a232ec6337c44e): contributor-PR impact — nine throwaway branches `gh323-probe-pr-<n>` = head +
+  PR commit(s) + probe-only commit (push trigger, top-level `permissions: contents: read`, `test`/`e2e` off);
+  brief `gh323-r8-brief-pr-impact.md`, report `gh323-r8-pr-impact.md`. OWNER DECISION: running the contributors'
+  code on upstream push events is acceptable only with the read-only token guard; their code already ran in
+  upstream Actions through their own pull_request runs.
+- OWNER: stability script (background bh9zbsgfd) records 4 whole-run attempts of PR run 50561713181 at `90442d73`
+  into `scratchpad/ci-gates-owner/stab-90442d73/`.
+- r9 DONE: `gh323-r9-rereview.md` — **APPROVE** for `b2905b84..90442d73`. M1, M2, L1, L2, L6, LOW 1 CLOSED by
+  re-running the reviewer's own reproductions; LOW 2, LOW 3, L4, L5 closed by reading. No new BLOCKER/HIGH/MEDIUM/LOW;
+  3 INFO. jest in the reviewer's /tmp clone 15634 / 3 skipped (same 15637 total; the 2 extra skips are
+  `token-coverage`, which needs a workspace beside the clone). PR run 50561713181 attempt 1 at `90442d73`: every
+  job green — test 3m55, e2e 7m51, cells 3m18–6m48, shots-freeze 12m39; shots log shows the sentinel self-check
+  line, `shots strict: OK (0 skipped gates; app.css pinned-cache; emoji font pinned-cache; host-copy pin OK)`,
+  `freeze OK (320/320 …)`.
+- INFO rulings (r9): I1 `TZ` still passes through to the browser — DROP for this effort (no current shot depends
+  on it; a one-line `TZ: 'UTC'` in `HERMETIC_LOCALE_ENV` later, with a full sweep to prove no byte moves; named in
+  the final report as not done). I2, I3 — no action.
+- r8 DONE (first batch): report `gh323-r8-pr-impact.md`. Nine PRs (#313 #314 #315 #316 #318 #319 #320 #321 #322), each
+  one commit, all cherry-picked cleanly onto `90442d73`; read-only token confirmed in the log. EIGHT fully green on
+  the new gates at the first run. #315 (run 50562091053): `lifecycle-part (7)` red, `G-S115 FAIL: (g) hover rv card
+  top: values [5,5], want [6,5]; unexpected Notice [... the block changed on disk first.]`, 2/3 ok → `lifecycle` red.
+  NOT the PR's fault (#315 changes only the compendium trash/sync flow; G-S115 is counter saves from hover
+  previews); a single re-run of that job was green (3/3, 3.7 min). This is the known G-S115 (g) flake (issue #237),
+  now seen on a GitHub runner. Freeze: 9/9 runs `freeze OK (320/320 …)`, no warnings. Stability samples from this
+  batch: `shots-freeze` 9 runs 0 red (9.8 / 11.4 / 13.5 min min/median/max); 63 first-attempt cell-runs, 1 red;
+  cell minutes medians 4.2 / 6.2 / 7.4 / 5.9 / 7.5 / 6.1 / 4.5. Nine runs finished in 37 min wall including queueing.
+  Branches to delete: `gh323-probe-pr-{313,314,315,316,318,319,320,321,322}`.
+- r8b (same worker, resumed): PRs #327, #328, #329 were opened after the task's list; probing them the same way.
+- stability at `90442d73` (PR run 50561713181, whole-run attempts on the pull_request event):
+  attempt 1 all green — test 3m55s, e2e 7m51s, shots-freeze 12m39s, cells 3m18s / 5m17s / 6m29s / 5m22s / 6m48s / 5m20s / 3m39s.
+  attempt 2 all green — test 4m52s, e2e 8m41s, shots-freeze 12m30s, cells 3m23s / 5m33s / 6m29s / 5m05s / 6m40s / 5m30s / 3m45s.
+  attempt 3 all green — test 5m56s, e2e 10m19s, shots-freeze 10m55s, cells 3m28s / 5m26s / 6m56s / 5m12s / 6m36s / 5m16s / 3m54s.
+  **attempt 4 RED** — `lifecycle-part (4)` failed (5m21s), `lifecycle` red; every other job green (test 4m42s, e2e
+  7m51s, shots-freeze 9m35s). FAIL line: `G-S61 FAIL: (d) LP callouts of two counters, X upper then Y middle: the
+  recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 150 …) |
+  (j1) LP callouts, middle then lower: the recorder's disk read was torn in 12 frames in a row …`; 3/4 ok. This is
+  the known G-S61 torn-read flake (issue #254), now seen on a GitHub runner. NOT caused by the branch (same head
+  green three times).
+- **Lifecycle on GitHub is not flake-free.** Unplanted reds so far: 2 — G-S115 (g) (#237; r8, PR #315's probe) and
+  G-S61 torn read (#254; PR #326 attempt 4). Tally of unplanted whole-run `lifecycle` results before the extra
+  attempts: r3 3/3 green · PR `b2905b84` 3/3 · r5a probes 2/2 · PR `90442d73` 3/4 · r8 8/9 → 19 green of 21 (2 red).
+  Cell-runs: 153, 2 red. `shots-freeze` unplanted: 22 runs, 0 red. `e2e` in this effort's runs: 0 red (but 8/57 red
+  in the prior week, #325).
+- OWNER: four more whole-run attempts (5–8) of run 50561713181 started (background ba73u6me4) to enlarge the sample.
+- r8b DONE: #327, #328, #329 probed (branches `gh323-probe-pr-{327,328,329}`). #328, #329 fully green. #327 (run
+  50565859970): `lifecycle-part (5)` red — `G-S83` `form lp`: `error: the pointer never hits ... .dse-chrome
+  button[data-dse-chrome-item="edit"] ...`, 6/7 ok; not the PR's fault (#327 changes the migration offer in
+  `main.ts` + sync tests); one re-run of that job green. Totals over the 12 PR probes: `shots-freeze` 12 runs 0
+  red (9.8 / 11.2 / 13.5 min); 84 first-attempt cell-runs, 2 red; 12 `lifecycle` aggregates, 2 red; freeze
+  `OK 320/320` 12/12, 0 warnings.
+- stability at `90442d73`, attempts 5–8 (PR run 50561713181), 01:50–02:30 UTC 2026-12-20:
+  attempt 5 RED — `lifecycle-part (4)`: `G-S61 FAIL: (i) two panes … the recorder's disk read was torn in 5 frames
+  in a row, so its stale-frame check did not run`; other jobs green (test 6m07s, e2e 7m54s, shots-freeze 10m11s).
+  attempt 6 RED — `lifecycle-part (1)`: `G-S7a FAIL: no Increase button on counter #1`, 3.2 s after `start:`,
+  20/21 ok; other jobs green (test 4m46s, e2e 10m46s, shots-freeze 12m17s).
+  attempt 7 all green — test 5m03s, e2e 8m56s, shots-freeze 10m06s, cells 3m21s / 5m23s / 6m44s / 5m13s / 6m37s /
+  5m21s / 3m43s.
+  attempt 8 RED — `lifecycle-part (1)`: `G-S7a FAIL: no Increase button on counter #1`, 6.0 s after `start:`,
+  20/21 ok; other jobs green (test 5m04s, e2e 7m59s, shots-freeze 12m29s).
+  Failing-cell logs: `scratchpad/ci-gates-owner/stab-90442d73/attempt-{5,6,8}-fail.log`.
+- **TALLY (unplanted, whole runs, all heads): `lifecycle` 28 runs, 6 red (G-S7a ×2, G-S61 ×2, G-S115 (g) ×1, G-S83
+  ×1); first-attempt cell-runs about 202, 6 red. `shots-freeze` 29 runs, 0 red. `e2e` in this effort's runs: 17
+  runs, 0 red. `test`: 0 red unplanted.** All six lifecycle reds fall between about 01:00 and 02:30 UTC; every
+  earlier unplanted run was green. **OWNER JUDGMENT: as measured, `lifecycle` is NOT stable enough to be a
+  required check with no retries.** G-S7a (a start-up failure 3–6 s after start) may be a defect of the new
+  pinned default path introduced by this effort → must be understood before land-ready.
+- r10 (reviewer a7df89ba769d42b85, resumed r5b): investigate the four reds — G-S7a first (ours?), G-S61 (#254)
+  second, G-S115 (g) / G-S83 briefly, and whether the 01:00–02:30 UTC runners were measurably slower. Report
+  `gh323-r10-runner-reds.md`. Read + measure only.
+- r10 DONE: `gh323-r10-runner-reds.md` (evidence `scratchpad/gh323-r5b-review/r10/`, 217 cell logs). G-S7a: cause
+  likely not proven; NOT introduced by this branch or head (same readiness code on develop and in both modes; 0/9
+  vs 2/20 is chance 47 %); 0 of 30 local repro runs failed (quiet, one CPU, one CPU + 3 busy loops); prescribed fix
+  `obsidian-lifecycle.mjs:1109-1112` (`clickIncrease` waits up to 5 s for its own button, then clicks once), part 1
+  21/21 with it, unproven against the red. G-S61 (#254): proven by reading — harness-only (the recorder reads the
+  note synchronously while Obsidian's non-atomic writeFile is half done); prescribed fix at `:7456-7480` (take the
+  disk reference from the write, cross-check at recStop). G-S115 (g) / G-S83: fixed waits ending early. Runners
+  were NOT slower after 01:00 UTC (frame counts, part totals, npm ci, launch time all match) → quote 6/28.
+- **OWNER DECISION (2026-12-20): stop and put the landing shape to Scott; do NOT fix the four flaky scenarios
+  inside this round.** Reason: even with G-S7a and G-S61 fixed (both unproven, no local repro), two more
+  scenarios remain at about 1/29 each, so `lifecycle` would still not be required-grade under the no-retry policy;
+  the task says to report instability with numbers rather than hide it. NOT land-ready as a whole: `lifecycle` is
+  not reliably green. Options put to Scott on #323 (comment `gh323-comment-323-ask.md`, label `needs review`
+  added): A land everything, lifecycle not required; **B (recommended) land everything except the two lifecycle CI
+  jobs, add them after the flakes are fixed and a 40–60 run sample is clean**; C hold the PR.
+- Tracker actions by the owner: FILED #331 (G-S7a start-up), #332 (G-S83 form lp); COMMENTED #254 (G-S61 runner
+  data + root cause + prescribed fix), #237 (G-S115 (g) runner datapoint); PR #326 body replaced with
+  `gh323-pr-body-final.md` (still draft); #323 ask posted + `needs review`.
+- Cleanup by the owner: deleted the 18 throwaway branches on origin (`gh323-probe`, `gh323-probe-lifecycle`,
+  `gh323-probe-red-{a-2,a-4,b-1,b-3}`, `gh323-probe-pr-{313,314,315,316,318,319,320,321,322,327,328,329}`); their
+  workflow runs remain readable by run id. Only `gh323-ci-gates` (@ `90442d73`, PR #326) remains.
+- **STATE AT PARK (2026-12-20):** plugin branch `gh323-ci-gates` @ `90442d73` pushed, reviewed (r5a/r5b APPROVE WITH
+  FIXES → r7 → r9 APPROVE). Worktree superproject `gh323-ci-gates` @ `259078ba` (docs, NOT pushed; gitlink
+  unstaged). KNOWN STALE in the worktree docs, to fix in the round after Scott answers: dse-verify CURRENT/CI
+  bullet and the HANDOFF #323 entry carry the early 3/3 stability table and say "land-ready pending review" —
+  they must get the real tally (lifecycle 6/28 red, shots-freeze 0/29), the four flake issues, the chosen landing
+  shape, and (if B) the workflow without the lifecycle jobs; plugin `.repo-docs/troubleshooting.md` should name
+  the known-flaky scenarios if the lifecycle jobs land (A). Next round on A: docs touch only. On B: one workflow
+  commit removing `lifecycle-part` + `lifecycle` (keep the `--check-parts` step and the jest drift test), docs
+  touch, one PR run, scoped re-review (owner may review that infra-only diff), then land-ready. Flake fixes
+  (#331, #254 first) are their own work: prove with a part-N matrix of 40–60 copies on a throwaway branch.
+  Stability JSON: `gh323-stability-b2905b84/`, `gh323-stability-90442d73/` in this dir.
+- 2026-12-20: Scott ruled **option B** (see Rulings). OWNER: filed #333 ("Add the lifecycle jobs to Plugin CI once
+  the four flaky scenarios are fixed"; re-add = revert the workflow-only commit `ci: hold the lifecycle jobs until
+  the flaky scenarios are fixed (#323)`). OWNER DECISION: #323 will be CLOSED with the outcome comment at landing;
+  #333 carries the remaining step (cleaner than leaving #323 half-done).
+- r11 (implementer a9708cdf8939a01b9): rebase onto current origin/develop, the workflow-only removal commit, docs
+  (plugin + superproject) with the real tally and "lifecycle is not a CI job yet", gates (full lifecycle + shots +
+  freeze locally if develop moved), push. Brief `gh323-r11-brief-option-b.md`, report `gh323-r11-option-b.md`.
+  After it: owner reviews the infra/docs-only delta (allowed for small infra-only diffs), waits for PR CI
+  (`test`, `e2e`, `shots-freeze`), then lands via land-stack (assigned to the owner by the dispatcher).
