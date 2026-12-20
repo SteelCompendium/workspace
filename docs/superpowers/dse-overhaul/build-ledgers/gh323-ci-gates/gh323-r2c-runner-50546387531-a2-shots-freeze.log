@@ -1,0 +1,1287 @@
+shots-freeze	Set up job	﻿2026-12-19T22:24:53.1176119Z Current runner version: '2.338.2'
+shots-freeze	Set up job	2026-12-19T22:24:53.1198872Z ##[group]Runner Image Provisioner
+shots-freeze	Set up job	2026-12-19T22:24:53.1199656Z Hosted Compute Agent
+shots-freeze	Set up job	2026-12-19T22:24:53.1200228Z Version: 20261111.635
+shots-freeze	Set up job	2026-12-19T22:24:53.1200803Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+shots-freeze	Set up job	2026-12-19T22:24:53.1201405Z Build Date: 2026-11-11T01:49:01Z
+shots-freeze	Set up job	2026-12-19T22:24:53.1202042Z Worker ID: {78ec6cf9-7de1-4a5d-beca-3c9f04689ab8}
+shots-freeze	Set up job	2026-12-19T22:24:53.1202638Z Region: westus2
+shots-freeze	Set up job	2026-12-19T22:24:53.1203129Z Cloud: Azure
+shots-freeze	Set up job	2026-12-19T22:24:53.1203637Z ##[endgroup]
+shots-freeze	Set up job	2026-12-19T22:24:53.1204812Z ##[group]Operating System
+shots-freeze	Set up job	2026-12-19T22:24:53.1205394Z Ubuntu
+shots-freeze	Set up job	2026-12-19T22:24:53.1205884Z 24.04.5
+shots-freeze	Set up job	2026-12-19T22:24:53.1206345Z LTS
+shots-freeze	Set up job	2026-12-19T22:24:53.1206831Z ##[endgroup]
+shots-freeze	Set up job	2026-12-19T22:24:53.1207605Z ##[group]Runner Image
+shots-freeze	Set up job	2026-12-19T22:24:53.1208169Z Image: ubuntu-24.04
+shots-freeze	Set up job	2026-12-19T22:24:53.1208655Z Version: 20261129.29.1
+shots-freeze	Set up job	2026-12-19T22:24:53.1209502Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+shots-freeze	Set up job	2026-12-19T22:24:53.1211065Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+shots-freeze	Set up job	2026-12-19T22:24:53.1211904Z ##[endgroup]
+shots-freeze	Set up job	2026-12-19T22:24:53.1212896Z ##[group]GITHUB_TOKEN Permissions
+shots-freeze	Set up job	2026-12-19T22:24:53.1214536Z Contents: read
+shots-freeze	Set up job	2026-12-19T22:24:53.1215048Z Metadata: read
+shots-freeze	Set up job	2026-12-19T22:24:53.1215509Z ##[endgroup]
+shots-freeze	Set up job	2026-12-19T22:24:53.1218047Z Secret source: Actions
+shots-freeze	Set up job	2026-12-19T22:24:53.1218897Z Cache mode: write
+shots-freeze	Set up job	2026-12-19T22:24:53.1219577Z Prepare workflow directory
+shots-freeze	Set up job	2026-12-19T22:24:53.1492265Z Prepare all required actions
+shots-freeze	Set up job	2026-12-19T22:24:53.1553618Z Getting action download info
+shots-freeze	Set up job	2026-12-19T22:24:53.6101164Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+shots-freeze	Set up job	2026-12-19T22:24:53.7862231Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+shots-freeze	Set up job	2026-12-19T22:24:53.9080874Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+shots-freeze	Set up job	2026-12-19T22:24:54.0666036Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+shots-freeze	Set up job	2026-12-19T22:24:54.3319875Z Complete job name: shots-freeze
+shots-freeze	Run actions/checkout@v4	﻿2026-12-19T22:24:54.4058174Z ##[group]Run actions/checkout@v4
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4059038Z with:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4059486Z   repository: SteelCompendium/draw-steel-elements
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4062909Z   token: ***
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4063297Z   ssh-strict: true
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4063691Z   ssh-user: git
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4064087Z   persist-credentials: true
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4064523Z   clean: true
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4064974Z   sparse-checkout-cone-mode: true
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4065441Z   fetch-depth: 1
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4065843Z   fetch-tags: false
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4066231Z   show-progress: true
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4066618Z   lfs: false
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4067103Z   submodules: false
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4067509Z   set-safe-directory: true
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4067949Z   allow-unsafe-pr-checkout: false
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:54.4068597Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1433850Z Syncing repository: SteelCompendium/draw-steel-elements
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1436234Z ##[group]Getting Git version info
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1437751Z Working directory is '/home/runner/work/draw-steel-elements/draw-steel-elements'
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1439838Z [command]/usr/bin/git version
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1878764Z git version 2.56.1
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1897669Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1914768Z Temporarily overriding HOME='/home/runner/work/_temp/e0e869cc-5cb4-4e97-8305-ad6bba3aff5a' before making global git config changes
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1919251Z Adding repository directory to the temporary git global config as a safe directory
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1923134Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/draw-steel-elements/draw-steel-elements
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1980262Z Deleting the contents of '/home/runner/work/draw-steel-elements/draw-steel-elements'
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1986469Z ##[group]Initializing the repository
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.1991439Z [command]/usr/bin/git init /home/runner/work/draw-steel-elements/draw-steel-elements
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2108343Z hint: Using 'master' as the name for the initial branch. This default branch name
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2111491Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2114391Z hint: to use in all of your new repositories, which will suppress this warning,
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2117144Z hint: call:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2118481Z hint:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2124593Z hint: 	git config --global init.defaultBranch <name>
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2126354Z hint:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2128063Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2130614Z hint: 'development'. The just-created branch can be renamed via this command:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2133880Z hint:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2135158Z hint: 	git branch -m <name>
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2136548Z hint:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2138390Z hint: Disable this message with "git config set advice.defaultBranchName false"
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2141997Z Initialized empty Git repository in /home/runner/work/draw-steel-elements/draw-steel-elements/.git/
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2147493Z [command]/usr/bin/git remote add origin https://github.com/SteelCompendium/draw-steel-elements
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2225137Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2228391Z ##[group]Disabling automatic garbage collection
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2230491Z [command]/usr/bin/git config --local gc.auto 0
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2273188Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2275942Z ##[group]Setting up auth
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.2278508Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.3035450Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.3354254Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.3393601Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.3602479Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.3643293Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.3853065Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.4391603Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.4393441Z ##[group]Fetching the repository
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:55.4402787Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +80c0948bf77e09eafb63335f93bbe91e0c49a3e1:refs/remotes/origin/gh323-probe
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5792424Z From https://github.com/SteelCompendium/draw-steel-elements
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5794433Z  * [new ref]         80c0948bf77e09eafb63335f93bbe91e0c49a3e1 -> origin/gh323-probe
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5797408Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5797978Z ##[group]Determining the checkout info
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5798551Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5798946Z [command]/usr/bin/git sparse-checkout disable
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5854205Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5891810Z ##[group]Checking out the ref
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.5895672Z [command]/usr/bin/git checkout --progress --force -B gh323-probe refs/remotes/origin/gh323-probe
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.8018761Z Switched to a new branch 'gh323-probe'
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.8046835Z branch 'gh323-probe' set up to track 'origin/gh323-probe'.
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.8072130Z ##[endgroup]
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.8150703Z [command]/usr/bin/git log -1 --format=%H
+shots-freeze	Run actions/checkout@v4	2026-12-19T22:24:57.8153194Z 80c0948bf77e09eafb63335f93bbe91e0c49a3e1
+shots-freeze	Run actions/setup-node@v4	﻿2026-12-19T22:24:57.8393965Z ##[group]Run actions/setup-node@v4
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8394284Z with:
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8394476Z   node-version: 24
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8394668Z   cache: npm
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8394853Z   always-auth: false
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8395050Z   check-latest: false
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8397296Z   token: ***
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.8397479Z ##[endgroup]
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.9766459Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.9770374Z (node:2068) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.9770951Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:57.9773095Z ##[group]Environment details
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:58.6315704Z node: v24.22.3
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:58.6316030Z npm: 11.19.1
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:58.6316204Z yarn: 1.22.22
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:58.6318017Z ##[endgroup]
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:58.6332838Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:58.7567068Z /home/runner/.npm
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:59.0902136Z Cache hit for: node-cache-Linux-x64-npm-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:24:59.0990756Z (node:2068) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:25:00.3942958Z Received 8388608 of 80031718 (10.5%), 8.0 MBs/sec
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:25:00.9653466Z Received 80031718 of 80031718 (100.0%), 48.6 MBs/sec
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:25:00.9653979Z Cache Size: ~76 MB (80031718 B)
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:25:00.9675554Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a05785a1-f498-4533-b38c-56f6644465a4/cache.tzst -P -C /home/runner/work/draw-steel-elements/draw-steel-elements --use-compress-program unzstd
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:25:01.2419585Z Cache restored successfully
+shots-freeze	Run actions/setup-node@v4	2026-12-19T22:25:01.2459453Z Cache restored from key: node-cache-Linux-x64-npm-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547
+shots-freeze	Install dependencies	﻿2026-12-19T22:25:01.2703738Z ##[group]Run npm ci
+shots-freeze	Install dependencies	2026-12-19T22:25:01.2704002Z ^[[36;1mnpm ci^[[0m
+shots-freeze	Install dependencies	2026-12-19T22:25:01.2755974Z shell: /usr/bin/bash -e {0}
+shots-freeze	Install dependencies	2026-12-19T22:25:01.2756214Z ##[endgroup]
+shots-freeze	Install dependencies	2026-12-19T22:25:05.3017388Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+shots-freeze	Install dependencies	2026-12-19T22:25:05.3984424Z npm warn deprecated source-map-resolve@0.6.0: See https://github.com/lydell/source-map-resolve#deprecated
+shots-freeze	Install dependencies	2026-12-19T22:25:05.4932708Z npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+shots-freeze	Install dependencies	2026-12-19T22:25:05.5109420Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+shots-freeze	Install dependencies	2026-12-19T22:25:05.5123072Z npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+shots-freeze	Install dependencies	2026-12-19T22:25:07.1473612Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+shots-freeze	Install dependencies	2026-12-19T22:25:56.9060406Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:56.9061291Z added 1068 packages, and audited 1069 packages in 56s
+shots-freeze	Install dependencies	2026-12-19T22:25:56.9061710Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:56.9063273Z 286 packages are looking for funding
+shots-freeze	Install dependencies	2026-12-19T22:25:56.9070200Z   run `npm fund` for details
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1203363Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1204358Z 69 vulnerabilities (1 low, 44 moderate, 22 high, 2 critical)
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1206267Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1207335Z To address issues that do not require attention, run:
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1207788Z   npm audit fix
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1207947Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1208267Z To address all issues possible (including breaking changes), run:
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1208737Z   npm audit fix --force
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1208930Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1209172Z Some issues need review, and may require choosing
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1209559Z a different dependency.
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1209739Z 
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1209888Z Run `npm audit` for details.
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1218335Z npm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1219218Z npm warn install-scripts   classic-level@3.0.0 (install: node-gyp-build)
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1220433Z npm warn install-scripts   edgedriver@6.3.1 (install: test -f ./dist/install.js && node ./dist/install.js || echo "Skipping install, project not build!")
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1221528Z npm warn install-scripts   esbuild@0.25.9 (postinstall: node install.js)
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1222710Z npm warn install-scripts   geckodriver@6.1.1 (postinstall: test -f ./dist/install.js && node ./dist/install.js || echo "Skipping install, project not built!")
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1223514Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1223990Z npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1224346Z npm warn install-scripts
+shots-freeze	Install dependencies	2026-12-19T22:25:57.1225113Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+shots-freeze	Cache Playwright browsers	﻿2026-12-19T22:25:57.2963792Z ##[group]Run actions/cache@v4
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2964037Z with:
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2964230Z   path: ~/.cache/ms-playwright
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2964603Z   key: Linux-playwright-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2965029Z   restore-keys: Linux-playwright-
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2965263Z   enableCrossOsArchive: false
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2965486Z   fail-on-cache-miss: false
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2965692Z   lookup-only: false
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2965873Z   save-always: false
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.2966051Z ##[endgroup]
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.3868005Z (node:2240) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.3868697Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.6259732Z Cache hit for: Linux-playwright-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:57.6357219Z (node:2240) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:58.9257142Z Received 12582912 of 274012662 (4.6%), 12.0 MBs/sec
+shots-freeze	Cache Playwright browsers	2026-12-19T22:25:59.9279175Z Received 130023424 of 274012662 (47.5%), 62.0 MBs/sec
+shots-freeze	Cache Playwright browsers	2026-12-19T22:26:00.9267473Z Received 268435456 of 274012662 (98.0%), 85.3 MBs/sec
+shots-freeze	Cache Playwright browsers	2026-12-19T22:26:01.1415935Z Received 274012662 of 274012662 (100.0%), 81.2 MBs/sec
+shots-freeze	Cache Playwright browsers	2026-12-19T22:26:01.1417996Z Cache Size: ~261 MB (274012662 B)
+shots-freeze	Cache Playwright browsers	2026-12-19T22:26:01.1515739Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f4241ee6-6876-4081-a407-1932f1565b33/cache.tzst -P -C /home/runner/work/draw-steel-elements/draw-steel-elements --use-compress-program unzstd
+shots-freeze	Cache Playwright browsers	2026-12-19T22:26:02.0279364Z Cache restored successfully
+shots-freeze	Cache Playwright browsers	2026-12-19T22:26:02.0519117Z Cache restored from key: Linux-playwright-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547
+shots-freeze	Install Chromium for the harness	﻿2026-12-19T22:26:02.0678339Z ##[group]Run npx playwright install --with-deps chromium
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.0678952Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.0719617Z shell: /usr/bin/bash -e {0}
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.0719866Z ##[endgroup]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.6714593Z Installing dependencies...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.6778289Z Switching to root user to install dependencies...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.7701808Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.8079791Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.8082330Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.8091130Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.8129971Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.8147638Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9031517Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [996 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9170603Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [918 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9219275Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9556080Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1554 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9611294Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9624140Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9727277Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9728691Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9818691Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9848260Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:02.9849497Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.0076936Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.0536168Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1031513Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1050627Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1101419Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1120022Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1197457Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1218650Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:03.1226563Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:08.2534338Z Fetched 14.6 MB in 1s (12.4 MB/s)
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:09.5711482Z Reading package lists...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:09.6051603Z Reading package lists...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:09.9257426Z Building dependency tree...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:09.9264299Z Reading state information...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1241945Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1242701Z libatk-bridge2.0-0t64 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1243266Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1243776Z libatk1.0-0t64 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1244291Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1245448Z libatspi2.0-0t64 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1245952Z libcairo2 is already the newest version (1.18.0-3build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1246654Z libcairo2 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1247368Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1247914Z libdrm2 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1248445Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1248934Z libgbm1 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1249459Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1249978Z libglib2.0-0t64 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1250510Z libnspr4 is already the newest version (2:4.35-1.1build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1250993Z libnspr4 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1251483Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1251950Z libnss3 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1252461Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1252937Z libx11-6 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1253417Z libxcb1 is already the newest version (1.15-1ubuntu2).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1253889Z libxcb1 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1254407Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1254951Z libxcomposite1 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1255492Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1256009Z libxdamage1 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1256514Z libxext6 is already the newest version (2:1.3.4-1build2).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1257122Z libxext6 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1257633Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1258136Z libxfixes3 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1258644Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1259158Z libxkbcommon0 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1259652Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1260080Z libxrandr2 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1260528Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1261035Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1261528Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1261870Z libfontconfig1 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1262240Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1262707Z libfreetype6 set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1263092Z fonts-liberation is already the newest version (1:2.1.5-3).
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1263426Z fonts-liberation set to manually installed.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1263762Z The following additional packages will be installed:
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1264160Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1264628Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1264982Z   xfonts-encodings xfonts-utils
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1265321Z Suggested packages:
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1265584Z   alsa-utils libasound2-plugins cups-common
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1265858Z Recommended packages:
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1266184Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1550508Z The following NEW packages will be installed:
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1551366Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1562257Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1562750Z   xfonts-utils
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1566339Z The following packages will be upgraded:
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1566768Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1569002Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1573542Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1752863Z 13 upgraded, 9 newly installed, 0 to remove and 196 not upgraded.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1753316Z Need to get 22.7 MB of archives.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1753683Z After this operation, 79.6 MB of additional disk space will be used.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1754108Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.1951097Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2454958Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2480169Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2513872Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2525462Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2597827Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2637845Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2703142Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.2741545Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3283751Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3301219Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3454941Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3857315Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3885465Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3893262Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3915250Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3923096Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.3931323Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.4423050Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.4456560Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.4471280Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.4499920Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7089441Z Fetched 22.7 MB in 0s (78.7 MB/s)
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7354646Z Selecting previously unselected package fonts-ipafont-gothic.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7557778Z (Reading database ... 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7558429Z (Reading database ... 5%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7558908Z (Reading database ... 10%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7559869Z (Reading database ... 15%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7560217Z (Reading database ... 20%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7560556Z (Reading database ... 25%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7560765Z (Reading database ... 30%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7561170Z (Reading database ... 35%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7561395Z (Reading database ... 40%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7561601Z (Reading database ... 45%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7561808Z (Reading database ... 50%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.7593193Z (Reading database ... 55%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:10.9832307Z (Reading database ... 60%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:11.0799124Z (Reading database ... 65%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:11.1975946Z (Reading database ... 70%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:11.3812700Z (Reading database ... 75%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:11.5428100Z (Reading database ... 80%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:11.7805744Z (Reading database ... 85%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:11.9470103Z (Reading database ... 90%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.2433470Z (Reading database ... 95%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.2433948Z (Reading database ... 100%
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.2434515Z (Reading database ... 217194 files and directories currently installed.)
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.2480368Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.2631965Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.5404690Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.5419555Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.5799587Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.5816003Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.6175317Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.6193227Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.6918345Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.6934952Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.7368475Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.7401367Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.7799126Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.7878857Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.8478820Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.8502692Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.8752412Z Selecting previously unselected package fonts-freefont-ttf.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.8883803Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.8889987Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.9820357Z Selecting previously unselected package fonts-tlwg-loma-otf.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:12.9946092Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.0027349Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.0237645Z Selecting previously unselected package fonts-unifont.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.0365636Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.0370781Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.2567640Z Selecting previously unselected package fonts-wqy-zenhei.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.2695228Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.2794271Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.7638299Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.7657718Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.8089356Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.8107435Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.8903733Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.8922498Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.9350101Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.9368272Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:13.9734454Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.0271803Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.0662840Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.0720538Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.0981210Z Selecting previously unselected package xfonts-encodings.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.1112449Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.1120657Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.1619486Z Selecting previously unselected package xfonts-utils.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.1747491Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.1753154Z Unpacking xfonts-utils (1:7.7+6build3) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.2043623Z Selecting previously unselected package xfonts-cyrillic.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.2173015Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.2179908Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.2484239Z Selecting previously unselected package xfonts-scalable.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.2610917Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.2617128Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3199456Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3215065Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3308341Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3320954Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3338366Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3364868Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3378945Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3394849Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3432827Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3489290Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3502476Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3516089Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3530257Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3887782Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3901318Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3914194Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3927870Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.3940903Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.4017417Z Setting up xfonts-utils (1:7.7+6build3) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.4051938Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.4075213Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.4181805Z A reboot is required to replace the running dbus-daemon.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.4182291Z Please reboot the system when convenient.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.6522826Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.6776242Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.7020393Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.9357740Z Processing triggers for man-db (2.12.0-4build2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.9376499Z Not building database; man-db/auto-update is not 'true'.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:14.9386507Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5132059Z 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5132748Z Running kernel seems to be up-to-date.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5133062Z 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5133217Z Restarting services...
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5267570Z 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5268203Z Service restarts being deferred:
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5269925Z  /etc/needrestart/restart.d/dbus.service
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5270380Z  systemctl restart networkd-dispatcher.service
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5270652Z 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5270888Z No containers need to be restarted.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5271115Z 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5271316Z No user sessions are running outdated binaries.
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5271512Z 
+shots-freeze	Install Chromium for the harness	2026-12-19T22:26:15.5271763Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	﻿2026-12-19T22:26:16.8558097Z ##[group]Run actions/cache@v4
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8558425Z with:
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8558795Z   path: visual-harness/dist/obsidian-1.13.7.asar.gz
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	visual-harness/dist/emoji-font/NotoColorEmoji.ttf
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8559378Z   key: shots-pinned-downloads-6c6da4201de806897c377df9e1ed977e76cfdbc643f9322f0f1bc49e2f77c607
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8559812Z   enableCrossOsArchive: false
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8560039Z   fail-on-cache-miss: false
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8560255Z   lookup-only: false
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8560459Z   save-always: false
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.8560643Z ##[endgroup]
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.9490740Z (node:3080) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:16.9491478Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:17.1884130Z Cache hit for: shots-pinned-downloads-6c6da4201de806897c377df9e1ed977e76cfdbc643f9322f0f1bc49e2f77c607
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:17.1966358Z (node:3080) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:18.4365857Z Received 18650757 of 18650757 (100.0%), 18.1 MBs/sec
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:18.4366509Z Cache Size: ~18 MB (18650757 B)
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:18.4387414Z [command]/usr/bin/tar -xf /home/runner/work/_temp/82deca82-1bf9-47a9-98d2-cd0c87d458fc/cache.tzst -P -C /home/runner/work/draw-steel-elements/draw-steel-elements --use-compress-program unzstd
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:18.4679628Z Cache restored successfully
+shots-freeze	Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:26:18.4748638Z Cache restored from key: shots-pinned-downloads-6c6da4201de806897c377df9e1ed977e76cfdbc643f9322f0f1bc49e2f77c607
+shots-freeze	Screenshot sweep (strict)	﻿2026-12-19T22:26:18.4895054Z ##[group]Run npm run shots 2>&1 | tee shots.log
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.4895387Z ^[[36;1mnpm run shots 2>&1 | tee shots.log^[[0m
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.4934477Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.4934810Z env:
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.4934987Z   DSE_SHOTS_STRICT: 1
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.4935192Z ##[endgroup]
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.5761584Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.5762641Z > draw-steel-elements@7.0.3 shots
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.5763152Z > npm run harness:build && node visual-harness/shoot.mjs
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.5763376Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.6574706Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.6575320Z > draw-steel-elements@7.0.3 harness:build
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.6575713Z > node visual-harness/esbuild.mjs
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.6575886Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.9784022Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.9784906Z   visual-harness/dist/harness.js     3.0mb ⚠️
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.9785314Z   visual-harness/dist/harness.css  456.4kb
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.9785493Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:18.9785619Z ⚡ Done in 281ms
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:19.3854292Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:19.3854895Z host sheet: pinned-cache, Obsidian 1.13.7, sha256 f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:19.4154162Z shots fonts: harness fontconfig (12 vendored files sha256-verified + emoji pinned-cache, rgba none) — visual-harness/dist/fonts.conf
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:19.6347743Z shots fonts: self-check OK (sans-serif -> Liberation Sans, system-ui -> DejaVu Sans, monospace -> DejaVu Sans Mono, serif -> Liberation Serif, Arial -> Liberation Sans, Times New Roman -> Liberation Serif; text grayscale-antialiased; emoji -> Noto Color Emoji, Noto Color Emoji)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:21.2136415Z   ok ancestry--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:22.1963608Z   ok ancestry--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:22.6808155Z   ok ancestry--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:23.1532398Z   ok ancestry--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:23.8307695Z   ok career--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:24.3981551Z   ok career--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:24.7798091Z   ok career--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:25.1363432Z   ok career--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:25.3920948Z   ok characteristics--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:25.6371058Z   ok characteristics--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:25.8673099Z   ok characteristics--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:26.0970160Z   ok characteristics--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:27.3473994Z   ok class--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:27.9638907Z   ok class--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:28.4420789Z   ok class--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:28.8837424Z   ok class--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:29.2523101Z   ok complication--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:29.5712561Z   ok complication--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:29.8238502Z   ok complication--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:30.0722005Z   ok complication--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:30.3909173Z   ok condition--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:30.6995275Z   ok condition--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:30.9379279Z   ok condition--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:31.1698620Z   ok condition--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:31.5070891Z   ok condition-by-scc--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:31.8648237Z   ok condition-by-scc--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:32.1197406Z   ok condition-by-scc--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:32.3868749Z   ok condition-by-scc--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:32.6284954Z   ok conditions--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:32.8593595Z   ok conditions--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:33.1204745Z   ok conditions--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:33.4242199Z   ok conditions--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:33.6643418Z   ok counter--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:33.9232477Z   ok counter--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:34.2038505Z   ok counter--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:34.4694215Z   ok counter--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:35.0972674Z   ok culture--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:35.4071009Z   ok culture--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:35.6510240Z   ok culture--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:35.8833996Z   ok culture--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:36.6521915Z   ok encounter--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:37.3949068Z   ok encounter--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:38.0792086Z   ok encounter--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:38.7609703Z   ok encounter--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:39.3966498Z   ok encounter-collapsed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:40.0254212Z   ok encounter-collapsed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:40.6798912Z   ok encounter-collapsed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:41.3612518Z   ok encounter-collapsed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:41.9460684Z   ok feature--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:42.6125366Z   ok feature--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:42.8998291Z   ok feature--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:43.2010712Z   ok feature--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:43.9786544Z   ok feature-spend--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:44.4953951Z   ok feature-spend--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:44.7634518Z   ok feature-spend--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:45.0493582Z   ok feature-spend--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:45.3477309Z   ok feature-villain--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:45.6338637Z   ok feature-villain--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:45.8623252Z   ok feature-villain--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:46.0947693Z   ok feature-villain--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:46.3325217Z   ok feature-collapsed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:46.5439418Z   ok feature-collapsed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:46.8252693Z   ok feature-collapsed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:47.1095028Z   ok feature-collapsed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:47.4317747Z   ok feature-list--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:47.7512681Z   ok feature-list--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:47.9804964Z   ok feature-list--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:48.2120466Z   ok feature-list--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:48.5095330Z   ok feature-trait-provenance--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:48.7811122Z   ok feature-trait-provenance--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:49.0030441Z   ok feature-trait-provenance--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:49.2692377Z   ok feature-trait-provenance--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:49.6043198Z   ok feature-ability-provenance--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:49.9853368Z   ok feature-ability-provenance--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:50.2157086Z   ok feature-ability-provenance--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:50.4503852Z   ok feature-ability-provenance--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:50.9004685Z   ok featureblock--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:51.3255185Z   ok featureblock--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:51.6014457Z   ok featureblock--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:51.8688582Z   ok featureblock--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:52.2505117Z   ok featureblock-advancement--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:52.6204693Z   ok featureblock-advancement--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:52.8711340Z   ok featureblock-advancement--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:53.1347569Z   ok featureblock-advancement--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:53.4721240Z   ok featureblock-stats--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:53.8072614Z   ok featureblock-stats--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:54.0612424Z   ok featureblock-stats--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:54.2975524Z   ok featureblock-stats--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:54.7590555Z   ok hero--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:55.2084445Z   ok hero--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:55.6006654Z   ok hero--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:55.9312577Z   ok hero--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:56.3694212Z   ok hero-sparse--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:56.7690243Z   ok hero-sparse--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:57.0946750Z   ok hero-sparse--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:57.4349970Z   ok hero-sparse--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:57.6839292Z   ok hero-collapsed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:57.8961502Z   ok hero-collapsed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:58.2193391Z   ok hero-collapsed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:58.5511669Z   ok hero-collapsed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:58.8323315Z   ok hero-tokens--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:59.0552540Z   ok hero-tokens--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:59.2960604Z   ok hero-tokens--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:59.5148879Z   ok hero-tokens--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:59.7591137Z   ok heroic-resource--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:26:59.9810741Z   ok heroic-resource--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:00.2126740Z   ok heroic-resource--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:00.4305489Z   ok heroic-resource--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:00.6305747Z   ok horizontal-rule--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:00.8304699Z   ok horizontal-rule--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:01.0329511Z   ok horizontal-rule--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:01.2330052Z   ok horizontal-rule--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:01.7922282Z   ok initiative--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:02.2683856Z   ok initiative--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:02.6648152Z   ok initiative--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:03.0457689Z   ok initiative--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:03.5549848Z   ok initiative-no-images--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:04.0326538Z   ok initiative-no-images--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:04.4108296Z   ok initiative-no-images--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:04.7895111Z   ok initiative-no-images--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:05.3086838Z   ok initiative-controls--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:05.8060999Z   ok initiative-controls--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:06.2037549Z   ok initiative-controls--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:06.5825440Z   ok initiative-controls--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:07.2691197Z   ok initiative-fight--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:07.8865431Z   ok initiative-fight--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:08.3407336Z   ok initiative-fight--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:08.8591165Z   ok initiative-fight--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:09.5203072Z   ok initiative-named--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:10.1545128Z   ok initiative-named--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:10.6468740Z   ok initiative-named--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:11.1180447Z   ok initiative-named--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:11.8364957Z   ok initiative-roster--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:12.4713611Z   ok initiative-roster--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:12.9524163Z   ok initiative-roster--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:13.4131267Z   ok initiative-roster--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:13.9696466Z   ok initiative-squads--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:14.4252059Z   ok initiative-squads--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:14.8293260Z   ok initiative-squads--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:15.2154538Z   ok initiative-squads--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:15.7116190Z   ok initiative-captain-bonus--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:16.1476789Z   ok initiative-captain-bonus--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:16.5176002Z   ok initiative-captain-bonus--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:16.8649004Z   ok initiative-captain-bonus--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:17.4138672Z   ok initiative-not-set--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:17.9015904Z   ok initiative-not-set--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:18.2650154Z   ok initiative-not-set--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:18.6413671Z   ok initiative-not-set--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:19.1402978Z   ok initiative-not-set-live--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:19.6005323Z   ok initiative-not-set-live--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:20.0413920Z   ok initiative-not-set-live--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:20.4137374Z   ok initiative-not-set-live--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:20.9410295Z   ok initiative-refused-companion--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:21.4170522Z   ok initiative-refused-companion--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:21.7715557Z   ok initiative-refused-companion--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:22.1164423Z   ok initiative-refused-companion--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:22.6513829Z   ok initiative-refused-minion--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:23.1291986Z   ok initiative-refused-minion--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:23.4869308Z   ok initiative-refused-minion--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:23.8396065Z   ok initiative-refused-minion--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:24.3213353Z   ok initiative-rival-squad--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:24.7364774Z   ok initiative-rival-squad--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:25.0857782Z   ok initiative-rival-squad--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:25.4186334Z   ok initiative-rival-squad--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:25.9561101Z   ok kit--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:26.4344057Z   ok kit--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:26.7228608Z   ok kit--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:27.0810420Z   ok kit--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:27.3136573Z   ok kit-collapsed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:27.5256692Z   ok kit-collapsed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:27.8266009Z   ok kit-collapsed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:28.1239440Z   ok kit-collapsed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:28.5323321Z   ok montage--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:28.9017978Z   ok montage--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:29.3494611Z   ok montage--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:29.7877915Z   ok montage--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:30.3833928Z   ok montage-mid--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:30.8883533Z   ok montage-mid--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:31.5010906Z   ok montage-mid--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:32.0981247Z   ok montage-mid--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:32.6641920Z   ok montage-done--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:33.1534832Z   ok montage-done--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:33.7503892Z   ok montage-done--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:34.3244582Z   ok montage-done--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:34.8227252Z   ok montage-failed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:35.2507836Z   ok montage-failed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:35.7695558Z   ok montage-failed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:36.2853700Z   ok montage-failed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:36.7158661Z   ok montage-old-shape--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:37.1168363Z   ok montage-old-shape--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:37.6102463Z   ok montage-old-shape--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:38.0758228Z   ok montage-old-shape--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:38.6284434Z   ok negotiation--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:39.1280204Z   ok negotiation--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:39.4787977Z   ok negotiation--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:39.8265836Z   ok negotiation--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:40.3619312Z   ok negotiation-checked--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:40.8450815Z   ok negotiation-checked--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:41.2115318Z   ok negotiation-checked--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:41.5781545Z   ok negotiation-checked--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:42.1287606Z   ok negotiation-ended--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:42.6297903Z   ok negotiation-ended--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:43.0517660Z   ok negotiation-ended--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:43.5124330Z   ok negotiation-ended--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:43.8241444Z   ok party--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:44.1115732Z   ok party--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:44.3863476Z   ok party--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:44.6708739Z   ok party--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:45.1331951Z   ok perk--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:45.5454821Z   ok perk--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:45.8367281Z   ok perk--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:46.1160405Z   ok perk--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:46.4659807Z   ok perk-links--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:46.7607247Z   ok perk-links--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:46.9746392Z   ok perk-links--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:47.2056879Z   ok perk-links--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:47.5929903Z   ok perk-headings--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:47.9287743Z   ok perk-headings--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:48.1756919Z   ok perk-headings--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:48.4252446Z   ok perk-headings--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:48.7611626Z   ok project--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:49.0704785Z   ok project--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:49.3277915Z   ok project--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:49.5752606Z   ok project--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:49.8674847Z   ok roll--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:50.1354562Z   ok roll--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:50.3864617Z   ok roll--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:50.6365310Z   ok roll--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:50.9588724Z   ok rule--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:51.2855235Z   ok rule--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:51.5113421Z   ok rule--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:51.7423045Z   ok rule--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:52.0770189Z   ok rule-by-scc--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:52.3853240Z   ok rule-by-scc--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:52.6281338Z   ok rule-by-scc--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:52.8751001Z   ok rule-by-scc--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:53.1567523Z   ok skills--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:53.4216329Z   ok skills--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:53.8569880Z   ok skills--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:54.2895258Z   ok skills--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:54.8847706Z   ok skills-hero-picks--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:55.2934728Z   ok skills-hero-picks--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:55.7219510Z   ok skills-hero-picks--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:56.1546679Z   ok skills-hero-picks--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:56.4376802Z   ok skills-ledger--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:56.7035188Z   ok skills-ledger--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:57.2234519Z   ok skills-ledger--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:57.6762933Z   ok skills-ledger--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:57.9487697Z   ok skills-chips--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:58.2123783Z   ok skills-chips--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:58.6575627Z   ok skills-chips--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:59.0879248Z   ok skills-chips--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:59.5316607Z   ok skills-ledger-hidden--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:27:59.7988769Z   ok skills-ledger-hidden--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:00.0784952Z   ok skills-ledger-hidden--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:00.3606500Z   ok skills-ledger-hidden--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:00.6055287Z   ok skills-chips-hidden--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:00.8548198Z   ok skills-chips-hidden--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:01.1285751Z   ok skills-chips-hidden--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:01.4284950Z   ok skills-chips-hidden--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:01.6529338Z   ok stamina-bar--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:01.9414389Z   ok stamina-bar--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:02.1618911Z   ok stamina-bar--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:02.3774311Z   ok stamina-bar--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:02.5887298Z   ok stamina-bar-recoveries--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:02.8048917Z   ok stamina-bar-recoveries--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:03.0359845Z   ok stamina-bar-recoveries--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:03.2848324Z   ok stamina-bar-recoveries--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:03.5061879Z   ok stamina-bar-winded--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:03.7221222Z   ok stamina-bar-winded--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:03.9557656Z   ok stamina-bar-winded--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:04.1881567Z   ok stamina-bar-winded--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:04.4231086Z   ok stamina-bar-dying--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:04.6446860Z   ok stamina-bar-dying--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:04.8700782Z   ok stamina-bar-dying--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:05.1026456Z   ok stamina-bar-dying--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:05.3090364Z   ok stamina-bar-collapsed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:05.5734156Z   ok stamina-bar-collapsed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:05.7954911Z   ok stamina-bar-collapsed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:06.0279365Z   ok stamina-bar-collapsed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:06.2442765Z   ok stamina-bar-collapse-default--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:06.4553603Z   ok stamina-bar-collapse-default--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:06.7627392Z   ok stamina-bar-collapse-default--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:07.1169753Z   ok stamina-bar-collapse-default--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:07.3397744Z   ok stamina-bar-not-collapsible--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:07.5554517Z   ok stamina-bar-not-collapsible--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:07.7832341Z   ok stamina-bar-not-collapsible--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:07.9989053Z   ok stamina-bar-not-collapsible--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:09.4297555Z   ok statblock--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:10.2794808Z   ok statblock--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:10.8155720Z   ok statblock--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:11.3219722Z   ok statblock--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:12.2606929Z   ok statblock-villain-corpus--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:12.8284370Z   ok statblock-villain-corpus--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:13.2055409Z   ok statblock-villain-corpus--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:13.5900192Z   ok statblock-villain-corpus--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:14.1008929Z   ok statblock-roleless-corpus--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:14.5487314Z   ok statblock-roleless-corpus--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:14.8612825Z   ok statblock-roleless-corpus--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:15.1758310Z   ok statblock-roleless-corpus--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:15.7107441Z   ok statblock-companion-corpus--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:16.2257606Z   ok statblock-companion-corpus--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:16.5408260Z   ok statblock-companion-corpus--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:16.8704310Z   ok statblock-companion-corpus--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:18.1795518Z   ok statblock-stats-ledger--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:19.0296369Z   ok statblock-stats-ledger--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:19.5502327Z   ok statblock-stats-ledger--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:20.1023624Z   ok statblock-stats-ledger--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:21.5127297Z   ok statblock-stats-gridc--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:22.3622379Z   ok statblock-stats-gridc--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:22.8965803Z   ok statblock-stats-gridc--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:23.4284348Z   ok statblock-stats-gridc--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:24.6294921Z   ok statblock-featstyle-flat--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:25.5122674Z   ok statblock-featstyle-flat--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:26.0308238Z   ok statblock-featstyle-flat--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:26.5757917Z   ok statblock-featstyle-flat--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:28.0290223Z   ok statblock-columns-wide--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:29.3623288Z   ok statblock-columns-wide--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:29.8835970Z   ok statblock-columns-wide--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:30.3844101Z   ok statblock-columns-wide--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:31.6480669Z   ok statblock-with-captain--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:32.5119847Z   ok statblock-with-captain--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:33.0320340Z   ok statblock-with-captain--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:33.5655987Z   ok statblock-with-captain--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:33.8216491Z   ok statblock-collapsed--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:34.0662600Z   ok statblock-collapsed--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:34.5780163Z   ok statblock-collapsed--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:35.0930934Z   ok statblock-collapsed--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:35.3516295Z   ok surges--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:35.5906715Z   ok surges--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:35.8102570Z   ok surges--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:36.0258299Z   ok surges--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:36.3450865Z   ok title--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:36.6516766Z   ok title--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:36.8896795Z   ok title--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:37.1267874Z   ok title--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:37.4504845Z   ok title-nested--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:37.7680929Z   ok title-nested--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:38.0111157Z   ok title-nested--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:38.2442110Z   ok title-nested--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:38.7146432Z   ok treasure--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:39.1886713Z   ok treasure--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:39.4683734Z   ok treasure--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:39.7457197Z   ok treasure--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:40.1080171Z   ok treasure-hr--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:40.3911841Z   ok treasure-hr--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:40.6054400Z   ok treasure-hr--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:40.8374644Z   ok treasure-hr--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:41.0868451Z   ok values-row--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:41.3127270Z   ok values-row--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:41.5233837Z   ok values-row--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:41.7385236Z   ok values-row--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:42.0344902Z   ok prose--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:42.3159014Z   ok prose--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:42.5292270Z   ok prose--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:42.7622717Z   ok prose--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:43.0381137Z   ok prose-skill--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:43.2930098Z   ok prose-skill--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:43.5242230Z   ok prose-skill--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:43.7557424Z   ok prose-skill--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:44.2410588Z   ok prose-skill-group--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:44.6665060Z   ok prose-skill-group--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:44.9579719Z   ok prose-skill-group--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:45.2564787Z   ok prose-skill-group--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:46.3562331Z   ok prose-monster--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:47.2728762Z   ok prose-monster--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:47.6875822Z   ok prose-monster--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:48.0865324Z   ok prose-monster--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:48.7061254Z   ok prose-saint--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:49.2737742Z   ok prose-saint--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:49.5933416Z   ok prose-saint--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:49.9219045Z   ok prose-saint--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:50.3637450Z   ok prose-god--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:50.7611208Z   ok prose-god--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:51.0411248Z   ok prose-god--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:51.3228685Z   ok prose-god--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:51.6287723Z   ok prose-chapter--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:51.9109335Z   ok prose-chapter--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:52.1469944Z   ok prose-chapter--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:52.3801243Z   ok prose-chapter--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:52.6335115Z   ok prose-chapter-empty--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:52.8719903Z   ok prose-chapter-empty--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:53.1048355Z   ok prose-chapter-empty--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:53.3368728Z   ok prose-chapter-empty--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:53.7848709Z   ok prose-project--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:54.1813542Z   ok prose-project--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:54.4627590Z   ok prose-project--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:54.7424509Z   ok prose-project--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:55.2767562Z   ok prose-movement--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:55.7467721Z   ok prose-movement--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:56.0625474Z   ok prose-movement--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:56.3761766Z   ok prose-movement--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:56.8045591Z   ok prose-negotiation--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:57.2153485Z   ok prose-negotiation--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:57.4905203Z   ok prose-negotiation--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:57.7734498Z   ok prose-negotiation--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:58.2232450Z   ok perk-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:58.6412443Z   ok perk-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:58.9358182Z   ok perk-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:59.2245945Z   ok perk-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:59.4286762Z   ok stamina-rail--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:59.6290219Z   ok stamina-rail--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:28:59.8483382Z   ok stamina-rail--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:00.0812915Z   ok stamina-rail--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:00.5288337Z   ok hero-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:00.9243516Z   ok hero-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:01.2562846Z   ok hero-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:01.5671275Z   ok hero-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:02.2798753Z   ok encounter-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:02.9837462Z   ok encounter-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:03.6655738Z   ok encounter-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:04.3315790Z   ok encounter-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:04.7955105Z   ok initiative-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:05.2285661Z   ok initiative-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:05.5984430Z   ok initiative-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:05.9442627Z   ok initiative-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:06.4133363Z   ok initiative-no-images-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:06.8951815Z   ok initiative-no-images-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:07.2541794Z   ok initiative-no-images-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:07.6027372Z   ok initiative-no-images-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:08.0794285Z   ok initiative-controls-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:08.5119763Z   ok initiative-controls-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:08.8748446Z   ok initiative-controls-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:09.2234263Z   ok initiative-controls-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:09.5405088Z   ok skills-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:09.8582073Z   ok skills-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:10.2501789Z   ok skills-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:10.6792654Z   ok skills-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:11.0087814Z   ok skills-ledger-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:11.3236408Z   ok skills-ledger-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:11.7159780Z   ok skills-ledger-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:12.1181439Z   ok skills-ledger-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:12.3943518Z   ok skills-chips-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:12.6604688Z   ok skills-chips-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:13.0698522Z   ok skills-chips-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:13.4484314Z   ok skills-chips-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:14.0658615Z   ok initiative-fight-500--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:14.6326579Z   ok initiative-fight-500--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:15.0665297Z   ok initiative-fight-500--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:15.4897578Z   ok initiative-fight-500--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:16.0822567Z   ok initiative-fight-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:16.6314703Z   ok initiative-fight-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:17.0667533Z   ok initiative-fight-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:17.5083730Z   ok initiative-fight-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:18.0656733Z   ok initiative-named-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:18.5983354Z   ok initiative-named-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:19.0226815Z   ok initiative-named-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:19.4600506Z   ok initiative-named-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:20.0310016Z   ok initiative-roster-500--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:20.6217378Z   ok initiative-roster-500--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:21.0962199Z   ok initiative-roster-500--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:21.5785368Z   ok initiative-roster-500--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:22.1496799Z   ok initiative-roster-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:22.6984392Z   ok initiative-roster-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:23.1387123Z   ok initiative-roster-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:23.5993347Z   ok initiative-roster-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:24.0884222Z   ok initiative-squads-500--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:24.5174436Z   ok initiative-squads-500--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:24.8925251Z   ok initiative-squads-500--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:25.2684814Z   ok initiative-squads-500--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:25.8728449Z   ok montage-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:26.4323201Z   ok montage-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:27.0264414Z   ok montage-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:27.5773228Z   ok montage-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:28.0090194Z   ok negotiation-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:28.3921810Z   ok negotiation-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:28.8417857Z   ok negotiation-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:29.2611068Z   ok negotiation-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:30.4276350Z   ok statblock-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:31.0952437Z   ok statblock-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:31.6420120Z   ok statblock-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:32.1931571Z   ok statblock-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:32.4921236Z   ok featureblock-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:32.7682690Z   ok featureblock-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:33.0143855Z   ok featureblock-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:33.2463542Z   ok featureblock-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:33.8239400Z   ok negotiation-pr-checked--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:34.3571624Z   ok negotiation-pr-checked--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:34.7567776Z   ok negotiation-pr-checked--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:35.1559992Z   ok negotiation-pr-checked--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:35.7404512Z   ok negotiation-appeal--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:36.2913517Z   ok negotiation-appeal--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:36.6878603Z   ok negotiation-appeal--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:37.0880958Z   ok negotiation-appeal--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:37.6827994Z   ok initiative-log-open--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:38.2259679Z   ok initiative-log-open--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:38.6330483Z   ok initiative-log-open--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:39.0837405Z   ok initiative-log-open--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:39.8093009Z   ok initiative-cell-selected--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:40.5302976Z   ok initiative-cell-selected--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:41.0223445Z   ok initiative-cell-selected--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:41.5395961Z   ok initiative-cell-selected--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:42.3292209Z   ok montage-strip-pinned--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:43.0445312Z   ok montage-strip-pinned--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:43.6860370Z   ok montage-strip-pinned--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:44.3166915Z   ok montage-strip-pinned--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:45.1646436Z   ok montage-guide-open--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:45.8464117Z   ok montage-guide-open--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:46.4660277Z   ok montage-guide-open--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:47.0860343Z   ok montage-guide-open--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:47.6922215Z   ok montage-sheet-log--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:48.2351795Z   ok montage-sheet-log--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:48.5733866Z   ok roll-expanded--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:48.9119862Z   ok roll-expanded--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:49.2224245Z   ok roll-expanded-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:49.5225398Z   ok roll-expanded-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:50.1253418Z   ok feature-rolled--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:50.7087886Z   ok feature-rolled--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:51.6738285Z   ok feature-rolled-expanded--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:52.7073083Z   ok feature-rolled-expanded--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:53.2390689Z   ok feature-rolled-expanded-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:53.7229108Z   ok feature-rolled-expanded-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:54.8067940Z   ok feature-rolled-modified--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:55.8390698Z   ok feature-rolled-modified--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:57.2441972Z   ok statblock-kwusage-text--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:58.4916546Z   ok statblock-kwusage-text--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:58.9880144Z   ok statblock-kwusage-text--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:29:59.5715002Z   ok statblock-kwusage-text--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:00.9747559Z   ok statblock-kwusage-grid--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:01.8410269Z   ok statblock-kwusage-grid--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:02.3578099Z   ok statblock-kwusage-grid--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:02.8799523Z   ok statblock-kwusage-grid--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:04.2935098Z   ok statblock-kwusage-ledger--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:05.1245881Z   ok statblock-kwusage-ledger--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:05.6390786Z   ok statblock-kwusage-ledger--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:06.1558988Z   ok statblock-kwusage-ledger--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:07.5916422Z   ok statblock-disttarget-text--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:08.8411790Z   ok statblock-disttarget-text--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:09.3961448Z   ok statblock-disttarget-text--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:09.9407157Z   ok statblock-disttarget-text--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:11.3105611Z   ok statblock-disttarget-ledger--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:12.2910914Z   ok statblock-disttarget-ledger--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:12.7940441Z   ok statblock-disttarget-ledger--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:13.3731933Z   ok statblock-disttarget-ledger--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:14.7744748Z   ok statblock-charline-two--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:15.6242984Z   ok statblock-charline-two--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:16.1319101Z   ok statblock-charline-two--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:16.6398278Z   ok statblock-charline-two--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:18.0259732Z   ok statblock-charbox-on--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:19.2746728Z   ok statblock-charbox-on--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:19.8236817Z   ok statblock-charbox-on--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:20.3219521Z   ok statblock-charbox-on--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:21.7244678Z   ok statblock-charbox-onword--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:23.0368394Z   ok statblock-charbox-onword--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:23.5621191Z   ok statblock-charbox-onword--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:24.0549123Z   ok statblock-charbox-onword--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:25.0219800Z   ok statblock-villain-banded--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:25.6898770Z   ok statblock-villain-banded--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:26.0619332Z   ok statblock-villain-banded--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:26.4110119Z   ok statblock-villain-banded--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:26.8700241Z   ok featureblock-featstyle-flat--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:27.3107547Z   ok featureblock-featstyle-flat--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:27.5854748Z   ok featureblock-featstyle-flat--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:27.8506661Z   ok featureblock-featstyle-flat--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:28.2117706Z   ok featureblock-stats-ledger--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:28.5438557Z   ok featureblock-stats-ledger--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:28.7971044Z   ok featureblock-stats-ledger--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:29.2387523Z   ok featureblock-stats-ledger--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:29.5973879Z   ok complication-edit-btn--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:29.9459664Z   ok complication-edit-btn--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:30.1980330Z   ok complication-edit-btn--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:30.4458841Z   ok complication-edit-btn--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:30.6865439Z   ok counter-edit-btn--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:30.9271790Z   ok counter-edit-btn--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:31.1365142Z   ok counter-edit-btn--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:31.3525313Z   ok counter-edit-btn--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:32.8070740Z   ok statblock-edit-btn--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:33.6902305Z   ok statblock-edit-btn--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:34.1984859Z   ok statblock-edit-btn--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:34.6945750Z   ok statblock-edit-btn--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:34.8882487Z   ok horizontal-rule-edit-btn--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:35.0880627Z   ok horizontal-rule-edit-btn--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:35.2905030Z   ok horizontal-rule-edit-btn--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:35.4902571Z   ok horizontal-rule-edit-btn--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:36.1742728Z   ok initiative-mark-seal--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:36.8327434Z   ok initiative-mark-seal--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:37.3933033Z   ok initiative-mark-seal--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:37.8482636Z   ok initiative-mark-seal--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:38.5062992Z   ok initiative-portraits-off--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:39.1778287Z   ok initiative-portraits-off--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:39.6211167Z   ok initiative-portraits-off--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:40.0685348Z   ok initiative-portraits-off--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:40.5703821Z   ok statblock-sticky--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:40.9876146Z   ok statblock-sticky--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:41.4234337Z   ok statblock-sticky--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:41.8363015Z   ok statblock-sticky--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:42.2407817Z   ok statblock-sticky-unscrolled--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:42.5680899Z   ok statblock-sticky-unscrolled--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:42.9467973Z   ok statblock-sticky-unscrolled--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:43.3120947Z   ok statblock-sticky-unscrolled--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:43.8173650Z   ok statblock-sticky-nometa--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:44.2371357Z   ok statblock-sticky-nometa--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:44.6631425Z   ok statblock-sticky-nometa--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:45.0860983Z   ok statblock-sticky-nometa--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:45.5902922Z   ok statblock-sticky-off--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:46.0183729Z   ok statblock-sticky-off--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:46.4541538Z   ok statblock-sticky-off--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:46.8820508Z   ok statblock-sticky-off--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:47.2777469Z   ok statblock-sticky-narrow--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:47.6425844Z   ok statblock-sticky-narrow--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:48.0465195Z   ok statblock-sticky-narrow--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:48.4414679Z   ok statblock-sticky-narrow--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:49.9399117Z   ok chrome-hover-statblock--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:51.2397507Z   ok chrome-hover-statblock--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:51.8228703Z   ok chrome-hover-statblock--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:52.5983183Z   ok chrome-hover-statblock--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:53.1883207Z   ok chrome-hover-hero--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:53.7208360Z   ok chrome-hover-hero--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:54.1032595Z   ok chrome-hover-hero--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:54.4739710Z   ok chrome-hover-hero--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:54.8236702Z   ok chrome-skills-menu--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:55.1560100Z   ok chrome-skills-menu--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:55.6517668Z   ok chrome-skills-menu--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:56.1428052Z   ok chrome-skills-menu--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:56.8780601Z   ok chrome-initiative-menu--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:57.5292914Z   ok chrome-initiative-menu--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:58.0662080Z   ok chrome-initiative-menu--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:58.5761473Z   ok chrome-initiative-menu--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:58.8645700Z   ok chrome-stacked-hover--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:59.1480347Z   ok chrome-stacked-hover--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:59.4547690Z   ok chrome-stacked-hover--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:30:59.8373123Z   ok chrome-stacked-hover--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:00.2430590Z   ok chrome-collapsed-trio--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:00.5294437Z   ok chrome-collapsed-trio--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:01.2112897Z   ok chrome-collapsed-trio--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:01.8905238Z   ok chrome-collapsed-trio--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:02.1535106Z   ok chrome-mobile--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:02.3884619Z   ok chrome-mobile--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:02.6325021Z   ok chrome-mobile--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:02.8814252Z   ok chrome-mobile--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:04.6110659Z   ok chrome-placement-trio--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:06.1598901Z   ok chrome-placement-trio--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:06.8803365Z   ok chrome-placement-trio--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:07.5574920Z   ok chrome-placement-trio--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:07.8999322Z   ok chrome-border-winded--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:08.1715774Z   ok chrome-border-winded--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:08.4525973Z   ok chrome-border-winded--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:08.7359224Z   ok chrome-border-winded--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:09.0047937Z   ok chrome-border-dying--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:09.2769440Z   ok chrome-border-dying--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:09.5514429Z   ok chrome-border-dying--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:09.8358710Z   ok chrome-border-dying--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:10.0698606Z   ok chrome-legacy-keys--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:10.3006423Z   ok chrome-legacy-keys--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:10.5544021Z   ok chrome-legacy-keys--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:10.8091384Z   ok chrome-legacy-keys--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:11.3681818Z   ok chrome-hover-card--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:11.9019129Z   ok chrome-hover-card--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:12.2607439Z   ok chrome-hover-card--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:12.6215107Z   ok chrome-hover-card--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:13.3294688Z   ok chrome-collapsed-rollout--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:14.0163272Z   ok chrome-collapsed-rollout--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:14.9271648Z   ok chrome-collapsed-rollout--steel-print.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:15.8647436Z   ok chrome-collapsed-rollout--steel-realprint.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:17.3110992Z   ok gallery--steel-dark.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:18.5778753Z   ok gallery--steel-light.png
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:19.9660457Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:19.9661378Z chrome placement OK (7 element families: inset 10.00px from the card's right edge, 0 border overlap)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:20.6533981Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:20.6535520Z turn mark parity OK (hero vs enemy-group mark: 20 comparisons across dark/light x portraits-on/off x not-acted/acted on the computed cascade; no kit button paint inside any socket)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:21.0218411Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:21.0220118Z portrait mark parity OK (clicked-in-place vs rendered, both directions, plus acted with data-pressed stripped: 6 comparisons across dark/light x not-acted->acted/acted->not-acted/CSS-half-alone on the computed cascade, 5 paint properties each)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:27.5165751Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:27.5167519Z pressed toggle parity OK (toggled vs rendered, both directions: 96 comparisons across 8 sites x dark/light x rest/hover/focus-visible on the computed cascade, 9 paint properties each)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:28.0952761Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:28.0954354Z pipette selected look OK (a custom colour fills the pipette, hides its glyph and draws the check; the kit ring shows on keyboard focus: idle/picked/focused x dark/light on the computed cascade)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:33.4470685Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:33.4472421Z title line stable OK (heading height, heading top and Heroes line top identical at rest / editing / committed: 52 comparisons over 13 cases x dark/light, 8 of them wrapped to 2+ lines; the "Untitled encounter" prompt measures the label size)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:33.5853277Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:33.5854880Z montage track widths OK (success 413.13px === failure 413.13px, montage:mid, 6/3 limits)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:34.1495821Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:31:34.1500734Z montage quick-trio containment OK (6 configurations: 560/700/900px panes + 4/5/8-round track lists, mid fixture, pointer: coarse — every .dse-mt__cell-quick box AND its .dse-mt__quick buttons' union stay inside their own .dse-mt__cell; the width series also confirms elementFromPoint 6px inside a recorded cell's right edge, on-screen in this gate's 2400px viewport, always returns that cell)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:00.2345096Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:00.2356691Z montage board scroll OK (14 rounds x 900px pane, genuine probe-rounds-14 source — fine/dark: 1359px grid in a 690px frame, 96 cells reachable, 6 pinned cells at the frame's left edge at rest/mid/full scroll, 85 Tab + 85 Shift+Tab stops (5 + 6 in pinned cells, the rest fully visible right of the pinned column and uncovered); coarse/dark: 2255px grid in a 690px frame, 96 cells reachable, 6 pinned cells at the frame's left edge at rest/mid/full scroll, 85 Tab + 85 Shift+Tab stops (5 + 6 in pinned cells, the rest fully visible right of the pinned column and uncovered); fine/light: 1359px grid in a 690px frame, 96 cells reachable, 6 pinned cells at the frame's left edge at rest/mid/full scroll, 85 Tab + 85 Shift+Tab stops (5 + 6 in pinned cells, the rest fully visible right of the pinned column and uncovered); coarse/light: 2255px grid in a 690px frame, 96 cells reachable, 6 pinned cells at the frame's left edge at rest/mid/full scroll, 85 Tab + 85 Shift+Tab stops (5 + 6 in pinned cells, the rest fully visible right of the pinned column and uncovered); overflow-x auto, real wheel reaches the far end, every board child scrolls fully inside the frame (round cells: right of the pinned hero column), its centre hit-tests to itself and its content stays inside it, the pinned cells are sticky, opaque, edge-ruled and on top, a board that fits is not pinned and narrowing the pane pins it again, fine AND coarse pointer, dark AND light theme)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:10.4215487Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:10.4238307Z chrome host-leak OK (18 family/scheme combos: chrome buttons carry no host box-shadow, the panel's box is unchanged by Obsidian's `button` rule, and the card's top border is continuous under the panel AND around the top-right arc beside it)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:10.4577568Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:10.4600567Z host-copy pin PARTIAL — the styles-source.css [SC205-HOST-RULES] listing agrees with the model (checked; that needs no Obsidian), but the model could not be compared against Obsidian itself: no installed Obsidian found (looked for ~/.config/obsidian/obsidian-<version>.asar and /opt/Obsidian/resources/obsidian.asar). OBSIDIAN_HOST_BUTTON_CSS (extracted from Obsidian 1.15.0) is UNVERIFIED on this machine; it is NOT known to be wrong. Run `npm run shots` on a machine running Obsidian 1.15.0 or newer before trusting the button host-leak result below, and do NOT re-extract the copy from an older asar — that would replace the pinned model with a staler one for everyone.
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:11.2173453Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:11.2175541Z SC-127 light island OK (1096 Obsidian tokens checked, 295 differ dark vs light in the pinned sheet, all 295 restated and correct at the default accent AND under a non-default accent — 0 skipped, no reachability filter)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7357292Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7360608Z button host-leak OK (165 button kinds × 3 states (rest/hover/focus-visible) × dark/light = 990 comparisons: every sampled property is identical with and without Obsidian's `button` rules; user-select and -webkit-app-region are excluded by design)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7364878Z   34 of those (kind,state) records sampled the node at rest because the mounted DOM cannot put it into that state — each one proved per record, never assumed, and the authoring chrome is MOUNTED for the sweep so this is no longer a claim about controls the product merely had not revealed:
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7368964Z       32× focus-visible: disabled
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7369440Z           featureblock|dse-btn.dse-btn--ghost.dse-rollbar__reset|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7370047Z           featureblock|dse-btn.dse-btn--icon.dse-stepper__btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7370742Z           feature|dse-btn.dse-btn--ghost.dse-rollbar__reset|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7371204Z           feature|dse-btn.dse-btn--icon.dse-stepper__btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7372074Z           hero|dse-btn.dse-btn--ghost.dse-rollbar__reset|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7372556Z           hero|dse-btn.dse-btn--icon.dse-stepper__btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7373098Z           hero|dse-btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7373606Z           montage|dse-btn.dse-btn--accent|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7374145Z           montage|dse-btn.dse-btn--icon.dse-mt__board-rowact|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7374514Z           montage|dse-btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7374805Z           negotiation|dse-btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7375184Z           party|dse-btn.dse-btn--icon.dse-stepper__btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7375608Z           roll|dse-btn.dse-btn--ghost.dse-rollbar__reset|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7376015Z           roll|dse-btn.dse-btn--icon.dse-stepper__btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7376442Z           statblock|dse-btn.dse-btn--ghost.dse-rollbar__reset|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7376881Z           statblock|dse-btn.dse-btn--icon.dse-stepper__btn|disabled ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7377666Z       2× hover: no point in its box hit-tests to it (clipped by an ancestor overflow, or covered)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:32:53.7378133Z           initiative|dse-btn.dse-init__stamina ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1481202Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1483439Z modal button host-leak OK (12 modal scenarios over 11 modal classes, 46 button kinds × 3 states (rest/hover/focus-visible) × dark/light = 276 comparisons: every sampled property is identical with and without Obsidian's `button` rules; user-select and -webkit-app-region are excluded by design)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1484894Z   not openable in the harness (3, no <button> of their own beyond the swept kit footers): CompendiumSearchModal, LegacyCompendiumModal, CompendiumMigrationModal
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1485892Z   10 of those (kind,state) records sampled the node at rest because the mounted DOM cannot put it into that state — each one proved per record, never assumed:
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1486479Z       10× focus-visible: disabled
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1487119Z           modal:(none)|dse-btn.dse-btn--accent|disabled @MinionStaminaPoolModal ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1487670Z           modal:(none)|dse-btn.dse-btn--accent|disabled @MontageAddHeroModal ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1488170Z           modal:(none)|dse-btn.dse-btn--accent|disabled @SetMaxStaminaModal ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1488635Z           modal:(none)|dse-btn.dse-btn--accent|disabled @StaminaEditModal ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:10.1489193Z           modal:(none)|dse-btn.dse-btn--danger.dse-mt__sheet-removebtn|disabled @MontageRemoveHeroModal ×2
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:20.1619864Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:20.1622683Z input host-leak OK (15 input kinds × 6 states (rest/hover/disabled/focus-visible/placeholder/spinner) × dark/light = 176 comparisons against the real Obsidian app.css: every sampled property is identical with and without it; -webkit-app-region and unicode-bidi and fontFamily are excluded by design)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:28.7122850Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:28.7125209Z table host-leak OK (4 table kinds × dark/light = 278 comparisons against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled table/row/cell property is identical with and without it; fontFamily excluded by design; 170 cells' box-sizing/overflow-wrap ABSOLUTE-asserted border-box/break-word — SC-202 r6b fix round LOW-1, accepted Obsidian truth pinned, not compared)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:32.1304245Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:33:32.1307537Z list host-leak OK (8 ul/ol [24] + 70 li box [156] + 70 li::marker [156] + 2 blockquote box [4] + 4 blockquote-child-margin (first+last) [8] + 1 hr [2] + 1 li>p synthetic probe [2] × dark/light = 352 comparisons against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled ul/ol/li/li::marker/blockquote/blockquote-child/hr property is identical with and without it, and the li>p fix genuinely fires on a synthetic loose-list-item node; li.task-list-item's own three declarations (list-style/data-task decorations) are deliberately NOT covered here — checkbox round)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:16.2945114Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:16.2949325Z inline host-leak OK (0h1+2h2+12h3+5h4+0h5+2h6+35strong+11em+13b+5i+155a rest [490] + 2 external-link icon [2] + 2 external-link ::after glyph (SC-317, FIX ROUND 1) [2] + 2 external-link ::after glyph under :hover (SC-317 LOW-1) [2] + 2 external-link ::after glyph under :focus-visible (SC-317 FIX ROUND 2, N2) [2] + a:hover [314] + a:focus-visible [314] + 4 synthetic (h1/h5/mark/code) [8] × dark/light = 1134 comparisons against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled heading/strong/em/b/i/mark/code/link property is identical with and without it, rest AND :hover/:focus-visible for links; del is deliberately NOT covered — Obsidian's rendered-markdown rules do not reach it at all (checked, not assumed); heading fontFamily excluded by design)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:17.6410532Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:17.6412988Z link token-override probe OK (157 links [1 .internal-link + 1 .external-link + 155 generic] × 7 properties = 1099 samples: 0 diffs under absurd body-scoped --link-* tokens — the .internal-link companion wins structurally, not by matching Obsidian's default token values)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:51.7690400Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:51.7693420Z checkbox host-leak OK (7 plugin-authored checkbox kinds × 7 states [98] + 1 synthetic task-list checkbox × 7 states [14] + 2 synthetic task-list <li> decoration [4] × dark/light = 116 comparisons against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled property is identical with and without it)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:54.6916333Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:54.6918580Z prose host-leak OK (108 bare <p> [216] + 9 <img> [18] + 7 root-inherited properties (caret-color + the SC-202 r6c fold's six) [490] × dark/light against the real Obsidian app.css under a real .markdown-preview-view.markdown-rendered ancestor: every sampled property is identical with and without it; unicode-bidi and -webkit-touch-callout excluded by design)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:54.8308274Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:34:54.8309908Z modal text-scale anchoring OK (.dse-modal__body scales exactly x1.4 at textScale 1.4, with AND without an intervening .modal-content-style absolute font-size reset — no compounding)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:35:17.6517164Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:35:17.6519552Z text scale OK (1626 comparisons: small/large/control at 80% and 120% on an element root, in a real DseModal, on 5 chrome surfaces (search modal rows + empty-index hint, settings preview caption, sidebar header + empty message) and in both print surfaces; a knob scales its own tokens exactly and moves no other knob's; control text does not move on paper; the "Untitled encounter" prompt stays on the label size)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.3010213Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.3011610Z text scale once OK (114672 comparisons over 246 loads: every visible element in every stamped root scales by exactly 1 or exactly 1.2 per knob, on screen and the print twin, control never on paper, 5 chrome surfaces included; 59s)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4298134Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4300350Z print-twin delta self-test OK (the reviewer's can-fail pair: a synthetic backgroundColor-only divergence on a non-control node is caught; a synthetic color-only divergence outside an element root is correctly excused, and the SAME divergence inside an element root is correctly flagged — SC-127 r3)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4305728Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4306822Z print-twin paper-exemption self-test OK (a synthetic root white-vs-transparent background is excused; a synthetic root NON-white background is flagged; a synthetic DESCENDANT'S white-vs-transparent background is flagged — SC-127 r3)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4794159Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4795789Z print-twin delta OK (160 capture ids: same DOM, no horizontal/size drift, max vertical drift 2.00px (< 24px), every differing computed-style property is one of the pinned sheet's own @media print properties: backgroundImage, color, fontFamily, webkitPrintColorAdjust)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4796793Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4797788Z nested corner-radius OK (no child sits flush in a rounded, bordered parent with a radius other than the parent's own inner radius)
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4798323Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4803839Z capture clip OK (152 screen-media capture(s) whose element reached below the viewport were shot with it grown to cover them and then restored; 42 print-media capture(s) were grown the same way as a precaution — print media is never clipped, their bytes do not move; every other capture, and every grown one, was checked at shot time to have #mount's whole box inside the viewport, and growing it moved no layout. NOT covered — named exemption(s): gallery--steel-dark.png (every element family in one ~25,000 CSS px page — covering it takes a 25,000 px viewport, ~18 s and ~20 MB per PNG every run, and it is unfrozen; shot at the normal viewport, so it shows only its first element (SC-484)); gallery--steel-light.png (every element family in one ~25,000 CSS px page — covering it takes a 25,000 px viewport, ~18 s and ~20 MB per PNG every run, and it is unfrozen; shot at the normal viewport, so it shows only its first element (SC-484)))
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4807366Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4807905Z all shots written to /home/runner/work/draw-steel-elements/draw-steel-elements/visual-harness/shots
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4808687Z 
+shots-freeze	Screenshot sweep (strict)	2026-12-19T22:36:16.4809386Z shots strict: OK (0 skipped gates; app.css pinned-cache; emoji font pinned-cache; host-copy pin PARTIAL (no pinned Obsidian asar here))
+shots-freeze	Freeze check	﻿2026-12-19T22:36:16.5674824Z ##[group]Run npm run freeze -- --collect=freeze-out
+shots-freeze	Freeze check	2026-12-19T22:36:16.5675185Z ^[[36;1mnpm run freeze -- --collect=freeze-out^[[0m
+shots-freeze	Freeze check	2026-12-19T22:36:16.5713845Z shell: /usr/bin/bash -e {0}
+shots-freeze	Freeze check	2026-12-19T22:36:16.5714157Z ##[endgroup]
+shots-freeze	Freeze check	2026-12-19T22:36:16.6534003Z 
+shots-freeze	Freeze check	2026-12-19T22:36:16.6534526Z > draw-steel-elements@7.0.3 freeze
+shots-freeze	Freeze check	2026-12-19T22:36:16.6535113Z > node visual-harness/freeze/check.mjs --collect=freeze-out
+shots-freeze	Freeze check	2026-12-19T22:36:16.6535365Z 
+shots-freeze	Freeze check	2026-12-19T22:36:16.7482375Z freeze OK (320/320 frozen print PNGs byte-identical — steel-print twin + steel-realprint)
+shots-freeze	Probe - hash every shot	﻿2026-12-19T22:36:16.7668485Z ##[group]Run (cd visual-harness/shots && sha256sum *.png | sort -k2) > shots-hashes.sha256
+shots-freeze	Probe - hash every shot	2026-12-19T22:36:16.7669164Z ^[[36;1m(cd visual-harness/shots && sha256sum *.png | sort -k2) > shots-hashes.sha256^[[0m
+shots-freeze	Probe - hash every shot	2026-12-19T22:36:16.7706081Z shell: /usr/bin/bash -e {0}
+shots-freeze	Probe - hash every shot	2026-12-19T22:36:16.7706336Z ##[endgroup]
+shots-freeze	Probe - upload hashes	﻿2026-12-19T22:36:16.9755193Z ##[group]Run actions/upload-artifact@v4
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9755463Z with:
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9755658Z   name: probe-hashes-2
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9755868Z   path: shots-hashes.sha256
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9756088Z   retention-days: 3
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9756294Z   if-no-files-found: warn
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9756518Z   compression-level: 6
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9756728Z   overwrite: false
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9756927Z   include-hidden-files: false
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:16.9757456Z ##[endgroup]
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.1157236Z (node:3431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.1158347Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.1200687Z With the provided path, there will be 1 file uploaded
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.1206715Z Artifact name is valid!
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.1207592Z Root directory input is valid!
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.4801900Z Beginning upload of artifact content to blob storage
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.4963803Z (node:3431) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.8543309Z Uploaded bytes 24845
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.9334168Z Finished uploading artifact content to blob storage!
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.9335196Z SHA256 digest of uploaded artifact zip is 45017f37c47db54cc172eec40c83e9e7ce3b3aeb23584bd147c3e400ffedb65c
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:17.9336057Z Finalizing artifact upload
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:18.2948136Z Artifact probe-hashes-2.zip successfully finalized. Artifact ID 17334550605
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:18.2949237Z Artifact probe-hashes-2 has been successfully uploaded! Final size is 24845 bytes. Artifact ID is 17334550605
+shots-freeze	Probe - upload hashes	2026-12-19T22:36:18.2954600Z Artifact download URL: https://github.com/SteelCompendium/draw-steel-elements/actions/runs/50546387531/artifacts/17334550605
+shots-freeze	Post Cache the pinned downloads (Obsidian app.css, emoji font)	﻿2026-12-19T22:36:18.3592393Z Post job cleanup.
+shots-freeze	Post Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:36:18.4501569Z Cache hit occurred on the primary key shots-pinned-downloads-6c6da4201de806897c377df9e1ed977e76cfdbc643f9322f0f1bc49e2f77c607, not saving cache.
+shots-freeze	Post Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:36:18.4503143Z (node:3455) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Post Cache the pinned downloads (Obsidian app.css, emoji font)	2026-12-19T22:36:18.4504144Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Post Cache Playwright browsers	﻿2026-12-19T22:36:18.5132983Z Post job cleanup.
+shots-freeze	Post Cache Playwright browsers	2026-12-19T22:36:18.6074663Z Cache hit occurred on the primary key Linux-playwright-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547, not saving cache.
+shots-freeze	Post Cache Playwright browsers	2026-12-19T22:36:18.6076280Z (node:3475) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Post Cache Playwright browsers	2026-12-19T22:36:18.6077492Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Post Run actions/setup-node@v4	﻿2026-12-19T22:36:18.6202765Z Post job cleanup.
+shots-freeze	Post Run actions/setup-node@v4	2026-12-19T22:36:18.7275810Z (node:3483) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shots-freeze	Post Run actions/setup-node@v4	2026-12-19T22:36:18.7277130Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shots-freeze	Post Run actions/setup-node@v4	2026-12-19T22:36:18.7279164Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-f3b92eed72750daa721fe557db41b1b2fd5f4fc301e06f402b16e3e728ffe547, not saving cache.
+shots-freeze	Post Run actions/checkout@v4	﻿2026-12-19T22:36:18.7402760Z Post job cleanup.
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8099093Z [command]/usr/bin/git version
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8135936Z git version 2.56.1
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8177482Z Temporarily overriding HOME='/home/runner/work/_temp/07d20bad-2ea4-465e-8990-2616c6c41162' before making global git config changes
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8178743Z Adding repository directory to the temporary git global config as a safe directory
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8181986Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/draw-steel-elements/draw-steel-elements
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8224761Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8264865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8583488Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8615931Z http.https://github.com/.extraheader
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8631738Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8687260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.8987981Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+shots-freeze	Post Run actions/checkout@v4	2026-12-19T22:36:18.9021728Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+shots-freeze	Complete job	﻿2026-12-19T22:36:18.9377348Z Cleaning up orphan processes
+shots-freeze	Complete job	2026-12-19T22:36:18.9697251Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

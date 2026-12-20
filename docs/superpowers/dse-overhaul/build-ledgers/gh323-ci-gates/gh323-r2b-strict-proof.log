@@ -1,0 +1,37 @@
+69253e39aa0b980e3cf96e9e8a8a4bed6b6481ef7021cd762f67872662d8d25a  /home/scott/code/steelCompendium/worktrees/gh323-ci-gates/draw-steel-elements/visual-harness/dist/obsidian-1.13.7.asar.gz
+f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41  /home/scott/code/steelCompendium/worktrees/gh323-ci-gates/draw-steel-elements/visual-harness/dist/obsidian-app.css
+### A. strict, normal (cache present, network irrelevant)
+rc=0
+host sheet: pinned-cache, Obsidian 1.13.7, sha256 f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41
+shots fonts: harness fontconfig (10 files, sha256-verified, rgba none) — visual-harness/dist/fonts.conf
+shots strict: OK (0 skipped gates; app.css pinned-cache; host-copy pin checked)
+### B. app.css cache moved aside + fetch URL -> unreachable host (127.0.0.1:9); NON-strict first
+non-strict rc=0
+OBSIDIAN APP.CSS FETCH UNAVAILABLE (fetch failed), no cached copy — falling back to the INSTALLED Obsidian's app.css: Obsidian 1.16.1, sha256 11e39e964f911b2ca5e18988beb9ad3fbc936ac2d112b629de412201
+host sheet: installed-fallback, Obsidian 1.16.1, sha256 11e39e964f911b2ca5e18988beb9ad3fbc936ac2d112b629de412201fa2c75ff
+### B2. same, STRICT
+strict rc=1
+OBSIDIAN APP.CSS FETCH UNAVAILABLE (fetch failed), no cached copy — falling back to the INSTALLED Obsidian's app.css: Obsidian 1.16.1, sha256 11e39e964f911b2ca5e18988beb9ad3fbc936ac2d112b629de412201fa2c75ff. This is NOT the pinned 1.13.7 sheet (sha256 f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e7
+host sheet: installed-fallback, Obsidian 1.16.1, sha256 11e39e964f911b2ca5e18988beb9ad3fbc936ac2d112b629de412201fa2c75ff
+shots strict: FAIL (app.css source is installed-fallback, not the pinned fetch or the pinned cache — a run on a different sheet proves nothing; check the network and visual-harness/obsidian-app-css.pin.mjs)
+### C. no installed Obsidian at all (empty HOME), offline, no cache: non-strict, then strict
+non-strict rc=0
+host sheet: none resolved (no pinned fetch, no cache, and no eligible installed Obsidian) — host-leak sweeps will SKIP this run.
+print-twin delta SKIPPED (no resolved Obsidian app.css sheet)
+strict rc=1
+host sheet: none resolved (no pinned fetch, no cache, and no eligible installed Obsidian) — host-leak sweeps will SKIP this run.
+shots strict: FAIL (app.css source is none resolved, not the pinned fetch or the pinned cache — a run on a different sheet proves nothing; check the network and visual-harness/obsidian-app-css.pin.mjs)
+### restore the cache and re-resolve (normal run)
+rc=0
+host sheet: pinned-cache, Obsidian 1.13.7, sha256 f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41
+69253e39aa0b980e3cf96e9e8a8a4bed6b6481ef7021cd762f67872662d8d25a  /home/scott/code/steelCompendium/worktrees/gh323-ci-gates/draw-steel-elements/visual-harness/dist/obsidian-1.13.7.asar.gz
+f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41  /home/scott/code/steelCompendium/worktrees/gh323-ci-gates/draw-steel-elements/visual-harness/dist/obsidian-app.css
+### D. strict, sheet disappears after the early check (sweep prints SKIPPED at the end)
+strict rc=1
+print-twin delta SKIPPED (no resolved Obsidian app.css sheet)
+shots strict: FAIL (1 skipped gates: print-twin delta SKIPPED (no resolved Obsidian app.css sheet); app.css pinned-cache; host-copy pin checked)
+### final restore: normal run
+rc=0
+host sheet: pinned-cache, Obsidian 1.13.7, sha256 f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41
+69253e39aa0b980e3cf96e9e8a8a4bed6b6481ef7021cd762f67872662d8d25a  /home/scott/code/steelCompendium/worktrees/gh323-ci-gates/draw-steel-elements/visual-harness/dist/obsidian-1.13.7.asar.gz
+f612f1e8f36486fa57f3b8bd45f0c848409d5b168002e757a13c6d286a7b4c41  /home/scott/code/steelCompendium/worktrees/gh323-ci-gates/draw-steel-elements/visual-harness/dist/obsidian-app.css

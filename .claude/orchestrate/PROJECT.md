@@ -77,6 +77,16 @@ the two-commit rule: commit inside the submodule, then commit the superproject p
   with `coverage: Y/Y pairs`. Briefs must point at it *and* state the numbers current at
   dispatch — read them out of the skill at dispatch time; they move (baseline line counts,
   declared-deferral set).
+- **Plugin CI runs `test`, `e2e` and `shots-freeze` (GitHub #323, 2026-12-19/20)**: tsc, lint, `lint:review`,
+  jest, build, parity and the `--check-parts` drift guard in `test`; the full e2e in `e2e`; shots and the freeze
+  check in `shots-freeze`. **Lifecycle is NOT a CI job yet** (Scott, option B, 2026-12-20; issue #333 adds the jobs
+  back): `lifecycle` was red in 6 of 28 GitHub runs on four flaky scenarios (#331, #254, #237, #332). It stays a
+  required LOCAL gate for landing any `draw-steel-elements` change (the rule above is unchanged). The check names
+  to make required on `develop` and `main` are **`test` and `shots-freeze`** now, `e2e` at Scott's call, and the
+  aggregate `lifecycle` (never the `lifecycle-part (N)` cells) once #333 lands. Setting them is a repository
+  setting and Scott's step; #323 did not do it. Job details, caches, minutes and the stability tally: `dse-verify`,
+  "CI: shots and freeze are in; lifecycle is NOT a CI job yet". A green CI run is a second, independent run of the
+  gates, not a replacement for running them before landing.
 - **Everything else** gates through the sub-repo's own `CLAUDE.md` / `just` recipes. The dev
   environment is devbox everywhere — see footgun §8.1 before running anything.
 
@@ -117,20 +127,22 @@ the two-commit rule: commit inside the submodule, then commit the superproject p
 
 ## 7. Freeze-delta flow (division of labor)
 
-Transplanted verbatim from the v1 orchestrate skill:
+**Since GitHub #323 (2026-12-19) the freeze baseline is a tracked file in the plugin repo**,
+`draw-steel-elements/visual-harness/freeze/baseline.sha256`, checked by `npm run freeze` (it was a
+machine-local file the dispatcher edited). What did not change: agents NEVER change an existing
+baseline line on their own; only Scott's explicit sanction does.
 
-> Agents NEVER touch the shared baseline; a branch that moves frozen print bytes ships
-> `.superpowers/sdd/<effort>/rebaseline.txt` (ready-to-apply hash lines) + before/after
-> crops. The orchestrator puts the sanction ask on the ticket, and only after Scott's
-> explicit sanction applies the lines at landing — dated backup + dated record in
-> `dse-verify`'s SKILL.md, every time.
-
-**Role mapping under v2** (the only change): the **ticket-owner** puts the sanction ask on
-the ticket and eyeballs the crops first; the **dispatcher** applies the sanctioned lines at
-landing, with the dated backup (`freeze-baseline.sha256.pre-<effort>-bak`) and the dated
-record appended to `dse-verify`'s SKILL.md. `dse-verify` owns the four baseline operations
-(widening, sanctioned rebaseline, retirement, capture-artifact correction) and their worked
-examples — read it before touching a hash line.
+The flow: a branch that moves frozen print bytes ships before/after crops and the
+`npm run freeze -- --print-lines` output (the ready-to-paste lines, verified deterministic across 2
+runs). No `rebaseline.txt` for a dispatcher to apply. The **ticket-owner** puts the sanction ask on the
+ticket and eyeballs the crops first. **Only after Scott's explicit sanction**, the lines are
+COMMITTED to `baseline.sha256` in that branch; the commit message cites the sanction, and his quote on
+the ticket stays the record. Then a dated entry goes into `dse-verify`'s SKILL.md. Until that commit
+is in, the `shots-freeze` check is red on the branch, by design. Widenings (additions only) need no
+sanction and are committed with the fixture that creates them. There is no dated backup file: git
+has the history. `dse-verify` owns the baseline operations (widening, sanctioned rebaseline,
+retirement, capture-artifact correction) and their worked examples — read it before touching a hash
+line.
 
 ## 8. Project footguns
 
@@ -175,16 +187,17 @@ Each cost real time once. Every one belongs in the briefs it applies to.
    (found on SC-179, 2026-09-06): `git -C v2 checkout -- docs/pins.md` and
    `git -C steelCompendium.github.io checkout -- docs/api/v1/`.
    (restore only the genuinely generated subtrees; never blanket-checkout `docs/`).
-6. **The freeze baseline (`.superpowers/sdd/freeze-baseline.sha256`) is machine-local** —
-   screenshot bytes are not portable across machines. On a new machine, regenerate it from a
-   clean tracked-branch checkout before trusting any freeze gate; procedure and the current
-   line count are in `dse-verify`.
+6. **The freeze baseline is `draw-steel-elements/visual-harness/freeze/baseline.sha256`, in the plugin
+   repo (since GitHub #323, 2026-12-19); nothing about it is machine-local any more.** `npm run
+   shots` renders on its own fontconfig and vendored fonts, so the bytes are the same on every Linux
+   machine and on GitHub's runner; a new Linux machine has nothing to regenerate (macOS cannot match
+   them). The retired `.superpowers/sdd/freeze-baseline.sha256` and `check-freeze.sh` (280 lines)
+   must not be used: they miss the 40 lines added by #323.
 7. **Never `rm -rf` the shared `.superpowers/` dir (2026-09-06: an SC-306 session did, and
    deleted every effort's ledger plus the freeze tooling).** Delete only your own effort's
-   prefixed subdirectory. Briefs that tell a worker to tidy scratch must say this. If the
-   freeze tooling is gone, regenerate the FULL frozen class from a clean `origin/develop`
-   clone (the restore brief `sc202-brief-freeze-restore.md` is the worked example) and
-   cross-check against any surviving branch sweep before trusting it.
+   prefixed subdirectory. Briefs that tell a worker to tidy scratch must say this. (The freeze
+   tooling no longer lives there: since #323 it is `npm run freeze` in the plugin repo, so a wipe
+   costs ledgers only.)
 
 8. **Never run `steel-etl site` with `pipeline.yaml` (2026-09-07, SC-308: it emptied a
    worker's steel-etl working tree, losing a full round of uncommitted work).** The only
@@ -293,9 +306,11 @@ Everything that matters is in the repo; a fresh machine needs:
    `~/.config/linear/api_key`.
 4. The **Linear MCP server** connected — it is user-level config, not in the repo; without it
    the gating loop is blind. Verify with a `list_issues` call.
-5. Regenerate the machine-local freeze baseline from a verified-clean tracked-branch checkout
-   (`npm run shots`, then hash the frozen set) — `dse-verify` has the procedure and the
-   current line count to sanity-check against (§8.6).
+5. Nothing to regenerate for the freeze check: its baseline is in the plugin repo (§8.6). To run
+   the three real-browser gates here: Playwright's Chromium for `npm run shots`
+   (`npx playwright install --with-deps chromium`) and Xvfb for `npm run e2e` and
+   `npm run obsidian-lifecycle` (devbox provides it); the Obsidian versions download on first
+   use. `CONTRIBUTING.md` in the plugin repo lists what each needs.
 6. Create a **Linear personal API key** and save it as the first line of
    `~/.config/linear/api_key` (mode 600), or export `LINEAR_API_KEY` — the posting script
    requires this; MCP auth does NOT cover the script (step 3 above restates the requirement,
