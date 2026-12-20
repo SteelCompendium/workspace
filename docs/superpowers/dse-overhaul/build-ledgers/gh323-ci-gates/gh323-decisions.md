@@ -472,3 +472,41 @@ landing to the owner.
   freeze locally if develop moved), push. Brief `gh323-r11-brief-option-b.md`, report `gh323-r11-option-b.md`.
   After it: owner reviews the infra/docs-only delta (allowed for small infra-only diffs), waits for PR CI
   (`test`, `e2e`, `shots-freeze`), then lands via land-stack (assigned to the owner by the dispatcher).
+- r11 DONE: report `gh323-r11-option-b.md`. Rebased onto origin/develop `83eb1fb9` (5 commits since `230514d0`: #313,
+  #320, #322, #319, #321), no conflicts. T1 `3e4d88f8` `ci: hold the lifecycle jobs until the flaky scenarios are
+  fixed (#323)` (only `plugin-ci.yml`, +6 / −133; reverse patch restores `90442d73`'s workflow byte for byte; jobs
+  now `test`, `e2e`, `shots-freeze`; `e2e` identical to develop's; `--check-parts` step kept). Plugin docs
+  `5e15472c` = final plugin HEAD (35 commits on develop), pushed force-with-lease `90442d73...5e15472c`; PR run
+  50639552039. Superproject worktree docs `aa72166b` (not pushed, gitlink unstaged). GATES at `5e15472c`: tsc clean
+  · lint 0/1 · lint:review 0/42 · jest 15659 / 1 skipped (+23 from develop) · check-parts ok · lifecycle 64/64
+  (21/16/9/4/7/4/3; 187 / 307 / 375 / 289 / 372 / 290 / 200 s; part 1 at load 7–10) · strict shots rc 0, 685 s, 656
+  PNGs, all hashes == `gh323-r7-shots.sha256` (develop's five commits moved no screenshot byte) · freeze 320/320 ·
+  parity 0 GAPs / 24 declared. e2e not run locally (CI runs it on the PR).
+- OWNER REVIEW of the r11 delta (infra + docs only; allowed for the owner): T1 diff and comment read — correct;
+  CONTRIBUTING / PR-template diff read word for word — accurate. Follow-up rulings: stale comment in the `test`
+  job and two source comments naming the held jobs — DROP (true again once #333 reverts T1). `.repo-docs/ci-cd.md`
+  listing `e2e` among checks to require — acceptable (required set is Scott's step; the ask names it).
+- OWNER: waiting for PR run 50639552039 (`test`, `e2e`, `shots-freeze`) — watcher bk1m2oyl5 — then land-stack.
+- PR run 50639552039 at `5e15472c`: green (test 5m17s, e2e 9m50s, shots-freeze 10m55s). develop then moved to
+  `b9cb1a46` (4 more contributor commits; no overlap with this branch's files). OWNER rebased (clean) →
+  `5eca7d82` (hold commit now `26f9e1fa`), force-with-lease push. PR run 50640783146 at `5eca7d82`: green (test
+  6m45s, e2e 8m16s, shots-freeze 13m20s). Owner's local pre-landing gates at `5eca7d82` under the host lock: tsc
+  clean · jest 15682 passed / 1 skipped · check-parts ok · lifecycle 64/64 (179 / 301 / 376 / 289 / 372 / 290 /
+  200 s; load under 2). Logs `scratchpad/ci-gates-owner/land/`.
+- **LANDED 2026-12-20 (owner, land-stack flow, assigned by the dispatcher).** Pre-flight: `.gitmodules` branch
+  `develop`, FF-safe, gitlink scope = dse only, no predicted conflicts, origin/main unchanged since the fork
+  (`58b63292`), no vault dirt in the main checkout's dse (no stash needed). Worktree superproject commits before
+  finishing: `8b3d215d` (landed shas + at-landing numbers in dse-verify CURRENT and the handoff), `9017e4c3`
+  (pointer bump). `just wt-finish gh323-ci-gates` → "Landed and pushed." Post-conditions verified: **dse
+  `origin/develop` = `5eca7d82`** (`5eca7d8215f784346e446e49de9ee3911e7c67ce`); **workspace `origin/main` =
+  `8173aa27`** (`merge gh323-ci-gates into main`), pin on main = `5eca7d82`; main checkout level with origin; PR
+  #326 shows MERGED. Plugin CI run on develop for the landed commit: 50644771148 (watcher armed).
+- Plugin CI on develop at the landed commit: run 50644771148 (push) — green: test 6m21s, e2e 8m17s, shots-freeze 13m30s.
+- Tracker, after landing (owner): outcome comment on #323 (`gh323-comment-323-outcome.md`), `needs review` removed,
+  **#323 CLOSED**; follow-up is **#333** (body now names the revert: `git revert 26f9e1fa`); PR #326 body replaced
+  with `gh323-pr-body-landed.md`; **#199 CLOSED** (resolved by the pin).
+- **DONE.** Left open on purpose: #333 (blocked by #331, #254, #237, #332), #324, #325, #330. Required checks are
+  Scott's step: `test`, `shots-freeze` now; `e2e` his call; `lifecycle` (aggregate) with #333.
+  Not done / not verified: shots on macOS/Windows (docs from code reading); `TZ` not pinned in the shots browser;
+  strict shots + freeze + parity were last run LOCALLY at `5e15472c` (one rebase before the landed head; CI ran
+  shots-freeze green on `5eca7d82` on the PR and on develop).

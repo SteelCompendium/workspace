@@ -142,3 +142,6 @@ All run through devbox with script files that write their own rc (`gate.sh`, `pa
 3. The PR #326 title and body still describe lifecycle-in-CI; the owner edits them.
 4. `.repo-docs/ci-cd.md` keeps `e2e` in "Check names to require"; whether to require it is Scott's call (stated in dse-verify and the handoff, not in that file).
 5. Concurrent load from other agents (20-34 at the start) means part 1 ran at load 7-10; all parts were green, so no effect seen.
+
+## Superproject commit
+`aa72166b` on `/home/scott/code/steelCompendium/worktrees/gh323-ci-gates` branch `gh323-ci-gates` (on top of `259078ba`; not pushed; only `.claude/orchestrate/PROJECT.md`, `.claude/skills/dse-verify/SKILL.md`, `docs/handoffs/HANDOFF.md` and the ledger copy; the `draw-steel-elements` gitlink is still unstaged `M`). The ledger copy contains this report without this section.
