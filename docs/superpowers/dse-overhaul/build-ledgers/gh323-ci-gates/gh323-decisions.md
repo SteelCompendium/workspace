@@ -278,3 +278,47 @@ related #199 lifecycle pin, #187, #126). Tracker for this effort is GitHub issue
   `gh323-probe-red-a-*` / `gh323-probe-red-b-*`.
 - r6 (implementer a7c2c86152b05f19d): docs round, brief `gh323-r6-brief-docs.md`, report `gh323-r6-docs.md`.
   Commits in the worktree (plugin + superproject), not pushed.
+- r6 DONE: report `gh323-r6-docs.md`. Plugin docs commits `547c3bae`, `68ec9824` on `gh323-ci-gates` (not pushed at
+  that point); superproject worktree commit `ab298399` (dse-verify, PROJECT.md, HANDOFF, ledger copy). Owner read
+  the CONTRIBUTING checks section word for word: accurate. Gates unchanged (jest 15630 / 1).
+- r5b DONE: `gh323-r5b-review.md` — APPROVE WITH FIXES, 0 BLOCKER / 0 HIGH / 0 MEDIUM / 4 LOW / 11 INFO at `b2905b84`.
+  r5a DONE: `gh323-r5a-review.md` — APPROVE WITH FIXES, 0 BLOCKER / 0 HIGH / 2 MEDIUM / 6 LOW / 8 INFO.
+- **r5 rulings + what the reviews proved (2026-12-19/20):**
+  - Red paths PROVEN on GitHub. (1) a failing scenario: run 50555779604 (`gh323-probe-red-b-1`) — only
+    `lifecycle-part (7)` red, six other cells ran to completion green, `lifecycle` red, artifact
+    `lifecycle-out-part7-1` uploaded (log + FAIL png). (3) a scenario in no part: run 50555807434
+    (`gh323-probe-red-b-3`) — `test` red at the JEST step (`lifecycleParts.test.ts:102`; the `--check-parts` step
+    was skipped), all seven cells exit 2 in about 1 min, `lifecycle` red. (2) a moved print byte: run 50557048634
+    (`gh323-probe-red-a-2`) — `shots-freeze` red at "Freeze check", `FREEZE VIOLATED (40 checksum mismatches, 0
+    missing)`, artifact with the 40 PNGs + `freeze-lines.txt`, baseline never written, 11m52s. (4) a corrupted
+    vendored font: run 50557051891 (`gh323-probe-red-a-4`) — `shots-freeze` red in 1m09s at the font hash check;
+    `test` red too (4 `hermeticFonts.test.ts` cases).
+  - First PR run 50555484638 attempt 1 exercised the two never-run steps: asar fetch 24,715,194 B + `host-copy
+    pin OK`; part 1 saved the cache, parts 2–7 skipped the save with no annotations.
+  - r5b measured: G-S52 passes on the real bundle and fails on the no-hold bundle in cells (a),(b),(c),(d),(f);
+    `t.ev` 19 expression kinds behave (never-settling promise still times out at 30 s; rejections/throws
+    surface); strace: default mode touches neither `/usr/bin/obsidian` nor `~/.config/obsidian`, writes nothing
+    under `/home`; parts 4, 5, 7 green locally (289 / 372 / 201 s).
+  - r5a measured: full strict sweep rc 0, 693 s, 656 hashes identical to r2c/r4/r1b-run1 and both runner lists;
+    baseline = 280 old lines byte-identical + 40 additions; hostile FONTCONFIG_* / user fontconfig / ~/.fonts
+    leave bytes unchanged; `main.js`/`styles.css` identical to develop; none of the 9 open PRs touches a changed
+    file.
+  - FIX in r7: r5a M1 (host locale moves bytes: `tr_TR` uppercases i to İ), M2 (self-check can pass without the
+    harness fontconfig → sentinel family), L1 (unlisted font file loads), L2 (`--allow-missing` on an empty dir
+    says OK), L4 (pin bump comment), L5 (Playwright bump = rebaseline event, docs), L6 (strict on non-Linux;
+    truthful summary line); r5b LOW 1 (repeated flag), LOW 2 (misleading cache warning), LOW 3 (start-up exit
+    message names the binary + cache dir).
+  - FILED: r5a L3 → #330 (stale PNGs in the shots dir can pass a local freeze). DROPPED: r5b LOW 4 (truncated
+    cached asar; harmless while app == installer version — L4 comment records the constraint). INFO for the
+    report to Scott: G-S91 re-runs an inconclusive timing trial up to twice inside the scenario (predates this
+    branch).
+- **stability (PR #326 run 50555484638 at `b2905b84`, whole-run attempts):** attempt 1 all green — test 6m47s,
+  e2e 10m21s, shots-freeze 11m38s, lifecycle cells 3m52s / 5m49s / 7m23s / 5m56s / 7m23s / 6m17s / 4m24s.
+  Attempt 2 all green — test 4m38s, e2e 9m03s, shots-freeze 11m08s, cells 3m15s / 5m17s / 6m41s / 5m09s / 6m33s /
+  5m22s / 3m54s. Attempt 3 in progress at the time of writing (owner appends).
+- r7 (implementer, fresh): fix round on brief `gh323-r7-brief-fix-round.md`, report `gh323-r7-fix-round.md`; pushes
+  `gh323-ci-gates`. Dispatched 2026-12-20.
+- stability, continued: PR run 50555484638 attempt 3 all green — test 4m22s, e2e 7m26s, shots-freeze 10m15s, cells
+  3m26s / 5m21s / 6m44s / 5m21s / 6m59s / 5m16s / 3m54s. So at `b2905b84`: 3/3 whole-run attempts green on the
+  pull_request event (33/33 jobs). (The owner's script exited 1 after attempt 3 only because its last shell test
+  was false; all three attempt files were written. JSON in `scratchpad/ci-gates-owner/stab-b2905b84/`.)
