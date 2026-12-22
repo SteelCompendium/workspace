@@ -8,7 +8,6 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
-- **DSE plugin: on Obsidian 1.16, + / - in a heading's hover preview is no longer refused in a note with mixed line endings (SC-719, GitHub #287).** A note whose heading line ends Windows-style (CRLF) over an empty line that ends Unix-style (LF) did nothing and showed "changed on disk first"; it now saves into the counter you are hovering. The real-Obsidian lifecycle gate is 64/64 again (it had read 63/64 on Obsidian 1.16.1 since 2026-12-09), and it can now be pinned to an older installed Obsidian with `DSE_LIFECYCLE_ASAR`.
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **v2 site: the display face is now Cinzel, at the weight the design always wanted
   (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
@@ -81,6 +80,13 @@ go under an *Internal* sub-heading.
   the standard form the rest of the corpus uses — cost in the title parenthetical
   ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
   book: **1 Eidos** beside the name and a **Champion Action** chip under it.
+
+## 2026-12-22 — DSE plugin 7.0.4 released (draw-steel-elements 16d204f3)
+
+- **DSE plugin 7.0.4: fourteen bug fixes, most from community contributors (draw-steel-elements #314, #315, #316, #318, #319, #320, #321, #322, #327, #328, #335, #336, #338, thanks LegendaryGatz and hunkyukang).** Compendium sync moves the old folder to the trash only after the new release has downloaded, syncs again when every old-layout file is blocked, and its migration window no longer promises link updates when Obsidian's setting is off. Stamina bars, projects and montages keep keys and hand-typed actions they cannot read instead of deleting them on save; a counter's number box no longer rewrites a number you did not change; an all-indented hero block saves without breaking. In the initiative tracker a builder-made minion squad gets its With Captain bonus, a captain can name a statblock-only squad, the Edit form's preview matches the live card, and the minion pool window's Apply row wraps. The Recoveries popover setting reaches open blocks, and a block sent to the sidebar reads `style:` as before.
+- **DSE plugin: on Obsidian 1.16, + / - in a heading's hover preview is no longer refused in a note with mixed line endings (SC-719, GitHub #287).** A note whose heading line ends Windows-style (CRLF) over an empty line that ends Unix-style (LF) did nothing and showed "changed on disk first"; it now saves into the counter you are hovering. The real-Obsidian lifecycle gate is 64/64 again (it had read 63/64 on Obsidian 1.16.1 since 2026-12-09), and it can now be pinned to an older installed Obsidian with `DSE_LIFECYCLE_ASAR`.
+
+  *Internal:* Plugin CI now runs the screenshot and freeze checks on every pull request (`shots-freeze`, #323), and the real-Obsidian lifecycle gate runs on a pinned public Obsidian 1.15.1 that contributors download automatically. The lifecycle CI jobs are held until three flaky scenarios are fixed (#333; `G-S115` was fixed in #237).
 
 ## 2026-12-16 — DSE plugin 7.0.3 released (draw-steel-elements 052e838a)
 
