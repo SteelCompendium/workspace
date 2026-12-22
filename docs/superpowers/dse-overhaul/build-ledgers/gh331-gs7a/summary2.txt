@@ -1,0 +1,7 @@
+old G-S59 hold=15000 #1 rc=1 G-S59 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')
+old G-S59 hold=15000 #2 rc=1 G-S59 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')
+old G-S83 hold=15000 #1 rc=1 G-S83 FAIL: form rv: error: timed out waiting for rv: the link to the previewed note is drawn -- passed: form lp (real hover): the pencil stayed under the resting pointer when the card's own + redrew it, press+release in the raw box left prev
+fix G-S59 hold=15000 #1 rc=0 G-S59 ok
+fix G-S59 hold=15000 #2 rc=0 G-S59 ok
+fix G-S83 hold=15000 #1 rc=0 G-S83 ok
+ALLDONE

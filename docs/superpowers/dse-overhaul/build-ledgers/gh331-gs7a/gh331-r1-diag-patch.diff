@@ -1,0 +1,685 @@
+diff --git a/src/framework/registerFrameworkElements.ts b/src/framework/registerFrameworkElements.ts
+index 91322f76..012a2784 100644
+--- a/src/framework/registerFrameworkElements.ts
++++ b/src/framework/registerFrameworkElements.ts
+@@ -38,6 +38,16 @@ import { carryOwnSaveState, clearCarriedState, livePreviewStateCarryExtension }
+  * `src/framework/` free of any dependency on the plugin's composition root (main.ts already
+  * satisfies this shape, so `registerFrameworkElements(this, this.frameworkV2)` just works).
+  */
++// gh331 PROBE BRANCH ONLY: page-side timeline marks read by visual-harness/gh331-diag.mjs. Never merged.
++const g331 = (k: string, d?: unknown): void => {
++	try {
++		const w = window as unknown as { __g331q?: unknown[] };
++		(w.__g331q ??= []).push([performance.timeOrigin + performance.now(), k, d ?? null]);
++	} catch {
++		/* probe only */
++	}
++};
++
+ export interface FrameworkElementsBundle {
+ 	readonly registry: ElementRegistry;
+ 	readonly pipeline: ElementPipeline;
+@@ -57,6 +67,7 @@ export function registerFrameworkElements(
+ ): ViewRegistry {
+ 	// SC-198: one pin per plugin, shared by every host so blocks sharing a scroller share
+ 	// its pin rather than fighting over it, and so unload can drop any pin still held.
++	g331('register', { layoutReady: plugin.app.workspace.layoutReady });
+ 	const scrollPin = new PreviewScrollPin();
+ 	plugin.register(() => scrollPin.releaseAll());
+ 	// SC-470: every write to a note, ours or not, pins every Reading view of it (previewScrollPin.ts);
+@@ -91,7 +102,14 @@ export function registerFrameworkElements(
+ 	});
+ 	plugin.register(() => replug.dispose());
+ 	plugin.app.workspace.onLayoutReady(() => {
+-		replug.run().catch((error) => console.error('Draw Steel Elements: redrawing the cards after the plugin was turned on failed.', error));
++		g331('replug-start');
++		replug
++			.run()
++			.then((r) => g331('replug-end', r))
++			.catch((error) => {
++				g331('replug-err', String(error));
++				console.error('Draw Steel Elements: redrawing the cards after the plugin was turned on failed.', error);
++			});
+ 	});
+ 	// SC-537: for twin callouts in Live Preview (no processor call there), the redraw is driven by the editor's own update (livePreviewReconcile.ts);
+ 	// SC-545: the same update draws a card whose widget CodeMirror had taken off the page at the toggle once it puts it back.
+@@ -122,6 +140,7 @@ export function registerFrameworkElements(
+ 				(source: string, el: HTMLElement, ctx: MarkdownPostProcessorContext) => {
+ 					// SC-340 §6.2: a rebuild caused by one of OUR writes adopts the live view.
+ 					const claimed = registry.claim(ctx.docId, ctx.sourcePath, source);
++					g331('proc', { alias, path: ctx.sourcePath, claimed: !!claimed, connected: el.isConnected });
+ 					if (claimed) {
+ 						// SC-481: where the writer's view was drawn, read before adoption re-points its host.
+ 						const vacated = claimed.host.remountTarget();
+@@ -149,7 +168,10 @@ export function registerFrameworkElements(
+ 					host.setMountedBody(source);
+ 					// SC-481: a claim that missed (adoption off, an edit form's Save, a twin) can leave the writer's view in the
+ 					// element Obsidian reused for the twin; redraw it from the twin's own block.
+-					return Promise.all([framework.pipeline.run(def, source, host), remounter.reconcile(ctx.sourcePath)]).then(() => undefined);
++					return Promise.all([framework.pipeline.run(def, source, host), remounter.reconcile(ctx.sourcePath)]).then(() => {
++						g331('proc-done', { alias, path: ctx.sourcePath, connected: el.isConnected, btn: !!el.querySelector('button[aria-label^="Increase"]') });
++						return undefined;
++					});
+ 				},
+ 			);
+ 		}
+diff --git a/visual-harness/gh331-diag.mjs b/visual-harness/gh331-diag.mjs
+new file mode 100644
+index 00000000..d5b25db2
+--- /dev/null
++++ b/visual-harness/gh331-diag.mjs
+@@ -0,0 +1,504 @@
++// gh331 PROBE BRANCH ONLY (never merged): a passive page-side timeline for G-S7a and a miss diagnosis for clickIncrease.
++//
++// Installed right after `document.body` exists. Everything here RECORDS; nothing waits, nothing requests frames
++// (except the optional frame probe, GH331_PROBE=1, which requests one animation frame every 250 ms through the
++// ORIGINAL requestAnimationFrame and records how long it took to fire).
++//
++// Times are epoch ms (performance.timeOrigin + performance.now()), comparable with the harness's Date.now().
++
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++
++function pageInstall(opts) {
++	const W = window;
++	const now = () => Math.round((performance.timeOrigin + performance.now()) * 10) / 10;
++	if (W.__g331) {
++		W.__g331.installs.push(now());
++		return 'present';
++	}
++	const G = (W.__g331 = { v: 1, opts, installedAt: now(), installs: [], ev: [], frames: [], probe: [], counts: {}, raf: { req: 0, fired: 0, cancel: 0, outstanding: new Map() }, state: null, hooked: {} });
++	const CAP = 40000;
++	const push = (k, d) => {
++		if (G.ev.length < CAP) G.ev.push([now(), k, d === undefined ? null : d]);
++		else G.counts.dropped = (G.counts.dropped ?? 0) + 1;
++	};
++	G.push = push;
++	const epoch = (ms) => Math.round((performance.timeOrigin + ms) * 10) / 10;
++
++	// -- animation frames: wrap the page's own requests (no extra requests)
++	const oRaf = W.requestAnimationFrame.bind(W);
++	const oCaf = W.cancelAnimationFrame.bind(W);
++	let lastTs = -1;
++	W.requestAnimationFrame = function (cb) {
++		const t = now();
++		G.raf.req++;
++		const id = oRaf((ts) => {
++			G.raf.outstanding.delete(id);
++			G.raf.fired++;
++			if (ts !== lastTs) {
++				lastTs = ts;
++				if (G.frames.length < 30000) G.frames.push(epoch(ts));
++			}
++			const lat = now() - t;
++			if (lat > 100) push('raf-late', { lat: Math.round(lat), req: t });
++			return cb(ts);
++		});
++		G.raf.outstanding.set(id, t);
++		return id;
++	};
++	W.cancelAnimationFrame = function (id) {
++		if (G.raf.outstanding.delete(id)) G.raf.cancel++;
++		return oCaf(id);
++	};
++	if (opts.probe) {
++		const tick = () => {
++			const t0 = now();
++			G.probePending = t0;
++			oRaf(() => {
++				G.probePending = null;
++				if (G.probe.length < 20000) G.probe.push([t0, Math.round(now() - t0)]);
++				setTimeout(tick, 250);
++			});
++		};
++		setTimeout(tick, 250);
++	}
++
++	// -- visibility, focus, size
++	document.addEventListener('visibilitychange', () => push('vis', document.visibilityState));
++	W.addEventListener('focus', () => push('focus'));
++	W.addEventListener('blur', () => push('blur'));
++	W.addEventListener('resize', () => push('resize', [W.innerWidth, W.innerHeight]));
++	push('init', { vis: document.visibilityState, focus: document.hasFocus(), w: W.innerWidth, h: W.innerHeight, ready: document.readyState, app: !!W.app });
++
++	// -- paint / long tasks / long animation frames (buffered: entries from before the install too)
++	const obs = (type, fn) => {
++		try {
++			new PerformanceObserver((l) => {
++				for (const e of l.getEntries()) fn(e);
++			}).observe({ type, buffered: true });
++		} catch (e) {
++			push('obs-miss', type);
++		}
++	};
++	obs('paint', (e) => push('paint', { name: e.name, at: epoch(e.startTime) }));
++	obs('longtask', (e) => push('longtask', { at: epoch(e.startTime), d: Math.round(e.duration) }));
++	obs('long-animation-frame', (e) => push('loaf', { at: epoch(e.startTime), d: Math.round(e.duration), block: Math.round(e.blockingDuration ?? 0), render: e.renderStart ? Math.round(e.renderStart - e.startTime) : null }));
++
++	// -- the most recent leaf's reading view: file | mode | counters connected | counters with an Increase button
++	const sample = () => {
++		const app = W.app;
++		if (!app?.workspace?.getMostRecentLeaf) return;
++		let s;
++		try {
++			const L = app.workspace.getMostRecentLeaf();
++			const v = L?.view;
++			const scope = v?.containerEl?.querySelector('.markdown-reading-view') ?? v?.containerEl;
++			let n = 0;
++			let b = 0;
++			if (scope) {
++				const roots = Array.from(scope.querySelectorAll('[data-dse-element="counter"]')).filter((r) => r.isConnected);
++				n = roots.length;
++				b = roots.filter((r) => r.querySelector('button[aria-label^="Increase"]')).length;
++			}
++			s = `${v?.file?.path ?? '-'}|${v?.getMode?.() ?? '-'}|${n}|${b}`;
++		} catch (e) {
++			s = 'err:' + String(e).slice(0, 60);
++		}
++		if (s !== G.state) {
++			G.state = s;
++			push('state', s);
++		}
++	};
++	G.sample = sample;
++	const countC = (n) => (n.matches?.('[data-dse-element="counter"]') ? 1 : 0) + (n.querySelectorAll ? n.querySelectorAll('[data-dse-element="counter"]').length : 0);
++	new MutationObserver((recs) => {
++		let cAdd = 0;
++		let cRem = 0;
++		let sAdd = 0;
++		let sRem = 0;
++		let modal = 0;
++		for (const r of recs) {
++			const sizer = r.target.nodeType === 1 && r.target.classList?.contains('markdown-preview-sizer');
++			for (const n of r.addedNodes) {
++				if (n.nodeType !== 1) continue;
++				cAdd += countC(n);
++				if (sizer) sAdd++;
++				if (n.classList.contains('modal-container')) modal++;
++			}
++			for (const n of r.removedNodes) {
++				if (n.nodeType !== 1) continue;
++				cRem += countC(n);
++				if (sizer) sRem++;
++				if (n.classList.contains('modal-container')) modal--;
++			}
++		}
++		if (cAdd || cRem) push('ctr', [cAdd, cRem]);
++		if (sAdd || sRem) push('sec', [sAdd, sRem]);
++		if (modal) push('modal', modal);
++		sample();
++	}).observe(document.body, { childList: true, subtree: true });
++
++	// -- app events (wrap trigger: transparent), once window.app exists
++	const argSum = (a) => {
++		for (const x of a) if (x && typeof x === 'object' && typeof x.path === 'string') return x.path;
++		return null;
++	};
++	const NOISY = new Set(['resolve', 'raw']);
++	const wrapTrig = (obj, tag) => {
++		const o = obj.trigger;
++		obj.trigger = function (name, ...a) {
++			if (NOISY.has(name)) G.counts[tag + ':' + name] = (G.counts[tag + ':' + name] ?? 0) + 1;
++			else push(tag + ':' + name, argSum(a));
++			return o.call(this, name, ...a);
++		};
++	};
++	const hookRenderer = () => {
++		if (G.hooked.renderer) return;
++		let leaf = null;
++		try {
++			leaf = W.app.workspace.getLeavesOfType('markdown').find((l) => l.view?.previewMode?.renderer);
++		} catch {
++			/* not yet */
++		}
++		if (!leaf) {
++			setTimeout(hookRenderer, 20);
++			return;
++		}
++		const P = Object.getPrototypeOf(leaf.view.previewMode.renderer);
++		G.hooked.renderer = now();
++		const who = (r) => {
++			try {
++				return r.owner?.file?.path ?? r.owner?.view?.file?.path ?? '?';
++			} catch {
++				return '?';
++			}
++		};
++		const wrap = (name, pre, post) => {
++			const o = P[name];
++			if (typeof o !== 'function') {
++				push('hook-miss', name);
++				return;
++			}
++			P[name] = function (...a) {
++				let x;
++				try {
++					x = pre ? pre(this, a) : undefined;
++				} catch (e) {
++					x = { err: String(e).slice(0, 80) };
++				}
++				const ret = o.apply(this, a);
++				try {
++					if (post) post(this, x, ret);
++				} catch (e) {
++					push('hook-err', name);
++				}
++				return ret;
++			};
++		};
++		wrap('set', (r, a) => push('r:set', { f: who(r), len: a[0]?.length ?? -1, same: a[0] === r.text }));
++		wrap('rerender', (r, a) => push('r:rerender', { f: who(r), full: !!a[0] }));
++		wrap(
++			'queueRender',
++			(r) => ({ had: !!r.cancelRender, parsing: !!r.parsing }),
++			(r, x) => push('r:queue', { f: who(r), ...x, pending: !!r.cancelRender, high: !!r.queuedHigh }),
++		);
++		wrap(
++			'onRender',
++			(r) => {
++				const el = r.previewEl;
++				return { laid: !!el.offsetParent && el.offsetWidth > 0, w: el.offsetWidth, dirty: r.lastText !== r.text };
++			},
++			(r, x) => push('r:render', { f: who(r), ...x, requeued: !!r.cancelRender, async: r.asyncSections?.length ?? -1, done: r.lastText === r.text && !r.cancelRender && !r.asyncSections?.length }),
++		);
++		push('renderer-hooked', who(leaf.view.previewMode.renderer));
++	};
++	const hookApp = () => {
++		const app = W.app;
++		if (!app?.workspace || !app.vault || !app.metadataCache) {
++			setTimeout(hookApp, 10);
++			return;
++		}
++		if (G.hooked.app) return;
++		G.hooked.app = now();
++		wrapTrig(app.workspace, 'ws');
++		wrapTrig(app.vault, 'vault');
++		wrapTrig(app.metadataCache, 'mc');
++		try {
++			app.workspace.onLayoutReady(() => push('layoutReady'));
++		} catch {
++			/* old api */
++		}
++		push('app-hooked', { layoutReady: !!app.workspace.layoutReady, plugin: !!app.plugins?.plugins?.['draw-steel-elements'] });
++		hookRenderer();
++	};
++	hookApp();
++
++	G.drain = () => {
++		const q = W.__g331q;
++		if (q && q.length) for (const [t, k, d] of q.splice(0)) G.ev.push([Math.round(t * 10) / 10, 'p:' + k, d ?? null]);
++		G.ev.sort((a, b) => a[0] - b[0]);
++	};
++	G.dump = () => {
++		G.drain();
++		const t = now();
++		return JSON.stringify({
++			v: G.v,
++			opts: G.opts,
++			installedAt: G.installedAt,
++			installs: G.installs,
++			hooked: G.hooked,
++			counts: G.counts,
++			raf: { req: G.raf.req, fired: G.raf.fired, cancel: G.raf.cancel, outstandingAges: [...G.raf.outstanding.values()].map((x) => Math.round(t - x)) },
++			frames: G.frames,
++			probe: G.probe,
++			probePendingAge: G.probePending ? Math.round(t - G.probePending) : null,
++			ev: G.ev,
++			dumpedAt: t,
++		});
++	};
++	// the page state at a missed click (the brief's list, plus the reading view renderer's own queue state)
++	G.missState = (leafFn, index) => {
++		G.drain();
++		const t = now();
++		const out = { at: t };
++		try {
++			const L = leafFn();
++			const v = L?.view;
++			out.leafFile = v?.file?.path ?? null;
++			out.mode = v?.getMode?.() ?? null;
++			out.leafIsActive = L === W.app.workspace.activeLeaf;
++			out.leaves = W.app.workspace.getLeavesOfType('markdown').map((l) => `${l.view?.file?.path ?? '-'}:${l.view?.getMode?.() ?? '-'}${l === L ? '*' : ''}`);
++			const scope = v?.containerEl?.querySelector('.markdown-reading-view') ?? v?.containerEl;
++			const all = Array.from(document.querySelectorAll('[data-dse-element="counter"]'));
++			const inScope = scope ? Array.from(scope.querySelectorAll('[data-dse-element="counter"]')) : [];
++			out.docCounters = all.length;
++			out.docConnected = all.filter((r) => r.isConnected).length;
++			out.inScope = inScope.length;
++			out.inScopeConnected = inScope.filter((r) => r.isConnected).length;
++			out.withBtn = inScope.filter((r) => r.isConnected && r.querySelector('button[aria-label^="Increase"]')).length;
++			out.fences = scope ? scope.querySelectorAll('[class*="block-language-"]').length : -1;
++			out.text = scope ? scope.innerText.replace(/\s+/g, ' ').slice(0, 200) : null;
++			const r = v?.previewMode?.renderer;
++			if (r) {
++				const el = r.previewEl;
++				out.renderer = { pending: !!r.cancelRender, high: !!r.queuedHigh, parsing: !!r.parsing, textCurrent: r.lastText === r.text, textHasShift: typeof r.text === 'string' && r.text.includes('shift 1'), lastTextHasShift: typeof r.lastText === 'string' && r.lastText.includes('shift 1'), asyncSections: r.asyncSections?.length ?? -1, sections: r.sections?.length ?? -1, unrendered: (r.sections ?? []).filter((s) => !s.rendered).length, laid: !!el.offsetParent && el.offsetWidth > 0, w: el.offsetWidth, h: el.offsetHeight, clientH: el.clientHeight, scrollTop: el.scrollTop };
++			}
++		} catch (e) {
++			out.err = String(e).slice(0, 200);
++		}
++		out.vis = document.visibilityState;
++		out.focus = document.hasFocus();
++		out.activeEl = document.activeElement ? `${document.activeElement.tagName}.${String(document.activeElement.className).slice(0, 40)}` : null;
++		out.modals = document.querySelectorAll('.modal-container').length;
++		out.win = [W.innerWidth, W.innerHeight];
++		out.framesLast1s = G.frames.filter((f) => f > t - 1000).length;
++		out.lastFrameAge = G.frames.length ? Math.round(t - G.frames[G.frames.length - 1]) : null;
++		out.rafOutstandingAges = [...G.raf.outstanding.values()].map((x) => Math.round(t - x));
++		out.probePendingAge = G.probePending ? Math.round(t - G.probePending) : null;
++		out.probeLast = G.probe.slice(-5);
++		out.index = index;
++		return out;
++	};
++	return 'installed';
++}
++
++/**
++ * Harness-side /proc sampler (reads only): every 100 ms for the first `ms` after spawn, the state and CPU time of every
++ * descendant of our Obsidian (by --type) and of our Xvfb, plus the machine's cpu/iowait counters. Shows which process
++ * was starting, running, or waiting on disk while the page produced no frames.
++ */
++export function g331Sampler(rootPid, xvfbPid, spawnAt, ms = 15000) {
++	const data = { spawnAt, samples: [], procs: {}, stat: [] };
++	const hz = 100; // USER_HZ
++	const readStat = (p) => {
++		const st = fs.readFileSync(`/proc/${p}/stat`, 'utf8');
++		const f = st.slice(st.lastIndexOf(')') + 2).split(' ');
++		return { state: f[0], ppid: Number(f[1]), cpu: Number(f[11]) + Number(f[12]), start: Number(f[19]) };
++	};
++	const tick = () => {
++		const now = Date.now();
++		const all = new Map();
++		for (const d of fs.readdirSync('/proc')) {
++			if (!/^\d+$/.test(d)) continue;
++			try {
++				all.set(Number(d), readStat(d));
++			} catch {
++				/* gone */
++			}
++		}
++		const want = new Set([rootPid]);
++		let grew = true;
++		while (grew) {
++			grew = false;
++			for (const [p, s] of all) if (want.has(s.ppid) && !want.has(p)) (want.add(p), (grew = true));
++		}
++		if (xvfbPid) want.add(xvfbPid);
++		const row = [now - spawnAt];
++		for (const p of want) {
++			const s = all.get(p);
++			if (!s) continue;
++			if (!data.procs[p]) {
++				let type = p === rootPid ? 'browser' : p === xvfbPid ? 'xvfb' : '?';
++				try {
++					const cmd = fs.readFileSync(`/proc/${p}/cmdline`, 'utf8');
++					const m = /--type=([a-z-]+)/.exec(cmd);
++					if (m) type = m[1] + (/--utility-sub-type=([\w.]+)/.exec(cmd)?.[1] ? ':' + /--utility-sub-type=([\w.]+)/.exec(cmd)[1] : '');
++				} catch {
++					/* gone */
++				}
++				// start, in ms after OUR browser process started (10 ms ticks; the browser starts within a few ms of spawn)
++				data.procs[p] = { type, startMs: all.get(rootPid) ? Math.round(((s.start - all.get(rootPid).start) * 1000) / hz) : null, seenMs: now - spawnAt };
++			}
++			row.push([p, s.state, Math.round((s.cpu * 1000) / hz)]);
++		}
++		data.samples.push(row);
++		try {
++			const c = fs.readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number);
++			data.stat.push([now - spawnAt, c[0] + c[1], c[2], c[3], c[4]]); // user+nice, system, idle, iowait (ticks)
++		} catch {
++			/* none */
++		}
++		if (now - spawnAt < ms) timer = setTimeout(tick, 100);
++	};
++	let timer = setTimeout(tick, 0);
++	return {
++		data,
++		stop() {
++			clearTimeout(timer);
++			for (const p of Object.keys(data.procs)) {
++				try {
++					const io = fs.readFileSync(`/proc/${p}/io`, 'utf8');
++					data.procs[p].readBytes = Number(/read_bytes: (\d+)/.exec(io)?.[1] ?? -1);
++				} catch {
++					/* gone */
++				}
++			}
++			return data;
++		},
++	};
++}
++
++/** The page-side install expression. `probe`: also run the 250 ms frame probe. */
++export const g331Install = (opts) => `(${pageInstall.toString()})(${JSON.stringify(opts)})`;
++
++export const g331Env = () => ({
++	launch: process.env.GH331_LAUNCH ?? '0',
++	cell: process.env.GH331_CELL ?? 'local',
++	out: process.env.GH331_OUT ?? null,
++	probe: process.env.GH331_PROBE === '1',
++});
++
++/** The miss path: dump the state, poll (no screenshot, no frame-forcing CDP call) up to 10 s, then screenshot + query once more. */
++export async function g331Miss(t, index, leafExpr, queryExpr) {
++	const E = g331Env();
++	const T0 = Date.now();
++	const state = await t.ev(`window.__g331 ? window.__g331.missState(() => ${leafExpr}, ${index}) : null`).catch((e) => ({ evErr: String(e) }));
++	let appeared = -1;
++	let polls = 0;
++	while (Date.now() - T0 < 10000) {
++		polls++;
++		if (await t.ev(queryExpr).catch(() => false)) {
++			appeared = Date.now() - T0;
++			break;
++		}
++		await t.sleep(25);
++	}
++	let afterShot = null;
++	let stateAfter = null;
++	if (appeared < 0) {
++		stateAfter = await t.ev(`window.__g331 ? window.__g331.missState(() => ${leafExpr}, ${index}) : null`).catch((e) => ({ evErr: String(e) }));
++		const r = await t.cdp.call('Page.captureScreenshot', { format: 'png' }).catch(() => null);
++		if (r && E.out) fs.writeFileSync(path.join(E.out, `miss-shot-${E.cell}-${E.launch}.png`), Buffer.from(r.data, 'base64'));
++		const S = Date.now();
++		let found = false;
++		while (Date.now() - S < 2000) {
++			if (await t.ev(queryExpr).catch(() => false)) {
++				found = true;
++				break;
++			}
++			await t.sleep(25);
++		}
++		afterShot = { found, ms: Date.now() - S };
++	}
++	const rec = { cell: E.cell, launch: E.launch, index, missAt: T0, appearedMs: appeared, polls, afterShot, state, stateAfter };
++	t.g331 = t.g331 ?? {};
++	t.g331.miss = rec;
++	console.log(`GH331-MISS ${JSON.stringify(rec)}`);
++	return rec;
++}
++
++/** After a scenario: fetch the page timeline, write it, print one greppable summary line. */
++export async function g331After(t, scenarioId, result) {
++	const E = g331Env();
++	let dump = null;
++	try {
++		dump = JSON.parse(await t.ev('window.__g331 ? window.__g331.dump() : "null"'));
++	} catch (e) {
++		dump = { dumpErr: String(e) };
++	}
++	// after the scenario only (a WebGL context may start GPU work): which renderer the page composites with
++	const gl = await t
++		.ev(`(() => { try { const c = document.createElement('canvas'); const g = c.getContext('webgl'); if (!g) return 'no-webgl'; const x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); } catch (e) { return 'err ' + e; } })()`)
++		.catch((e) => `ev-err ${e.message}`);
++	const host = { load: os.loadavg(), cpus: os.cpus().length, gl, procs: t.g331Sampler ? t.g331Sampler.stop() : null };
++	const rec = { cell: E.cell, launch: E.launch, probe: E.probe, scenario: scenarioId, result, host, harness: t.g331 ?? {}, page: dump };
++	if (E.out) {
++		fs.mkdirSync(E.out, { recursive: true });
++		fs.writeFileSync(path.join(E.out, `timeline-${E.cell}-${E.launch}.json`), JSON.stringify(rec));
++	}
++	console.log(`GH331-DIAG ${JSON.stringify(summarize(rec))}`);
++}
++
++/** The per-launch summary (also recomputed offline from the timeline file). */
++export function summarize(rec) {
++	const H = rec.harness ?? {};
++	const ev = rec.page?.ev ?? [];
++	const st = H.start ?? {};
++	const lp = H.laps ?? {};
++	const base = st.spawn ?? 0;
++	const rel = (x) => (typeof x === 'number' ? Math.round(x - base) : null);
++	const editStart = lp.editStart;
++	const click = ev.find((e) => e[1] === 'click-query');
++	const clickAt = click?.[0] ?? lp.sleepEnd;
++	const win = (a, b) => ev.filter((e) => e[0] >= a && e[0] <= b);
++	const W = editStart ? win(editStart, clickAt + 200) : [];
++	const editMod = W.find((e) => e[1] === 'vault:modify' && e[2] === 'Lifecycle/twins.md');
++	const ref = editMod?.[0] ?? editStart;
++	const after = (k, f) => W.find((e) => e[0] >= ref && e[1] === k && (!f || f(e[2])));
++	const done = after('r:render', (d) => d.f === 'Lifecycle/twins.md' && d.done);
++	const states = W.filter((e) => e[1] === 'state').map((e) => `${Math.round(e[0] - ref)}:${String(e[2]).split('|').slice(2).join('/')}`);
++	const frames = (rec.page?.frames ?? []).filter((f) => f >= ref && f <= clickAt).length;
++	const lateRaf = W.filter((e) => e[1] === 'raf-late').map((e) => e[2].lat);
++	const lt = W.filter((e) => e[1] === 'longtask').reduce((s, e) => s + e[2].d, 0);
++	const paint = ev.find((e) => e[1] === 'paint' && e[2]?.name === 'first-paint');
++	const replugS = ev.find((e) => e[1] === 'p:replug-start');
++	const replugE = ev.find((e) => e[1] === 'p:replug-end');
++	const resolved = ev.find((e) => e[1] === 'mc:resolved');
++	const hidden = ev.filter((e) => e[1] === 'vis').map((e) => `${rel(e[0])}:${e[2]}`);
++	const procs = W.filter((e) => e[1] === 'p:proc').length;
++	const lastState = ev.filter((e) => e[1] === 'state' && e[0] <= clickAt).at(-1);
++	const probeMax = (rec.page?.probe ?? []).filter((p) => p[0] >= ref && p[0] <= clickAt).reduce((m, p) => Math.max(m, p[1]), 0);
++	return {
++		cell: rec.cell,
++		launch: rec.launch,
++		probe: rec.probe,
++		result: rec.result,
++		host: rec.host ?? null,
++		stateAtClick: lastState ? lastState[2] : null,
++		start: { target: rel(st.target), body: rel(st.body), layoutReady: rel(st.layoutReady), plugin: rel(st.plugin), start: rel(st.start), enabledByHarness: st.enabledByHarness ?? null, reinstall: st.reinstall ?? null },
++		laps: lp.t0 ? { open: lp.open - lp.t0, reset: lp.reset - lp.t0, edit: lp.edit - lp.t0, sleepEnd: lp.sleepEnd - lp.t0, click: click ? Math.round(click[0] - lp.t0) : null } : null,
++		clickFound: click?.[2]?.found ?? null,
++		clickRenderer: click?.[2]?.r ?? null,
++		editModToRenderDone: done ? Math.round(done[0] - ref) : null,
++		editModToClick: click ? Math.round(click[0] - ref) : null,
++		states,
++		frames,
++		lateRaf,
++		probeMax,
++		longtaskMs: lt,
++		procs,
++		page: { firstPaint: paint ? rel(paint[2].at) : null, replugStart: rel(replugS?.[0]), replugEnd: rel(replugE?.[0]), replug: replugE?.[2] ?? null, resolved: rel(resolved?.[0]), vis: hidden },
++		miss: H.miss ? { appearedMs: H.miss.appearedMs, afterShot: H.miss.afterShot } : null,
++	};
++}
+diff --git a/visual-harness/obsidian-lifecycle.mjs b/visual-harness/obsidian-lifecycle.mjs
+index 4fbcabcf..0694281b 100644
+--- a/visual-harness/obsidian-lifecycle.mjs
++++ b/visual-harness/obsidian-lifecycle.mjs
+@@ -266,6 +266,7 @@ import { CdpOwnershipError, clearStaleReport, portInUse, proveCdpOwned, servesBr
+ import { displayRange, startOwnedXvfb, XvfbSpawnError } from '../scripts/xvfb-owned.mjs';
+ import { checkParts, formatPartTable, LIFECYCLE_PARTS, parseLifecycleArgs } from './lifecycle-parts.mjs';
+ import { LIFECYCLE_OBSIDIAN } from './obsidian-lifecycle.pin.mjs';
++import { g331After, g331Env, g331Install, g331Miss, g331Sampler } from './gh331-diag.mjs'; // gh331 PROBE ONLY
+ 
+ const dir = path.dirname(fileURLToPath(import.meta.url));
+ const repo = path.dirname(dir);
+@@ -293,6 +294,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+ // process.exit() directly, which would skip that finally and orphan whatever was running.
+ let liveXvfb = null;
+ let liveObsidian = null;
++let g331Spawn = 0; // gh331 PROBE
+ class EnvFailure extends Error {}
+ const envFail = (msg) => {
+ 	console.log(`OBSIDIAN-LIFECYCLE environment: ${msg}`);
+@@ -1107,7 +1109,9 @@ function makeHarness(cdp) {
+ 		readingScope: (leafExpr) => `((${leafExpr}).view.containerEl.querySelector('.markdown-reading-view') ?? (${leafExpr}).view.containerEl)`,
+ 		/** Click `Increase …` on the index-th counter root of the given leaf's reading view. */
+ 		async clickIncrease(index, leafExpr = 'app.workspace.getMostRecentLeaf()') {
+-			const ok = await t.ev(`(() => { const roots = Array.from(${t.readingScope(leafExpr)}.querySelectorAll('[data-dse-element="counter"]')).filter((r) => r.isConnected); const b = roots[${index}]?.querySelector('button[aria-label^="Increase"]'); if (!b) return false; b.click(); return true; })()`);
++			// gh331 PROBE: the same single eval; it also records (page-side, in the same expression) when the query ran and the renderer's queue state.
++			const ok = await t.ev(`(() => { const roots = Array.from(${t.readingScope(leafExpr)}.querySelectorAll('[data-dse-element="counter"]')).filter((r) => r.isConnected); const b = roots[${index}]?.querySelector('button[aria-label^="Increase"]'); try { const rr = (${leafExpr})?.view?.previewMode?.renderer; window.__g331?.push('click-query', { index: ${index}, found: !!b, roots: roots.length, r: rr ? { pending: !!rr.cancelRender, cur: rr.lastText === rr.text, async: rr.asyncSections?.length ?? -1 } : null }); } catch (e) {} if (!b) return false; b.click(); return true; })()`);
++			if (!ok) await g331Miss(t, index, leafExpr, `(() => { const roots = Array.from(${t.readingScope(leafExpr)}.querySelectorAll('[data-dse-element="counter"]')).filter((r) => r.isConnected); return !!roots[${index}]?.querySelector('button[aria-label^="Increase"]'); })()`);
+ 			t.expect(ok, `no Increase button on counter #${index}`);
+ 		},
+ 		// SC-340 (Task 8) helpers: the ViewRegistry itself, and tag/sameRoot for proving a
+@@ -2645,10 +2649,15 @@ const SCENARIOS = [
+ 		id: 'G-S7a',
+ 		async run(t) {
+ 			const rel = 'Lifecycle/twins.md';
++			const lp = ((t.g331 = t.g331 ?? {}).laps = { t0: Date.now() }); // gh331 PROBE: harness-side laps (no evals)
+ 			await t.open(rel);
++			lp.open = Date.now();
+ 			await t.reset(rel);
++			lp.reset = lp.editStart = Date.now();
+ 			await t.edit(rel, `c.replace('TOP', 'TOP\\n\\nshift 1\\n\\nshift 2')`);
++			lp.edit = Date.now();
+ 			await t.sleep(1200);
++			lp.sleepEnd = Date.now();
+ 			const m = await t.mark();
+ 			await t.clickIncrease(1);
+ 			await t.sleep(1500);
+@@ -9607,11 +9616,15 @@ async function main() {
+ 
+ 		const x = await startXvfb();
+ 		clearStaleReport(udd); // fresh scratch dir: a no-op, but the proof below must only ever read a file our child wrote
++		g331Spawn = Date.now(); // gh331 PROBE
++		const g331E = g331Env(); // gh331 PROBE: Obsidian's own stdout/stderr into a file (GPU process / compositor messages)
++		const g331Fd = g331E.out ? (fs.mkdirSync(g331E.out, { recursive: true }), fs.openSync(path.join(g331E.out, `obsidian-stdio-${g331E.cell}-${g331E.launch}.log`), 'w')) : 'ignore';
+ 		const child = spawn(ob.bin, [`--user-data-dir=${udd}`, `--remote-debugging-port=${REQUESTED_PORT}`, '--window-size=1440,1100', ...(ob.noSandbox ? ['--no-sandbox'] : [])], {
+ 			env: { ...process.env, ...ob.env, DISPLAY: x.display },
+-			stdio: 'ignore',
++			stdio: ['ignore', g331Fd, g331Fd],
+ 		});
+ 		liveObsidian = child; // tracked now, not only if start-up completes (Important-2)
++		const g331Samp = g331Sampler(child.pid, x.child?.pid, g331Spawn); // gh331 PROBE: /proc reads only
+ 		let alive = true;
+ 		child.once('exit', () => (alive = false));
+ 
+@@ -9641,20 +9654,29 @@ async function main() {
+ 		if (!(await servesBrowser(PORT, BROWSER_ID))) envFail(`port ${PORT}: the CDP server there is no longer our Obsidian's browser — another instance owns it`);
+ 		const cdp = await Cdp.connect(target.webSocketDebuggerUrl);
+ 		const t = makeHarness(cdp);
++		t.g331Sampler = g331Samp; // gh331 PROBE
++		const g331s = ((t.g331 = {}).start = { spawn: g331Spawn, target: Date.now() }); // gh331 PROBE
+ 		// Installed as early as CDP allows (document.body exists once the page shell has
+ 		// loaded, well before layoutReady) so the observer is live for the dialog's very
+ 		// first possible appearance, with no polling gap — see AUTO_DISMISS_TRUST_DIALOG.
+ 		await t.waitFor('!!document.body', 'document.body', 20000);
++		g331s.body = Date.now();
++		g331s.install = await t.ev(g331Install({ probe: g331Env().probe })).catch((e) => `err ${e.message}`); // gh331 PROBE: the page-side timeline
+ 		await t.ev(AUTO_DISMISS_TRUST_DIALOG);
+ 		await t.waitFor('window.app?.workspace?.layoutReady === true', 'layoutReady', 45000);
++		g331s.layoutReady = Date.now();
+ 		// SC-531: install again now that the app is up -- a no-op while the observer is still
+ 		// there, a re-install if the page's context was replaced since the first eval (the
+ 		// window flag, and the observer with it, would have gone with the old context).
+ 		await t.ev(AUTO_DISMISS_TRUST_DIALOG);
++		g331s.reinstall = await t.ev(g331Install({ probe: g331Env().probe })).catch((e) => `err ${e.message}`); // gh331 PROBE: 'present' unless the context was replaced
++		g331s.enabledByHarness = false;
+ 		if (!(await t.ev("!!app.plugins?.plugins?.['draw-steel-elements']"))) {
++			g331s.enabledByHarness = true;
+ 			await t.ev(`(async () => { await app.plugins.setEnable(true); await app.plugins.enablePluginAndSave('draw-steel-elements'); })()`);
+ 		}
+ 		await t.waitFor("!!app.plugins.plugins['draw-steel-elements']", 'plugin loaded', 20000);
++		g331s.plugin = Date.now();
+ 		await sleep(800);
+ 		await t.ev(PAGE_HELPERS);
+ 		const version = await t.ev('require("electron").ipcRenderer.sendSync("version")');
+@@ -9662,12 +9684,15 @@ async function main() {
+ 		// SC-719 r3 INFO-4: the asar is chosen by its file NAME; a pin that names a file holding another version must not run (before any scenario)
+ 		if (ob.expectVersion !== undefined && version !== ob.expectVersion) envFail(`${ob.expectedBy} launched Obsidian ${version}: the pinned file does not hold the version it is named for`);
+ 		console.log(`OBSIDIAN-LIFECYCLE start: obsidian ${version} [${ob.label}], display ${x.display}, port ${PORT}, ${selected.length} scenario(s)`);
++		t.g331.start.start = Date.now(); // gh331 PROBE
+ 		for (const s of selected) {
+ 			try {
+ 				const summary = await s.run(t);
+ 				ok++;
+ 				console.log(`OBSIDIAN-LIFECYCLE ${s.id} ok (${summary})`);
++				if (s.id === 'G-S7a') await g331After(t, s.id, 'ok'); // gh331 PROBE
+ 			} catch (e) {
++				if (s.id === 'G-S7a' && !shuttingDownOnSignal) await g331After(t, s.id, `FAIL: ${e instanceof Error ? e.message : String(e)}`); // gh331 PROBE (before the FAIL screenshot)
+ 				// SC-343 fix round 2 (Minor-6): a SIGINT/SIGTERM kills Obsidian, which closes
+ 				// the CDP socket and fails whatever scenario is mid-run — that's the signal
+ 				// doing its job, not a real scenario FAIL. Stop counting/logging and let the
