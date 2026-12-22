@@ -81,6 +81,8 @@ go under an *Internal* sub-heading.
   ("**Reality Flense (1 Eidos)**"), action type in the table — so each card reads like the
   book: **1 Eidos** beside the name and a **Champion Action** chip under it.
 
+  *Internal:* DSE plugin: the real-Obsidian lifecycle gate runs in Plugin CI again, on every pull request and every push to `develop` and `main` (the `lifecycle-part` jobs and the `lifecycle` check, draw-steel-elements #333).
+
 ## 2026-12-22 — DSE plugin 7.0.4 released (draw-steel-elements 16d204f3)
 
 - **DSE plugin 7.0.4: fourteen bug fixes, most from community contributors (draw-steel-elements #314, #315, #316, #318, #319, #320, #321, #322, #327, #328, #335, #336, #338, thanks LegendaryGatz and hunkyukang).** Compendium sync moves the old folder to the trash only after the new release has downloaded, syncs again when every old-layout file is blocked, and its migration window no longer promises link updates when Obsidian's setting is off. Stamina bars, projects and montages keep keys and hand-typed actions they cannot read instead of deleting them on save; a counter's number box no longer rewrites a number you did not change; an all-indented hero block saves without breaking. In the initiative tracker a builder-made minion squad gets its With Captain bonus, a captain can name a statblock-only squad, the Edit form's preview matches the live card, and the minion pool window's Apply row wraps. The Recoveries popover setting reaches open blocks, and a block sent to the sidebar reads `style:` as before.

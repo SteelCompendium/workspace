@@ -77,16 +77,15 @@ the two-commit rule: commit inside the submodule, then commit the superproject p
   with `coverage: Y/Y pairs`. Briefs must point at it *and* state the numbers current at
   dispatch — read them out of the skill at dispatch time; they move (baseline line counts,
   declared-deferral set).
-- **Plugin CI runs `test`, `e2e` and `shots-freeze` (GitHub #323, 2026-12-19/20)**: tsc, lint, `lint:review`,
-  jest, build, parity and the `--check-parts` drift guard in `test`; the full e2e in `e2e`; shots and the freeze
-  check in `shots-freeze`. **Lifecycle is NOT a CI job yet** (Scott, option B, 2026-12-20; issue #333 adds the jobs
-  back): `lifecycle` was red in 6 of 28 GitHub runs on four flaky scenarios (#331, #254, #237, #332). It stays a
-  required LOCAL gate for landing any `draw-steel-elements` change (the rule above is unchanged). The check names
-  to make required on `develop` and `main` are **`test` and `shots-freeze`** now, `e2e` at Scott's call, and the
-  aggregate `lifecycle` (never the `lifecycle-part (N)` cells) once #333 lands. Setting them is a repository
-  setting and Scott's step; #323 did not do it. Job details, caches, minutes and the stability tally: `dse-verify`,
-  "CI: shots and freeze are in; lifecycle is NOT a CI job yet". A green CI run is a second, independent run of the
-  gates, not a replacement for running them before landing.
+- **Plugin CI runs `test`, `e2e`, `shots-freeze` and `lifecycle` (GitHub #323, #333)** on every PR and every push
+  to `develop` and `main`, with no retries: tsc, lint, `lint:review`, jest, build, parity and the `--check-parts`
+  drift guard in `test`; the full e2e in `e2e`; shots and the freeze check in `shots-freeze`; the lifecycle gate as
+  `lifecycle-part` 1 to 7 plus the aggregate `lifecycle`. Lifecycle stays a required LOCAL gate for landing any
+  `draw-steel-elements` change (the rule above is unchanged). One lifecycle flake is open: `G-S11` (#347), about
+  1 run in 40. The check names to make required on `develop` and `main` are **`test` and `shots-freeze`**, and
+  **`lifecycle`** (the aggregate, never the `lifecycle-part (N)` cells) once #347 is fixed; `e2e` at Scott's call. Setting them is a repository setting and Scott's step; neither #323 nor #333 did it. Job details,
+  caches, minutes and the flake history: `dse-verify`, "CI: Plugin CI runs four gates". A green CI run is a second,
+  independent run of the gates, not a replacement for running them before landing.
 - **Everything else** gates through the sub-repo's own `CLAUDE.md` / `just` recipes. The dev
   environment is devbox everywhere — see footgun §8.1 before running anything.
 

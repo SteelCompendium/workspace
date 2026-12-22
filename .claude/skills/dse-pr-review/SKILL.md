@@ -66,7 +66,7 @@ gh pr merge <n> -R SteelCompendium/draw-steel-elements --squash \
 A first-time contributor's run may be waiting for approval, not failing. For a real red,
 read the failing job's log before blaming the PR: compare the failing test id with the open
 flake issues (there is no label; search the issues for the scenario or test id, e.g.
-`G-S61` or `SET-X03`). A known flake is re-run, and the run is added to that issue's count. An e2e or lifecycle red in a test the PR's area touches is the PR's until shown
+`G-S11` or `SET-X03`). A known flake is re-run, and the run is added to that issue's count. An e2e or lifecycle red in a test the PR's area touches is the PR's until shown
 otherwise.
 
 ## After a batch
