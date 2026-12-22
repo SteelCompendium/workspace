@@ -1,0 +1,98 @@
+cells: 280 completed, 279 green, 1 red, 0 not completed
+
+PER PART (minutes are min/median/max)
+part  done green  red no done:  job min         scenario step min 
+1       40    40    0        0  3.8/4.2/4.5     3.0/3.0/3.2       
+2       40    39    1        0  5.8/6.3/6.5     5.0/5.1/5.4       
+3       40    40    0        0  7.1/7.5/7.9     6.2/6.3/6.7       
+4       40    40    0        0  5.7/6.1/6.6     4.8/4.9/5.1       
+5       40    40    0        0  7.0/7.5/7.8     6.2/6.3/6.5       
+6       40    40    0        0  5.6/6.1/6.3     4.8/4.9/5.0       
+7       40    40    0        0  4.1/4.6/4.9     3.3/3.4/3.6       
+
+PER SCENARIO (64 seen)
+part scenario   runs   ok FAIL
+1    G-S1         40   40    0
+1    G-S2         40   40    0
+1    G-S28        40   40    0
+1    G-S3         40   40    0
+1    G-S4         40   40    0
+1    G-S5         40   40    0
+1    G-S5n        40   40    0
+1    G-S6a        40   40    0
+1    G-S6b        40   40    0
+1    G-S6c        40   40    0
+1    G-S6d        40   40    0
+1    G-S6e        40   40    0
+1    G-S6f        40   40    0
+1    G-S6g        40   40    0
+1    G-S6h        40   40    0
+1    G-S6i        40   40    0
+1    G-S6u        40   40    0
+1    G-S7a        40   40    0
+1    G-S7b        40   40    0
+1    G-S8         40   40    0
+1    G-S9a        40   40    0
+2    G-S10        40   40    0
+2    G-S11        40   39    1
+2    G-S12        40   39    1
+2    G-S13        40   40    0
+2    G-S14        40   40    0
+2    G-S15        40   40    0
+2    G-S18        40   40    0
+2    G-S32        40   40    0
+2    G-S33        40   39    1
+2    G-S36        40   40    0
+2    G-S40        40   39    1
+2    G-S9b        40   40    0
+2    G-S9c        40   40    0
+2    G-S9d        40   40    0
+2    G-S9e        40   40    0
+2    G-S9f        40   40    0
+3    G-S42        40   40    0
+3    G-S44        40   40    0
+3    G-S45        40   40    0
+3    G-S50        40   40    0
+3    G-S52        40   40    0
+3    G-S53        40   40    0
+3    G-S54        40   40    0
+3    G-S63        40   40    0
+3    G-S64        40   40    0
+4    G-S56        40   40    0
+4    G-S57        40   40    0
+4    G-S61        40   40    0
+4    G-S62        40   40    0
+5    G-S49        40   40    0
+5    G-S59        40   40    0
+5    G-S73        40   40    0
+5    G-S77        40   40    0
+5    G-S83        40   40    0
+5    G-S87        40   40    0
+5    G-S91        40   40    0
+6    G-S92        40   40    0
+6    G-S96        40   40    0
+6    G-S97        40   40    0
+6    G-S99        40   40    0
+7    G-S108       40   40    0
+7    G-S112       40   40    0
+7    G-S115       40   40    0
+
+FAIL LINES
+  G-S11 p2-c7 run 51180180602 job 158072357771: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+    at <anonymous>:1:48 [shot /home/runner/work/_temp/lifecycle/dse-obsidian-lifecycle-6t7A2R/shots/G-S11-FAIL.png]
+  G-S12 p2-c7 run 51180180602 job 158072357771: Lifecycle/straycr-twins.md: timed out waiting for the sidebar write; disk is "# stray\n\nA\rB\n\n```ds-counter\nname: One\ncurrent_value: 10\nmax_value: 20\nmin_value: 0\n```\n\nMID\rDLE\n\n```ds-counter\nname: Two\ncurrent_value: 10\nmax_value: 20\nmin_value: 0\n_dse_anchor: d5b05a\n```\n\nEND\n" [shot /home/runner/work/_temp/lifecycle/dse-obsidian-lifecycle-6t7A2R/shots/G-S12-FAIL.png]
+  G-S33 p2-c7 run 51180180602 job 158072357771: the panel holds ["d5b05a","d5b05a","d5b05a"] but disk has anchor "d5b05a" [shot /home/runner/work/_temp/lifecycle/dse-obsidian-lifecycle-6t7A2R/shots/G-S33-FAIL.png]
+  G-S40 p2-c7 run 51180180602 job 158072357771: timed out waiting for sidebar: the panel caught up with the anchor stamp [shot /home/runner/work/_temp/lifecycle/dse-obsidian-lifecycle-6t7A2R/shots/G-S40-FAIL.png]
+
+RED CELLS
+  p2-c7 run 51180180602 job 158072357771: failure; nproc=4 kernel=7.0.0-1020-azure cpu="INTEL(R) XEON(R) PLATINUM 8573C" loadavg="0.77 0.25 0.09" cache-hit=yes
+
+HOSTS (cpu, cache hit): AMD EPYC 7763 64-Core Processor, no: 4; AMD EPYC 7763 64-Core Processor, yes: 38; AMD EPYC 9V45 96-Core Processor, no: 5; AMD EPYC 9V45 96-Core Processor, yes: 43; AMD EPYC 9V74 80-Core Processor, no: 4; AMD EPYC 9V74 80-Core Processor, yes: 56; INTEL(R) XEON(R) PLATINUM 8573C, no: 3; INTEL(R) XEON(R) PLATINUM 8573C, yes: 26; Intel(R) Xeon(R) 6973P-C, no: 2; Intel(R) Xeon(R) 6973P-C, yes: 11; Intel(R) Xeon(R) 6975P-C, no: 8; Intel(R) Xeon(R) 6975P-C, yes: 70; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, no: 2; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, yes: 8
+
+EXIT-2 ENVIRONMENT ERRORS: 0
+
+CELLS WITH A MISSING LOG: 0
+
+JOB / LOG DISAGREEMENTS: 0
+
+UNMATCHED: 0
