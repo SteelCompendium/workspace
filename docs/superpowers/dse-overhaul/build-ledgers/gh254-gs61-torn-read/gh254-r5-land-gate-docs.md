@@ -71,6 +71,6 @@ None outside the task's own files and subject (the two extra `.repo-docs` places
 ## Follow-ups (left alone)
 
 - `.github/workflows/plugin-ci.yml` comment still lists G-S115 and G-S83 among the four flaky scenarios with no "fixed" note; only the #254 part was mine.
-- `gh254-r4-nth.mjs` is a 780 KB copy of the harness. It was asked for; drop it at landing if not wanted.
+- (owner: replaced by `gh254-r4-nth.diff`) `gh254-r4-nth.mjs` is a 780 KB copy of the harness. It was asked for; drop it at landing if not wanted.
 - The standing probe controls point at the SC-557 proposal §3 for how to run them; no single script runs the set.
 - The wrapper-error failure text has no standing control.

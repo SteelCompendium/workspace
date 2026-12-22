@@ -1,0 +1,142 @@
+--- base4e.mjs	2026-12-22 15:08:26.246953031 -0500
++++ gh254-r4-nth.mjs	2026-12-22 15:07:32.838736225 -0500
+@@ -7375,7 +7375,9 @@
+ 			// the disk); 10 runs after it at 0.8-13.9: at most 4 frames / 83 ms (71 ms behind); 6 more at 0.5-18.2: 4 frames / 67 ms; quiet machine: 1 frame / 17 ms. 1000 ms
+ 			// is about eight times the worst of them, and still far below what an editor that never catches up would show.
+ 			const CATCH_UP_CAP_MS = 1000;
+-			const staleStats = (rec) => ` [catching up: longest ${rec.catchUp.frames} frame(s) / ${rec.catchUp.ms} ms, document behind the disk up to ${rec.cuSinceMax} ms after the write; stale cards: catching up ${rec.k.cu}, on a torn disk read ${rec.k.u}, document had the disk value ${rec.k.dd}, neither ${rec.k.x}; disk reads: torn in ${rec.torn} frame(s) (${rec.tornExpl} explained by a write in flight; longest run of the others ${rec.tornLongest}; longest run of torn frames of any kind, what the old rule judged: ${rec.tornAnyLongest}), failed in ${rec.readErr}; writes of the note seen ${rec.writes} (longest ${rec.wMaxMs} ms), missed ${rec.missed}${rec.odd.length ? '; counted: ' + rec.odd.join(', ') : ''}]`;
++			const SC557 = { delay: Number(process.env.SC557_DOC_DELAY_MS ?? 0), inj: process.env.SC557_INJ ?? '', badread: process.env.SC557_BADREAD ?? '' };
++			const GH254 = { gap: Number(process.env.GH254_WRITE_GAP_MS ?? 0), bypass: process.env.GH254_BYPASS === '1', nth: Number(process.env.R4_NTH ?? 0) };
++			const staleStats = (rec) => ` [catching up: longest ${rec.catchUp.frames} frame(s) / ${rec.catchUp.ms} ms, document behind the disk up to ${rec.cuSinceMax} ms after the write; stale cards: catching up ${rec.k.cu}, on a torn disk read ${rec.k.u}, document had the disk value ${rec.k.dd}, neither ${rec.k.x}; disk reads: torn in ${rec.torn} frame(s) (${rec.tornExpl} explained by a write in flight; longest run of the others ${rec.tornLongest}; longest run of torn frames of any kind, what the old rule judged: ${rec.tornAnyLongest}), failed in ${rec.readErr}; writes of the note seen ${rec.writes} (longest ${rec.wMaxMs} ms), missed ${rec.missed}${rec.odd.length ? '; counted: ' + rec.odd.join(', ') : ''}]` + ` probe{delayed ${rec.probe?.delayed}, applied ${rec.probe?.applied}, injected ${rec.probe?.injected}, badreads ${rec.probe?.badreads}, gapWrites ${rec.probe?.gapWrites}, bypassed ${rec.probe?.bypassed}, bypassLate ${rec.probe?.bypassLate}, wfn ${rec.probe?.wfn}, err ${rec.probe?.err || rec.probe?.applyErr}}`;
+ 			/** The problem the recorder found, or null. */
+ 			const wrongCards = (rec) => {
+ 				// The counted frames come first in the message: the first samples of the run are usually catching-up frames.
+@@ -7442,7 +7444,41 @@
+ 					}
+ 					P.clicks.push({ t: now(), block });
+ 				}, true);
+-				P.modRef = app.vault.on('modify', () => P.mods.push(now()));
++				const GP = ${J(GH254)};
++				const GS = (window.__gh254ps = { gapWrites: 0, wstart: 0, bypassFired: false, bypassed: 0, bypassLate: 0, err: '' });
++				if (GP.gap > 0) {
++					const fsx = (window.require ?? require)('fs');
++					const fsp0 = app.vault.adapter.fsPromises;
++					const o0 = fsp0.writeFile;
++					fsp0.writeFile = async function (p, data, ...rest) {
++						if (typeof p === 'string' && p.includes('/Lifecycle/') && (!GP.nth || (P.rec && !P.rec.stop && P.rec.writes === GP.nth))) {
++							GS.gapWrites++;
++							if (!GS.wstart) GS.wstart = performance.now();
++							fsx.writeFileSync(p, '');
++							await new Promise((r) => setTimeout(r, GP.gap));
++						}
++						return o0.call(this, p, data, ...rest);
++					};
++				}
++				P.modRef = app.vault.on('modify', (file) => {
++					P.mods.push(now());
++					if (GP.bypass && P.rec && !P.rec.stop && !GS.bypassFired && file && file.path && file.path.startsWith('Lifecycle/')) {
++						GS.bypassFired = true;
++						setTimeout(() => {
++							try {
++								if (!(P.rec && !P.rec.stop)) { GS.bypassLate++; return; }
++								const fsb = (window.require ?? require)('fs');
++								const full = app.vault.adapter.getFullPath(file.path);
++								const txt = fsb.readFileSync(full, 'utf8');
++								const i = txt.indexOf('current_value: ') + 15;
++								let k = i;
++								while (txt[k] >= '0' && txt[k] <= '9') k++;
++								fsb.writeFileSync(full, txt.slice(0, i) + (Number(txt.slice(i, k)) + 1) + txt.slice(k));
++								GS.bypassed++;
++							} catch (e) { GS.err = String(e).slice(0, 80); }
++						}, 200);
++					}
++				});
+ 				/**
+ 				 * Every frame, two kinds of wrong card. (1) A card whose edit is pending but which sits on a block other than the one it was clicked on: never legitimate here
+ 				 * (the bug showed it for 7-9 frames). (2) A card with nothing pending that shows another value than its block's in the editor's document (cm.state.doc).
+@@ -7476,9 +7512,63 @@
+ 				 */
+ 				P.recStart = (leaf) => {
+ 					if (P.recUnwrap) P.recUnwrap();
++					const PR = ${J(SC557)};
++					const PS = (window.__sc557ps = { delayed: 0, applied: 0, injected: 0, badreads: 0, applyErr: '' });
++					window.__sc557on = true;
++					window.__gh254ps.wstart = 0;
++					window.__gh254ps.bypassFired = false;
++					const cm0 = leaf.view.editor.cm;
++					if (PR.delay > 0 && !cm0.__sc557wrapped) {
++						cm0.__sc557wrapped = true;
++						const orig = cm0.dispatch;
++						let target = null;
++						let timer = null;
++						const applyHeld = () => {
++							timer = null;
++							const want = target; target = null;
++							const have = cm0.state.doc.toString();
++							if (want === null || want === have) return;
++							let a = 0; while (a < have.length && a < want.length && have[a] === want[a]) a++;
++							let b = 0; while (b < have.length - a && b < want.length - a && have[have.length - 1 - b] === want[want.length - 1 - b]) b++;
++							try { orig.call(cm0, { changes: { from: a, to: have.length - b, insert: want.slice(a, want.length - b) } }); window.__sc557ps.applied++; } catch (e) { window.__sc557ps.applyErr = String(e).slice(0, 80); }
++						};
++						cm0.dispatch = function (...args) {
++							if (!window.__sc557on) return orig.apply(cm0, args);
++							let tr;
++							try { tr = args.length === 1 && args[0] && args[0].startState ? args[0] : cm0.state.update(...args); } catch (e) { return orig.apply(cm0, args); }
++							if (!tr.docChanged) return orig.apply(cm0, args);
++							if (tr.startState !== cm0.state) return orig.apply(cm0, args);
++							target = tr.newDoc.toString();
++							window.__sc557ps.delayed++;
++							if (timer === null) timer = setTimeout(applyHeld, PR.delay);
++						};
++					}
+ 					const R = (P.rec = { frames: 0, pending: 0, stale: 0, hard: 0, run: 0, longest: 0, samples: [], stop: false, k: { cu: 0, u: 0, dd: 0, x: 0 }, torn: 0, tornRun: 0, tornLongest: 0, tornExpl: 0, tornAnyRun: 0, tornAnyLongest: 0, readErr: 0, odd: [], cuRun: { n: 0, t0: 0, max: 0, maxMs: 0 }, cuSinceMax: 0, writes: 0, inFlight: 0, last: null, wMaxMs: 0, firstWhole: null, missed: 0, missedSamples: [], noWrite: '', unsettled: 0, wErr: '', done: null });
+ 					const fs = (window.require ?? require)('fs');
+-					const diskFile = app.vault.adapter.getFullPath(leaf.view.file.path);
++					const diskFile0 = app.vault.adapter.getFullPath(leaf.view.file.path);
++					const diskFile = diskFile0;
++					let rf = 0;
++					if (PR.inj) {
++						const [ib, iv, ims] = PR.inj.split(':').map(Number);
++						let t0 = null;
++						let done = false;
++						const inj = (ts) => {
++							if (R.stop || done) return;
++							if ((P.mods.length || window.__gh254ps.wstart) && t0 === null) t0 = ts;
++							const c = P.cardsRaw(leaf).find((x) => x.block === ib);
++							const inp = c ? Array.from(c.root.querySelectorAll('input')).find((i) => i.value !== '') : null;
++							if (t0 !== null && ts - t0 <= ims) {
++								if (inp && inp.value !== String(iv)) { if (inp.__sc557orig === undefined) inp.__sc557orig = inp.value; inp.value = String(iv); }
++								if (inp) window.__sc557ps.injected++;
++							} else if (t0 !== null) {
++								for (const cc of P.cardsRaw(leaf)) for (const i of Array.from(cc.root.querySelectorAll('input'))) if (i.__sc557orig !== undefined) { i.value = i.__sc557orig; delete i.__sc557orig; }
++								done = true;
++								return;
++							}
++							requestAnimationFrame(inj);
++						};
++						requestAnimationFrame(inj);
++					}
+ 					const valuesOf = (text) => { const out = []; text.replace(/current_value: (\\d+)/g, (_, v) => out.push(Number(v))); return out; };
+ 					const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+ 					// #254: the wrapper runs synchronously at the call, never throws into the product, returns the ORIGINAL promise and follows its settlement on a side chain that
+@@ -7537,7 +7627,10 @@
+ 						let torn = false;
+ 						let explained = false;
+ 						try {
+-							const read = valuesOf(fs.readFileSync(diskFile, 'utf8'));
++							rf++;
++							const diskFile = (PR.badread === '1' || (PR.badread === 'alt' && rf % 2 === 0)) ? diskFile0 + '.sc557-missing' : diskFile0;
++							if (diskFile !== diskFile0) window.__sc557ps.badreads++;
++							const read = valuesOf(fs.readFileSync(diskFile, 'utf8')).slice(0, PR.badread === 'torn' ? -1 : undefined);
+ 							since = Math.round(Date.now() - fs.statSync(diskFile).mtimeMs);
+ 							if (read.length === dv.length) {
+ 								ref = read;
+@@ -7606,7 +7699,7 @@
+ 					requestAnimationFrame(tick);
+ 				};
+ 				// Idempotent: the scenario also calls it from a finally; the first call does the final read and puts the original writeFile back.
+-				P.recStop = () => { const R = P.rec; if (!R) return null; if (R.done) return R.done; R.stop = true; if (R.finish) R.finish(); if (P.recUnwrap) P.recUnwrap(); return (R.done = { frames: R.frames, pending: R.pending, stale: R.stale, counted: R.hard, longest: R.longest, samples: R.samples, k: R.k, torn: R.torn, tornLongest: R.tornLongest, tornExpl: R.tornExpl, tornAnyLongest: R.tornAnyLongest, readErr: R.readErr, odd: R.odd, catchUp: { frames: R.cuRun.max, ms: Math.round(R.cuRun.maxMs) }, cuSinceMax: R.cuSinceMax, writes: R.writes, wMaxMs: R.wMaxMs, missed: R.missed, missedSamples: R.missedSamples, noWrite: R.noWrite, unsettled: R.unsettled, wErr: R.wErr }); };
++				P.recStop = () => { const R = P.rec; if (!R) return null; if (R.done) return R.done; R.stop = true; window.__sc557on = false; if (R.finish) R.finish(); if (P.recUnwrap) P.recUnwrap(); return (R.done = { probe: { ...window.__sc557ps, ...window.__gh254ps, wfn: app.vault.adapter.fsPromises.writeFile.name }, frames: R.frames, pending: R.pending, stale: R.stale, counted: R.hard, longest: R.longest, samples: R.samples, k: R.k, torn: R.torn, tornLongest: R.tornLongest, tornExpl: R.tornExpl, tornAnyLongest: R.tornAnyLongest, readErr: R.readErr, odd: R.odd, catchUp: { frames: R.cuRun.max, ms: Math.round(R.cuRun.maxMs) }, cuSinceMax: R.cuSinceMax, writes: R.writes, wMaxMs: R.wMaxMs, missed: R.missed, missedSamples: R.missedSamples, noWrite: R.noWrite, unsettled: R.unsettled, wErr: R.wErr }); };
+ 				return true;
+ 			})()`);
+ 			const A = 'window.__gs61.A';
