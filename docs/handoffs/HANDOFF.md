@@ -16,14 +16,16 @@
 > **2026-11-27 — project wind-down.** Scott: MCDM said he needs to shut down (their community policy bars AI use). Plan: finish the DSE 7.0.0 release. **Revised 2026-12-10, Scott: "The deferred tickets will be worked on after 7.0.0 - do not delete them"** — keep every `Deferred from 7.0.0` ticket, worktree and branch. Both home pages (steelcompendium.io and /v2) now carry a "no longer actively developed" notice (v2 `457b617f5d`, org site `2e587120`, workspace `c34ec65f`; deployed and checked live). **2026-12-12, Scott, asked whether the plugin README, docs or release notes should get that line:** "skip for now. I will likely make a few hotfix releases in the coming weeks/months. Also others has asked to make PRs and I said I would merge". So no notice in the plugin. Hotfix releases after 7.0.0 are expected, and community PRs will be merged.
 
 
-### 2026-12-22 — draw-steel-elements#332: the menu panel stays under a resting pointer; the cause of lifecycle G-S83's red is fixed (STATE: landing by the owner; dse develop `<landed-sha>`)
+### 2026-12-22 — draw-steel-elements#332: the menu panel stays under a resting pointer; the cause of lifecycle G-S83's red is fixed (LANDED 2026-12-22, dse develop `0cbf6d4a`)
 Goal: one of the four flakes that hold the lifecycle CI jobs (#333). The red was a real product bug, so this is a product fix plus a harness change. Cause and footguns: dse-verify, the G-S83 bullet.
 - **Cause:** a card's own + redraws the card about 415 ms after the press. In a hover preview and a Reading pane the card is moved, loses `:hover`, and the panel vanished under a resting pointer. The runner red is this mechanism (probe run 50645958227).
-- **Fix:** `adoptView` holds the panel revealed until the pointer next moves (`data-dse-chrome-hold`). G-S83 holds the + write until the pointer rests on the pencil, and has a new cell, `form pane rv`.
-- **Branch:** worktree and dse branch `gh332-gs83`, landed at `<landed-sha>`.
+- **Fix:** `adoptView` holds the panel revealed until the next `mousemove` or `mouseover` (`data-dse-chrome-hold`; `mouseover` because a wheel scroll moves the card from under a still pointer without a `mousemove`, a regression the review caught). G-S83 holds the + write until the pointer rests on the pencil, and has a new cell, `form pane rv`.
+- **Branch:** worktree and dse branch `gh332-gs83`, landed at `0cbf6d4a`.
 - **Proof on GitHub:** run 51106764795 (throwaway branch). Old harness with a 100 to 200 ms write delay: old product red 30/30; new product no "never hits" in 50 runs, at delays up to 250 ms (4 other reds: 1 setup timeout at 200 ms, 3 "edit form opened" at 250 ms). New harness: old product red 10/10; new product no "vanished" in 80 runs (one setup timeout in 50 G-S83-only runs; part 5 green 30/30). Unforced green runs alone would prove little: the red was about 3 in 449 G-S83 runs.
+- **Proof at the landed code:** run 51126414618. Old product red 10/10 (5 old harness at 150 ms, 5 new harness); new product 0 red in 60 G-S83-only runs; part 5 15 runs, G-S83 green in all, one red on `G-S59`, the first scenario after launch (posted on #331; cause not known).
 - **Not covered:** a press that spans the redraw (#342); a Live Preview pane (#334). Popout windows and touch devices were not tried in a real Obsidian. The cause of one other G-S83 red (run 50645958227, first attempt) is not known.
 - **Filed:** #334, #342. Start-up timeout data posted on #331.
+- **Ledger:** `docs/superpowers/dse-overhaul/build-ledgers/gh332-gs83/`.
 - **Still open for #333:** #331, #254.
 
 ### 2026-12-22 — draw-steel-elements#237: lifecycle G-S115 cell (g) no longer flakes (LANDED 2026-12-22, dse develop `13b7cb06`)
