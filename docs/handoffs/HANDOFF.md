@@ -16,10 +16,10 @@
 > **2026-11-27 — project wind-down.** Scott: MCDM said he needs to shut down (their community policy bars AI use). Plan: finish the DSE 7.0.0 release. **Revised 2026-12-10, Scott: "The deferred tickets will be worked on after 7.0.0 - do not delete them"** — keep every `Deferred from 7.0.0` ticket, worktree and branch. Both home pages (steelcompendium.io and /v2) now carry a "no longer actively developed" notice (v2 `457b617f5d`, org site `2e587120`, workspace `c34ec65f`; deployed and checked live). **2026-12-12, Scott, asked whether the plugin README, docs or release notes should get that line:** "skip for now. I will likely make a few hotfix releases in the coming weeks/months. Also others has asked to make PRs and I said I would merge". So no notice in the plugin. Hotfix releases after 7.0.0 are expected, and community PRs will be merged.
 
 
-### 2026-12-22 — draw-steel-elements#237: lifecycle G-S115 cell (g) no longer flakes (STATE: reviewed, landing by the owner)
+### 2026-12-22 — draw-steel-elements#237: lifecycle G-S115 cell (g) no longer flakes (LANDED 2026-12-22, dse develop `13b7cb06`)
 Goal: one of the four flakes that hold the lifecycle CI jobs (#333). Cause, fix, numbers: dse-verify, the G-S115 bullet. Harness only; no product change.
 - **Branch:** worktree and dse branch `gh237-gs115g`: `8951483e` (fix), `13b7cb06` (README), on develop `e0e7b92d`. Ledger: `docs/superpowers/dse-overhaul/build-ledgers/gh237-gs115g/`.
-- **Proof on GitHub:** run 51103127240 (throwaway branch, deleted): old wait red when forced, new wait green; unforced @@G@@ for cell (g). Unforced green runs alone would be weak evidence: at the old rate (5 in 123) that many greens have a chance of about @@P@@.
+- **Proof on GitHub:** run 51103127240 (throwaway branch, deleted): old wait red when forced, new wait green; unforced 0 red in 120 runs for cell (g). Unforced green runs alone would be weak evidence: at the old rate (5 in 123) that many greens have a chance of about 0.7 % (upper 95 % bound on the remaining rate: 2.5 % per run).
 - **Filed:** #340 (two different counters in one embedded section: the second stops saving), #341 (a + refused once in a large note while Obsidian re-indexes it).
 - **Still open for #333:** #331, #254, #332.
 
