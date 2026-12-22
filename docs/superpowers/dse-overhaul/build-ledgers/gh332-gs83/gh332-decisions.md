@@ -83,3 +83,4 @@ Also from the task: three other agents own the sibling flakes (#331 G-S7a, #254 
 - r4 re-review message sent (a93408ecec60b7fd5).
 - **r4 re-review of `0cbf6d4a`: LAND, no findings.** The G-S59 red cannot come from this branch (eval is `parkReading`, no connected tracker in the Reading pane; that phase has no pointer, claim or hold). Goes to #331 as data.
 - 7.0.4 is released from `16d204f3`; landing on top of it.
+- **LANDED 2026-12-22**: dse develop `0cbf6d4a`, workspace main `c985e5bb`. #332 closed with the outcome comment; #331, #333, #334 commented; #342 filed. Probe branches deleted, worktree removed. develop CI run 51146662564: test, e2e green; shots-freeze running when this was written.
