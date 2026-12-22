@@ -1,0 +1,113 @@
+# gh331 PROBE BRANCH ONLY (never merged): G-S7a diagnosis on GitHub runners.
+# Each cell: ONE build, then 10 separate launches of `--only=G-S7a` (launch 1 = the cold first launch of the VM),
+# never stopping at a red launch; the cell is red at the end if any launch was. Even cells run the 250 ms frame probe.
+# Steps copied from the held `lifecycle-part` job (26f9e1fa) so the environment is the one that went red.
+name: gh331 probe (G-S7a diag)
+
+on:
+  push:
+    branches: ['gh331-probe-**']
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve pinned Obsidian version and cache dir
+        id: pin
+        run: |
+          node --input-type=module -e "import { LIFECYCLE_OBSIDIAN as p } from './visual-harness/obsidian-lifecycle.pin.mjs'; console.log('app=' + p.app); console.log('installer=' + p.installer);" >> "$GITHUB_OUTPUT"
+          launcher="$(node -p "JSON.parse(require('fs').readFileSync('node_modules/obsidian-launcher/package.json','utf8')).version")"
+          if [ -z "$launcher" ]; then
+            echo "::error::could not read the obsidian-launcher version"
+            exit 1
+          fi
+          echo "launcher=$launcher" >> "$GITHUB_OUTPUT"
+          echo "OBSIDIAN_CACHE=$HOME/.cache/dse-lifecycle-obsidian" >> "$GITHUB_ENV"
+
+      - name: Restore Obsidian download cache
+        id: obsidian-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.OBSIDIAN_CACHE }}
+          key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
+
+      - name: Build once
+        run: npm run build-no-check
+
+      - name: G-S7a launches (cell ${{ matrix.cell }})
+        id: launches
+        timeout-minutes: 20
+        shell: bash
+        env:
+          TMPDIR: ${{ runner.temp }}/lifecycle
+          GH331_OUT: ${{ runner.temp }}/gh331
+          GH331_CELL: ${{ matrix.cell }}
+        run: |
+          set +e  # GitHub runs bash with -e: a red launch must not end the loop
+          mkdir -p "$TMPDIR" "$GH331_OUT"
+          if [ $(( ${{ matrix.cell }} % 2 )) -eq 0 ]; then export GH331_PROBE=1; else export GH331_PROBE=0; fi
+          echo "nproc $(nproc) $(uname -r) $(grep -m1 'model name' /proc/cpuinfo)" | tee "$GH331_OUT/host.txt"
+          red=0
+          for i in $(seq 1 10); do
+            echo "=== launch $i $(date +%T.%N) load $(cut -d' ' -f1-3 /proc/loadavg)" | tee -a "$GH331_OUT/launches.log"
+            GH331_LAUNCH=$i timeout 300 node visual-harness/obsidian-lifecycle.mjs --only=G-S7a > "$GH331_OUT/launch-$i.log" 2>&1
+            rc=$?
+            cat "$GH331_OUT/launch-$i.log"
+            echo "=== launch $i rc=$rc" | tee -a "$GH331_OUT/launches.log"
+            if [ $rc -ne 0 ]; then red=$((red+1)); fi
+          done
+          echo "GH331-CELL cell=${{ matrix.cell }} probe=$GH331_PROBE red=$red of 10" | tee -a "$GH331_OUT/launches.log"
+          [ $red -eq 0 ]
+
+      - name: Check the Obsidian download is complete
+        id: obsidian-complete
+        if: ${{ !cancelled() && matrix.cell == 1 && steps.obsidian-cache.outputs.cache-hit != 'true' }}
+        env:
+          APP: ${{ steps.pin.outputs.app }}
+          INSTALLER: ${{ steps.pin.outputs.installer }}
+        run: |
+          c="$OBSIDIAN_CACHE"
+          if [ ! -d "$c" ]; then
+            echo "nothing was downloaded; not saving the cache"
+          elif [ -x "$c/obsidian-installer/linux-x64/Obsidian-$INSTALLER/obsidian" ] \
+             && [ -f "$c/obsidian-app/obsidian-$APP.asar" ]; then
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Obsidian download cache is incomplete; not saving it"
+          fi
+
+      - name: Save Obsidian download cache
+        if: ${{ !cancelled() && steps.obsidian-complete.outputs.complete == 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.OBSIDIAN_CACHE }}
+          key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
+
+      - name: Upload diag evidence (always)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh331-cell${{ matrix.cell }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/gh331/
+            ${{ runner.temp }}/lifecycle/dse-obsidian-lifecycle-*/shots/
+          if-no-files-found: warn
+          retention-days: 14

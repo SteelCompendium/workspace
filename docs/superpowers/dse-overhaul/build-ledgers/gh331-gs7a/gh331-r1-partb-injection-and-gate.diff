@@ -1,0 +1,68 @@
+--- /tmp/claude-1000/s/064837149387/scratchpad/gh331-r1-diag/harness-645eb631.mjs	2026-12-20 11:34:02.171401191 -0500
++++ /home/scott/code/steelCompendium/worktrees/gh331-gs7a/draw-steel-elements/visual-harness/obsidian-lifecycle.gh331b.mjs	2026-12-20 11:07:16.985081511 -0500
+@@ -9619,11 +9619,51 @@
+ 		g331Spawn = Date.now(); // gh331 PROBE
+ 		const g331E = g331Env(); // gh331 PROBE: Obsidian's own stdout/stderr into a file (GPU process / compositor messages)
+ 		const g331Fd = g331E.out ? (fs.mkdirSync(g331E.out, { recursive: true }), fs.openSync(path.join(g331E.out, `obsidian-stdio-${g331E.cell}-${g331E.launch}.log`), 'w')) : 'ignore';
+-		const child = spawn(ob.bin, [`--user-data-dir=${udd}`, `--remote-debugging-port=${REQUESTED_PORT}`, '--window-size=1440,1100', ...(ob.noSandbox ? ['--no-sandbox'] : [])], {
++		const child = spawn(ob.bin, [`--user-data-dir=${udd}`, `--remote-debugging-port=${REQUESTED_PORT}`, '--window-size=1440,1100', ...(ob.noSandbox ? ['--no-sandbox'] : []), ...JSON.parse(process.env.GH331_EXTRA_ARGS ?? '[]')], {
+ 			env: { ...process.env, ...ob.env, DISPLAY: x.display },
+ 			stdio: ['ignore', g331Fd, g331Fd],
+ 		});
+ 		liveObsidian = child; // tracked now, not only if start-up completes (Important-2)
++		if (process.env.GH331_STOP_GPU_MS) {
++			const holdUntil = g331Spawn + Number(process.env.GH331_STOP_GPU_MS);
++			const kids = (root) => {
++				const out = [];
++				const all = fs.readdirSync('/proc').filter((d) => /^\d+$/.test(d));
++				const ppid = new Map();
++				for (const d of all) {
++					try {
++						const st = fs.readFileSync(`/proc/${d}/stat`, 'utf8');
++						ppid.set(Number(d), Number(st.slice(st.lastIndexOf(')') + 2).split(' ')[1]));
++					} catch {}
++				}
++				const want = new Set([root]);
++				let grew = true;
++				while (grew) {
++					grew = false;
++					for (const [p, pp] of ppid) if (want.has(pp) && !want.has(p)) { want.add(p); grew = true; }
++				}
++				for (const p of want) if (p !== root) out.push(p);
++				return out;
++			};
++			let stopped = null;
++			const scan = () => {
++				if (stopped !== null) return;
++				if (Date.now() > holdUntil) { console.log('GH331-INJECT no gpu-process seen before the hold ended'); return; }
++				for (const p of kids(child.pid)) {
++					let cmd = '';
++					try { cmd = fs.readFileSync(`/proc/${p}/cmdline`, 'utf8'); } catch {}
++					if (cmd.includes('--type=gpu-process')) {
++						process.kill(p, 'SIGSTOP');
++						stopped = p;
++						console.log(`GH331-INJECT SIGSTOP gpu-process ${p} at +${Date.now() - g331Spawn} ms; SIGCONT at +${holdUntil - g331Spawn} ms`);
++						setTimeout(() => { try { process.kill(p, 'SIGCONT'); console.log(`GH331-INJECT SIGCONT gpu-process ${p} at +${Date.now() - g331Spawn} ms`); } catch (e) { console.log(`GH331-INJECT SIGCONT failed ${e}`); } }, Math.max(0, holdUntil - Date.now()));
++						return;
++					}
++				}
++				setTimeout(scan, 5);
++			};
++			scan();
++		}
+ 		let alive = true;
+ 		child.once('exit', () => (alive = false));
+ 
+@@ -9676,6 +9716,12 @@
+ 		await t.waitFor("!!app.plugins.plugins['draw-steel-elements']", 'plugin loaded', 20000);
+ 		g331s.plugin = Date.now();
+ 		await sleep(800);
++		if (process.env.GH331_FIX === '1') {
++			const f0 = Date.now();
++			const painted = await t.ev(`new Promise((r) => { const to = setTimeout(() => r(false), 25000); requestAnimationFrame(() => { clearTimeout(to); r(true); }); })`);
++			console.log(`GH331-FIX first-frame gate: ${painted ? 'a frame' : 'NO frame'} after ${Date.now() - f0} ms`);
++			if (!painted) envFail('the Obsidian window produced no animation frame within 25 s of plugin load');
++		}
+ 		await t.ev(PAGE_HELPERS);
+ 		const version = await t.ev('require("electron").ipcRenderer.sendSync("version")');
+ 		t.obsidianVersion = version; // SC-719: scenarios whose expectation depends on the running Obsidian (G-S112's hover slice) read it here
