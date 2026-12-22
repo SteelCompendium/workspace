@@ -1,0 +1,76 @@
+* natural tear 10 fr, 2nd write, card ahead
+    old: FAIL: the recorder's disk read was torn in 10 frames in a row, so its stale-frame check did not run (0 frame(s) of 19 with a
+    new: pass  T10/E10/U0 k{"cu":11,"u":0,"dd":0,"x":0}
+* wrong card (neither) only during a tear of 5
+    old: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 13 with a 
+    new: FAIL: wrong cards on screen - 0 frame(s) of 13 with a pending edit on a block the card was not clicked on, 5 frame(s) (5 in   T5/E5/U0 k{"cu":0,"u":0,"dd":5,"x":0}
+* wrong card 2 frames inside a tear of 5
+    old: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 13 with a 
+    new: pass  T5/E5/U0 k{"cu":0,"u":0,"dd":2,"x":0}
+* wrong card 2 frames, whole reads (parity of the row above)
+    old: pass
+    new: pass  T0/E0/U0 k{"cu":0,"u":0,"dd":2,"x":0}
+* wrong VALUE written (block 2 not 0), card follows it
+    old: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 13 with a 
+    new: pass  T5/E5/U0 k{"cu":5,"u":0,"dd":0,"x":0}
+* same wrong value, no tear
+    old: pass
+    new: pass  T0/E0/U0 k{"cu":5,"u":0,"dd":0,"x":0}
+* tear never ends, write never settles
+    old: FAIL: the recorder's disk read was torn in 100 frames in a row, so its stale-frame check did not run (0 frame(s) of 103 with
+    new: FAIL: a write of the note was still in flight when the recorder stopped, so its final check did not run (0 frame(s) of 103 w  T100/E100/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* tear never ends, write settled
+    old: FAIL: the recorder's disk read was torn in 20 frames in a row, so its stale-frame check did not run (0 frame(s) of 23 with a
+    new: FAIL: the recorder missed a write of the note: the disk held values that no write it saw produced, in 1 read(s) (final read   T20/E0/U20 k{"cu":0,"u":0,"dd":0,"x":0}
+* write rejects, note left empty
+    old: FAIL: the recorder's disk read was torn in 20 frames in a row, so its stale-frame check did not run (0 frame(s) of 23 with a  {product saw EIO}
+    new: FAIL: the recorder missed a write of the note: the disk held values that no write it saw produced, in 1 read(s) (final read   {product saw EIO}  T20/E0/U20 k{"cu":0,"u":0,"dd":0,"x":0}
+* tear 5 fr, write of ANOTHER note in flight
+    old: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 11 with a 
+    new: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 11 with a   T5/E0/U5 k{"cu":0,"u":0,"dd":0,"x":0}
+* tear 5 fr, no write at all
+    old: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 11 with a 
+    new: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 11 with a   T5/E0/U5 k{"cu":0,"u":0,"dd":0,"x":0}
+* write in flight with another value count, tear 5
+    old: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 13 with a 
+    new: FAIL: the recorder's disk read was torn in 5 frames in a row, so its stale-frame check did not run (0 frame(s) of 13 with a   T5/E0/U5 k{"cu":0,"u":0,"dd":0,"x":0}
+* two queued writes issued together, cards ahead
+    old: FAIL: the recorder's disk read was torn in 6 frames in a row, so its stale-frame check did not run (0 frame(s) of 17 with a 
+    new: pass  T6/E6/U0 k{"cu":16,"u":0,"dd":2,"x":0}
+* issued in order, disk ends on the OLDER one
+    old: pass
+    new: FAIL: the recorder missed a write of the note: the disk held values that no write it saw produced, in 7 read(s) (frame 6: di  T2/E2/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* write in flight when recStart wraps, then a seen write
+    old: pass
+    new: pass  T2/E0/U2 k{"cu":0,"u":0,"dd":0,"x":0}
+* data on disk, promise settles 5 frames late
+    old: pass
+    new: pass  T0/E0/U0 k{"cu":3,"u":0,"dd":0,"x":0}
+* whole but not yet settled at recStop
+    old: pass
+    new: FAIL: a write of the note was still in flight when the recorder stopped, so its final check did not run (0 frame(s) of 8 wit  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* write past the wrapper (append/rename route)
+    old: pass
+    new: FAIL: the recorder missed a write of the note: the disk held values that no write it saw produced, in 4 read(s) (frame 7: di  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* only write is past the wrapper
+    old: pass
+    new: FAIL: the recorder saw no write of the note, but the note's values changed on disk during the recording (from [5,5,5] to [6,  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* wrapper bookkeeping throws (wErr)
+    old: pass  {product saw none}
+    new: FAIL: the recorder's write wrapper failed (Error: boom), so its reference may be wrong (0 frame(s) of 6 with a pending edit   {product saw none}  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* original throws synchronously
+    old: pass  {product saw sync inFlight n/a}
+    new: FAIL: the recorder missed a write of the note: the disk held values that no write it saw produced, in 4 read(s) (frame 4: di  {product saw sync inFlight 0}  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* same promise, this kept
+    old: pass  {same promise true, this true}
+    new: pass  {same promise true, this true}  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* recStart twice without recStop (cell (e) throws)
+    old: pass  {writes undefined}
+    new: pass  {writes 1}  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* no frame ran at all
+    old: pass
+    new: pass  T0/E0/U0 k{"cu":0,"u":0,"dd":0,"x":0}
+* tear from frame 1, no whole read, no write, never ends
+    old: pass
+    new: pass  T2/E0/U2 k{"cu":0,"u":0,"dd":0,"x":0}
+rc=0

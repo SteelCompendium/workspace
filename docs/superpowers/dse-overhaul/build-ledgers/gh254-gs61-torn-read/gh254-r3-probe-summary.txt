@@ -1,0 +1,26 @@
+copies parsed 60 green 60 red 0
+G-S61 lines 60 ok 60 FAIL 0
+cells per copy [9] cell-runs 540
+old-rule reds (copies with a cell where A >= 3): 8 [25, 34, 35, 38, 41, 48, 50, 51]
+  copy 50 cell j3 T=4 E=4 U=0 A=4 M=60 frames=151 cu=0/0ms counted=0 copy=success
+  copy 41 cell a T=10 E=10 U=0 A=10 M=170 frames=156 cu=0/0ms counted=0 copy=success
+  copy 34 cell b T=4 E=4 U=0 A=4 M=74 frames=176 cu=0/0ms counted=0 copy=success
+  copy 35 cell j1 T=3 E=3 U=0 A=3 M=53 frames=146 cu=3/50ms counted=0 copy=success
+  copy 51 cell d T=8 E=8 U=0 A=8 M=134 frames=154 cu=0/0ms counted=0 copy=success
+  copy 48 cell b T=5 E=5 U=0 A=5 M=82 frames=176 cu=5/83ms counted=0 copy=success
+  copy 48 cell c T=4 E=4 U=0 A=4 M=69 frames=151 cu=4/67ms counted=0 copy=success
+  copy 38 cell b T=3 E=3 U=0 A=3 M=53 frames=176 cu=0/0ms counted=0 copy=success
+  copy 25 cell c T=18 E=18 U=0 A=18 M=301 frames=166 cu=18/300ms counted=0 copy=success
+cell-runs with a torn frame 17 all explained (E=T) 17 with U>0 0
+  torn frames total 70 explained 70 max U 0
+A histogram (torn cell-runs): {1: 5, 2: 3, 3: 2, 4: 3, 5: 1, 8: 1, 10: 1, 18: 1}
+M ms: median 1.0 p90 1 max 301
+max catch-up ms 300 max counted 0 max pending 0
+missed>0 0 failed-in>0 0 writes seen [2, 3]
+job minutes: median 5.3 max 5.6
+control ('new', 1, 'success', 'ASSERT ok: new recorder green under the write gap', 157800282547)
+control ('new', 2, 'success', 'ASSERT ok: new recorder green under the write gap', 157800282894)
+control ('new', 3, 'success', 'ASSERT ok: new recorder green under the write gap', 157800282317)
+control ('old', 1, 'success', 'ASSERT ok: old recorder red by the torn-run rule in 9 phase(s), N=[24, 24, 24, 24, 25, 24, 24, 24, 24]', 157800282163)
+control ('old', 2, 'success', 'ASSERT ok: old recorder red by the torn-run rule in 9 phase(s), N=[25, 24, 24, 24, 24, 24, 24, 24, 24]', 157800282255)
+control ('old', 3, 'success', 'ASSERT ok: old recorder red by the torn-run rule in 9 phase(s), N=[24, 24, 24, 24, 24, 24, 24, 24, 24]', 157800282318)

@@ -1,0 +1,254 @@
+diff --git a/.github/workflows/plugin-ci.yml b/.github/workflows/plugin-ci.yml
+index 4d4ef2ca..471e8339 100644
+--- a/.github/workflows/plugin-ci.yml
++++ b/.github/workflows/plugin-ci.yml
+@@ -1,12 +1,16 @@
+ name: Plugin CI
+ 
++# PROBE BRANCH gh254-probe-* ONLY (GitHub #254). Throwaway: never merge.
+ on:
+   push:
+-    branches: [main, develop]
+-  pull_request:
++    branches: ['gh254-probe-*']
++
++permissions:
++  contents: read
+ 
+ jobs:
+   test:
++    if: false
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+@@ -120,6 +124,7 @@ jobs:
+   # changes under a real-Electron suite turns a green develop red with no code change. Bump
+   # this deliberately, after a trial run.
+   e2e:
++    if: false
+     runs-on: ubuntu-24.04
+     # Nothing here needs more than a read-only token (checkout), and the job runs PR-controlled
+     # code (npm lifecycle scripts, the specs): say so, instead of inheriting whatever the
+@@ -283,6 +288,7 @@ jobs:
+   # identical run to run), so a red result is a result. Pinned to ubuntu-24.04 for the same
+   # reason as `e2e`.
+   shots-freeze:
++    if: false
+     runs-on: ubuntu-24.04
+     permissions:
+       contents: read
+@@ -382,20 +388,9 @@ jobs:
+   # image restricts unprivileged user namespaces), so there is no sandbox workaround in this file.
+   #
+   # NO RETRIES, as for e2e: a red cell stays red until its log is read.
+-  lifecycle-part:
++  # PROBE: one cell downloads Obsidian and saves the cache, so the 60 copies do not each download 365 MB.
++  prime:
+     runs-on: ubuntu-24.04
+-    permissions:
+-      contents: read
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        part: [1, 2, 3, 4, 5, 6, 7]
+-    # Same group rule as e2e, plus the part: without it the seven cells of one run would cancel each other.
+-    concurrency:
+-      group: lifecycle-${{ matrix.part }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+-    # The longest part is about 6.5 min locally. 15 on the step leaves room for a cold Obsidian download and a slow
+-    # runner, and keeps a hung Obsidian from skipping the upload step below (a job timeout would cancel it).
+     timeout-minutes: 20
+     steps:
+       - uses: actions/checkout@v4
+@@ -431,25 +426,21 @@ jobs:
+           path: ${{ env.OBSIDIAN_CACHE }}
+           key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
+ 
+-      # `npm run obsidian-lifecycle` builds main.js itself and starts its own private Xvfb (preinstalled).
+-      # TMPDIR: the harness keeps its scratch dir (vault + FAIL screenshots) when a scenario fails; under the
+-      # runner temp dir it can be found and uploaded. `shell: bash` so that `tee` does not hide the exit code.
+-      - name: Lifecycle scenarios (real Obsidian), part ${{ matrix.part }} of 7
+-        id: lifecycle
++      - name: Prime (one scenario)
+         timeout-minutes: 15
+         shell: bash
+         env:
+           TMPDIR: ${{ runner.temp }}/lifecycle
+         run: |
+           mkdir -p "$TMPDIR"
+-          npm run obsidian-lifecycle -- --part=${{ matrix.part }}/7 2>&1 | tee "$RUNNER_TEMP/lifecycle-part${{ matrix.part }}.log"
++          npm run obsidian-lifecycle -- --only=G-S57
+ 
+       # Save only a COMPLETE download (a red run can stop mid-download and the key is immutable), and only from
+       # part 1: on a cold key all seven cells download, and seven saves of one immutable key leave six "Cache save
+       # failed." warning annotations. Every cell still restores.
+       - name: Check the Obsidian download is complete
+         id: obsidian-complete
+-        if: ${{ !cancelled() && matrix.part == 1 && steps.obsidian-cache.outputs.cache-hit != 'true' }}
++        if: ${{ !cancelled() && steps.obsidian-cache.outputs.cache-hit != 'true' }}
+         env:
+           APP: ${{ steps.pin.outputs.app }}
+           INSTALLER: ${{ steps.pin.outputs.installer }}
+@@ -473,19 +464,161 @@ jobs:
+           path: ${{ env.OBSIDIAN_CACHE }}
+           key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
+ 
++  lifecycle-part:
++    needs: prime
++    runs-on: ubuntu-24.04
++    permissions:
++      contents: read
++    strategy:
++      fail-fast: false
++      matrix:
++        part: [4]
++        copy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
++    # Same group rule as e2e, plus the part: without it the seven cells of one run would cancel each other.
++    concurrency:
++      group: lifecycle-${{ matrix.part }}-${{ matrix.copy }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
++      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++    # The longest part is about 6.5 min locally. 15 on the step leaves room for a cold Obsidian download and a slow
++    # runner, and keeps a hung Obsidian from skipping the upload step below (a job timeout would cancel it).
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@v4
++
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 24
++          cache: npm
++
++      - name: Install dependencies
++        run: npm ci
++
++      # The pin is read from the file the harness reads, and the obsidian-launcher version from the installed
++      # package (a launcher upgrade that changes the cache layout must not restore the old tree), both into the
++      # cache key. A directory of its own, not e2e's: e2e's key is immutable and holds 1.14.4 and a chromedriver.
++      - name: Resolve pinned Obsidian version and cache dir
++        id: pin
++        run: |
++          node --input-type=module -e "import { LIFECYCLE_OBSIDIAN as p } from './visual-harness/obsidian-lifecycle.pin.mjs'; console.log('app=' + p.app); console.log('installer=' + p.installer);" >> "$GITHUB_OUTPUT"
++          launcher="$(node -p "JSON.parse(require('fs').readFileSync('node_modules/obsidian-launcher/package.json','utf8')).version")"
++          if [ -z "$launcher" ]; then
++            echo "::error::could not read the obsidian-launcher version"
++            exit 1
++          fi
++          echo "launcher=$launcher" >> "$GITHUB_OUTPUT"
++          echo "OBSIDIAN_CACHE=$HOME/.cache/dse-lifecycle-obsidian" >> "$GITHUB_ENV"
++
++      # ~365 MB (installer + asar). Restore and save are separate steps so a red run still saves it.
++      - name: Restore Obsidian download cache
++        id: obsidian-cache
++        uses: actions/cache/restore@v4
++        with:
++          path: ${{ env.OBSIDIAN_CACHE }}
++          key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
++
++      # `npm run obsidian-lifecycle` builds main.js itself and starts its own private Xvfb (preinstalled).
++      # TMPDIR: the harness keeps its scratch dir (vault + FAIL screenshots) when a scenario fails; under the
++      # runner temp dir it can be found and uploaded. `shell: bash` so that `tee` does not hide the exit code.
++      - name: Lifecycle scenarios (real Obsidian), part ${{ matrix.part }} of 7
++        id: lifecycle
++        timeout-minutes: 15
++        shell: bash
++        env:
++          TMPDIR: ${{ runner.temp }}/lifecycle
++        run: |
++          mkdir -p "$TMPDIR"
++          npm run obsidian-lifecycle -- --part=${{ matrix.part }}/7 2>&1 | tee "$RUNNER_TEMP/lifecycle-part${{ matrix.part }}.log"
++
++      - name: Upload the log (always)
++        if: always()
++        uses: actions/upload-artifact@v4
++        with:
++          name: lifecycle-log-part${{ matrix.part }}-copy${{ matrix.copy }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/lifecycle-part${{ matrix.part }}.log
++          if-no-files-found: warn
++          retention-days: 14
++
+       # A failing scenario leaves its FAIL screenshot in <scratch>/shots/ (the harness prints `temp dir kept`);
+       # the log carries the FAIL lines. The name carries the run attempt (artifacts are immutable per name).
+       - name: Upload failure evidence
+         if: ${{ failure() || cancelled() }}
+         uses: actions/upload-artifact@v4
+         with:
+-          name: lifecycle-out-part${{ matrix.part }}-${{ github.run_attempt }}
++          name: lifecycle-out-part${{ matrix.part }}-copy${{ matrix.copy }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/lifecycle-part${{ matrix.part }}.log
+             ${{ runner.temp }}/lifecycle/dse-obsidian-lifecycle-*/shots/
+           if-no-files-found: warn
+           retention-days: 14
+ 
++  # PROBE: the on-demand red. A 200 ms write gap injected into the observed system: the OLD recorder (5eca7d82) must go red by its
++  # torn-run rule and by nothing else, the branch's recorder must pass. A cell is green only when its expectation holds.
++  w-control:
++    needs: prime
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    strategy:
++      fail-fast: false
++      matrix:
++        kind: [old, new]
++        rep: [1, 2, 3]
++    steps:
++      - uses: actions/checkout@v4
++
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 24
++          cache: npm
++
++      - name: Install dependencies
++        run: npm ci
++
++      # The pin is read from the file the harness reads, and the obsidian-launcher version from the installed
++      # package (a launcher upgrade that changes the cache layout must not restore the old tree), both into the
++      # cache key. A directory of its own, not e2e's: e2e's key is immutable and holds 1.14.4 and a chromedriver.
++      - name: Resolve pinned Obsidian version and cache dir
++        id: pin
++        run: |
++          node --input-type=module -e "import { LIFECYCLE_OBSIDIAN as p } from './visual-harness/obsidian-lifecycle.pin.mjs'; console.log('app=' + p.app); console.log('installer=' + p.installer);" >> "$GITHUB_OUTPUT"
++          launcher="$(node -p "JSON.parse(require('fs').readFileSync('node_modules/obsidian-launcher/package.json','utf8')).version")"
++          if [ -z "$launcher" ]; then
++            echo "::error::could not read the obsidian-launcher version"
++            exit 1
++          fi
++          echo "launcher=$launcher" >> "$GITHUB_OUTPUT"
++          echo "OBSIDIAN_CACHE=$HOME/.cache/dse-lifecycle-obsidian" >> "$GITHUB_ENV"
++
++      # ~365 MB (installer + asar). Restore and save are separate steps so a red run still saves it.
++      - name: Restore Obsidian download cache
++        id: obsidian-cache
++        uses: actions/cache/restore@v4
++        with:
++          path: ${{ env.OBSIDIAN_CACHE }}
++          key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
++
++      - name: W control (${{ matrix.kind }} recorder, 200 ms write gap)
++        timeout-minutes: 15
++        shell: bash
++        env:
++          TMPDIR: ${{ runner.temp }}/lifecycle
++          KIND: ${{ matrix.kind }}
++        run: |
++          mkdir -p "$TMPDIR"
++          npm run build-no-check
++          if [ "$KIND" = old ]; then in=visual-harness/probe-gh254/obsidian-lifecycle.old.mjs; else in=visual-harness/obsidian-lifecycle.mjs; fi
++          python3 -I visual-harness/probe-gh254/gh254-tool-probe-patch.py "$in" "visual-harness/gh254-probe-$KIND.mjs"
++          log="$RUNNER_TEMP/w-control.log"
++          GH254_WRITE_GAP_MS=200 node "visual-harness/gh254-probe-$KIND.mjs" --only=G-S61 2>&1 | tee "$log" || true
++          python3 -I visual-harness/probe-gh254/gh254-assert.py "$KIND" "$log"
++
++      - name: Upload the log (always)
++        if: always()
++        uses: actions/upload-artifact@v4
++        with:
++          name: w-control-${{ matrix.kind }}-${{ matrix.rep }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/w-control.log
++          if-no-files-found: warn
++          retention-days: 14
++
+   # THE check to make required for the lifecycle gate: the matrix cells are named after the part numbers
+   # (`lifecycle-part (3)`), which change with the number of parts, so a required check on a cell would be
+   # orphaned by adding a part. This job fails unless every cell succeeded (`always()`: a skipped or cancelled
