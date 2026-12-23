@@ -1,0 +1,165 @@
+# THROWAWAY (GitHub #347): the lifecycle harness with probe-only logging and levers. Never merge.
+# Modelled on the gh333 probe: the steps of `lifecycle-part` in plugin-ci.yml, a host line and a log upload from every cell.
+name: gh347 probe
+
+on:
+  push:
+    branches: ['gh347-probe-**']
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-probe:
+    name: ${{ matrix.arm }}-c${{ matrix.copy }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        include:
+          - { arm: new, copy: 1 }
+          - { arm: old-L1, copy: 1 }
+          - { arm: new-L1, copy: 1 }
+          - { arm: old-L0, copy: 1 }
+          - { arm: new-L0, copy: 1 }
+          - { arm: new, copy: 2 }
+          - { arm: old-L1, copy: 2 }
+          - { arm: new-L1, copy: 2 }
+          - { arm: old-L0, copy: 2 }
+          - { arm: new-L0, copy: 2 }
+          - { arm: new, copy: 3 }
+          - { arm: old-L1, copy: 3 }
+          - { arm: new-L1, copy: 3 }
+          - { arm: old-L0, copy: 3 }
+          - { arm: new-L0, copy: 3 }
+          - { arm: new, copy: 4 }
+          - { arm: old-L1, copy: 4 }
+          - { arm: new-L1, copy: 4 }
+          - { arm: old-L0, copy: 4 }
+          - { arm: new-L0, copy: 4 }
+          - { arm: new, copy: 5 }
+          - { arm: old-L1, copy: 5 }
+          - { arm: new-L1, copy: 5 }
+          - { arm: old-L0, copy: 5 }
+          - { arm: new-L0, copy: 5 }
+          - { arm: new, copy: 6 }
+          - { arm: old-L0, copy: 6 }
+          - { arm: new-L0, copy: 6 }
+          - { arm: new, copy: 7 }
+          - { arm: old-L0, copy: 7 }
+          - { arm: new-L0, copy: 7 }
+          - { arm: new, copy: 8 }
+          - { arm: old-L0, copy: 8 }
+          - { arm: new-L0, copy: 8 }
+          - { arm: new, copy: 9 }
+          - { arm: old-L0, copy: 9 }
+          - { arm: new-L0, copy: 9 }
+          - { arm: new, copy: 10 }
+          - { arm: old-L0, copy: 10 }
+          - { arm: new-L0, copy: 10 }
+          - { arm: new, copy: 11 }
+          - { arm: new, copy: 12 }
+          - { arm: new, copy: 13 }
+          - { arm: new, copy: 14 }
+          - { arm: new, copy: 15 }
+          - { arm: new, copy: 16 }
+          - { arm: new, copy: 17 }
+          - { arm: new, copy: 18 }
+          - { arm: new, copy: 19 }
+          - { arm: new, copy: 20 }
+          - { arm: new, copy: 21 }
+          - { arm: new, copy: 22 }
+          - { arm: new, copy: 23 }
+          - { arm: new, copy: 24 }
+          - { arm: new, copy: 25 }
+          - { arm: new, copy: 26 }
+          - { arm: new, copy: 27 }
+          - { arm: new, copy: 28 }
+          - { arm: new, copy: 29 }
+          - { arm: new, copy: 30 }
+          - { arm: new, copy: 31 }
+          - { arm: new, copy: 32 }
+          - { arm: new, copy: 33 }
+          - { arm: new, copy: 34 }
+          - { arm: new, copy: 35 }
+          - { arm: new, copy: 36 }
+          - { arm: new, copy: 37 }
+          - { arm: new, copy: 38 }
+          - { arm: new, copy: 39 }
+          - { arm: new, copy: 40 }
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve pinned Obsidian version and cache dir
+        id: pin
+        run: |
+          node --input-type=module -e "import { LIFECYCLE_OBSIDIAN as p } from './visual-harness/obsidian-lifecycle.pin.mjs'; console.log('app=' + p.app); console.log('installer=' + p.installer);" >> "$GITHUB_OUTPUT"
+          launcher="$(node -p "JSON.parse(require('fs').readFileSync('node_modules/obsidian-launcher/package.json','utf8')).version")"
+          if [ -z "$launcher" ]; then
+            echo "::error::could not read the obsidian-launcher version"
+            exit 1
+          fi
+          echo "launcher=$launcher" >> "$GITHUB_OUTPUT"
+          echo "OBSIDIAN_CACHE=$HOME/.cache/dse-lifecycle-obsidian" >> "$GITHUB_ENV"
+
+      # Restore only: this probe never writes a cache.
+      - name: Restore Obsidian download cache
+        id: obsidian-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.OBSIDIAN_CACHE }}
+          key: dse-lifecycle-obsidian-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.app }}-${{ steps.pin.outputs.installer }}-launcher-${{ steps.pin.outputs.launcher }}
+
+      - name: GH347 host line
+        shell: bash
+        env:
+          CACHE_HIT: ${{ steps.obsidian-cache.outputs.cache-hit == 'true' && 'yes' || 'no' }}
+        run: |
+          cpu="$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//')"
+          echo "GH347-HOST cell=${{ matrix.arm }}-c${{ matrix.copy }} attempt=${{ github.run_attempt }} nproc=$(nproc) kernel=$(uname -r) cpu=\"$cpu\" loadavg=\"$(cut -d' ' -f1-3 /proc/loadavg)\" cache-hit=$CACHE_HIT" | tee "$RUNNER_TEMP/gh347.log"
+
+      - name: Lifecycle (real Obsidian), ${{ matrix.arm }}
+        timeout-minutes: 15
+        shell: bash
+        env:
+          TMPDIR: ${{ runner.temp }}/lifecycle
+          ARM: ${{ matrix.arm }}
+        run: |
+          mkdir -p "$TMPDIR"
+          case "$ARM" in
+            new)    harness=new; arg=--part=2/7 ;;
+            old-L1) harness=old; arg=--only=G-S11; export GH347_HOLD_SVS=500 ;;
+            new-L1) harness=new; arg=--only=G-S11; export GH347_HOLD_SVS=500 ;;
+            old-L0) harness=old; arg=--only=G-S11; export GH347_POLL=1 ;;
+            new-L0) harness=new; arg=--only=G-S11; export GH347_POLL=1 ;;
+            *) echo "unknown arm $ARM"; exit 2 ;;
+          esac
+          { npm run build-no-check && node "visual-harness/obsidian-lifecycle.gh347-gh-$harness.mjs" "$arg"; } 2>&1 | tee -a "$RUNNER_TEMP/gh347.log"
+
+      - name: Upload log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.arm }}-c${{ matrix.copy }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gh347.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload failure shots
+        if: ${{ failure() || cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.arm }}-c${{ matrix.copy }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lifecycle/dse-obsidian-lifecycle-*/shots/
+          if-no-files-found: warn
+          retention-days: 14
