@@ -165,6 +165,9 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   `develop` `16d204f3` by the same five steps, with matching hashes, and dse `main` went
   `052e838a..16d204f3`. A PR that would turn a requested patch into a minor is held and reported,
   not merged.
+- **2026-12-23:** Scott, in-session: "you can ship the 332 hotfix". 7.0.5 was released the same
+  day at `c764bc5b` with that one fix. Lifecycle, e2e, shots and freeze were taken from Plugin CI
+  on the release commit (all four are CI jobs now), not re-run locally.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
