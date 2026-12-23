@@ -83,6 +83,10 @@ go under an *Internal* sub-heading.
 
   *Internal:* DSE plugin: the real-Obsidian lifecycle gate runs in Plugin CI again, on every pull request and every push to `develop` and `main` (the `lifecycle-part` jobs and the `lifecycle` check, draw-steel-elements #333).
 
+## 2026-12-23 — DSE plugin 7.0.7 released (draw-steel-elements e3815d85)
+
+- **DSE plugin 7.0.7: two cards in one embed or hover preview both keep saving (draw-steel-elements #340).** Before, in an embed or hover preview of a heading or block with two cards that save (two counters, or a counter and a stamina bar), a change on one stopped the other from saving until the note was reopened.
+
 ## 2026-12-23 — DSE plugin 7.0.6 released (draw-steel-elements ab65144c)
 
 - **DSE plugin 7.0.6: two fixes from community contributor LegendaryGatz (draw-steel-elements #343, #344).** The Initiative Tracker's Stamina and Conditions windows name the creature they are for ("Ogre #2 Stamina", "Ogre #2 - Conditions"; #240), and field suggestions inside a `ds-*` block leave out the fields the block already has, so picking one never writes a duplicate (#281).
