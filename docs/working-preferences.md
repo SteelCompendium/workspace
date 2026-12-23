@@ -168,6 +168,9 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
 - **2026-12-23:** Scott, in-session: "you can ship the 332 hotfix". 7.0.5 was released the same
   day at `c764bc5b` with that one fix. Lifecycle, e2e, shots and freeze were taken from Plugin CI
   on the release commit (all four are CI jobs now), not re-run locally.
+- **2026-12-23:** Scott, in-session: "Merge PRs that are ready and cut a new release for them. 345
+  can be included as well with you fix." #343, #344 and #345 were merged and 7.0.6 was released
+  the same day at `ab65144c`.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
