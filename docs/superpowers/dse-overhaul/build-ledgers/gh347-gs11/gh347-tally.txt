@@ -1,0 +1,44 @@
+== new: job conclusions {'success': 40}; logs 40: 40 green, 0 red, no done line []; scenarios ok 640/640; cache-hit {'yes': 40}; cpu {'INTEL(R) XEON(R) PLATINUM 8573C': 7, 'Intel(R) Xeon(R) 6975P-C': 7, 'AMD EPYC 9V45 96-Core Processor': 7, 'AMD EPYC 9V74 80-Core Processor': 8, 'AMD EPYC 7763 64-Core Processor': 7, 'Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz': 2, 'Intel(R) Xeon(R) 6973P-C': 2}
+  helper pins 200, first-look misses 0 (cells with a miss: 0); by (label, kind): {}; ms until there on a miss: n=0
+  stamped->view ms, all: n=280 min=0 median=1.0 max=3; missing 0
+  stamped->view ms, first pin of a cell: n=40 min=0 median=1.0 max=1; missing 0
+  stamped->view ms, later pins: n=240 min=0 median=1.0 max=3; missing 0
+  stamped->panel ms, all: n=280 min=4 median=7.0 max=12; missing 0
+  stamped->panel ms, first pin of a cell: n=40 min=5 median=7.0 max=8; missing 0
+  stamped->panel ms, later pins: n=240 min=4 median=7.0 max=12; missing 0
+== old-L1: job conclusions {'failure': 5}; logs 5: 0 green, 5 red, no done line []; scenarios ok 0/5; cache-hit {'yes': 5}; cpu {'Intel(R) Xeon(R) 6975P-C': 4, 'AMD EPYC 7763 64-Core Processor': 1}
+  FAIL c1: OBSIDIAN-LIFECYCLE G-S11 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+  FAIL c2: OBSIDIAN-LIFECYCLE G-S11 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+  FAIL c3: OBSIDIAN-LIFECYCLE G-S11 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+  FAIL c4: OBSIDIAN-LIFECYCLE G-S11 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+  FAIL c5: OBSIDIAN-LIFECYCLE G-S11 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+  stamped->view ms, all: n=0; missing 5
+  stamped->view ms, first pin of a cell: n=0; missing 5
+  stamped->view ms, later pins: n=0; missing 0
+  stamped->panel ms, all: n=0; missing 5
+  stamped->panel ms, first pin of a cell: n=0; missing 5
+  stamped->panel ms, later pins: n=0; missing 0
+== new-L1: job conclusions {'success': 5}; logs 5: 5 green, 0 red, no done line []; scenarios ok 5/5; cache-hit {'yes': 5}; cpu {'AMD EPYC 7763 64-Core Processor': 2, 'AMD EPYC 9V74 80-Core Processor': 1, 'INTEL(R) XEON(R) PLATINUM 8573C': 1, 'Intel(R) Xeon(R) 6975P-C': 1}
+  helper pins 10, first-look misses 10 (cells with a miss: 5); by (label, kind): {('Lifecycle/callout.md', 'no-leaf'): 5, ('Lifecycle/nested.md', 'no-leaf'): 5}; ms until there on a miss: n=10 min=412 median=422.0 max=490
+  stamped->view ms, all: n=10 min=502 median=507.5 max=510; missing 0
+  stamped->view ms, first pin of a cell: n=5 min=502 median=508 max=510; missing 0
+  stamped->view ms, later pins: n=5 min=502 median=507 max=509; missing 0
+  stamped->panel ms, all: n=10 min=506 median=512.5 max=517; missing 0
+  stamped->panel ms, first pin of a cell: n=5 min=509 median=514 max=517; missing 0
+  stamped->panel ms, later pins: n=5 min=506 median=510 max=513; missing 0
+== old-L0: job conclusions {'success': 9, 'failure': 1}; logs 10: 9 green, 1 red, no done line []; scenarios ok 9/10; cache-hit {'yes': 10}; cpu {'Intel(R) Xeon(R) 6975P-C': 5, 'AMD EPYC 9V74 80-Core Processor': 1, 'INTEL(R) XEON(R) PLATINUM 8573C': 1, 'AMD EPYC 7763 64-Core Processor': 2, 'AMD EPYC 9V45 96-Core Processor': 1}
+  FAIL c10: OBSIDIAN-LIFECYCLE G-S11 FAIL: page eval failed: TypeError: Cannot read properties of undefined (reading 'view')
+  stamped->view ms, all: n=18 min=0 median=1.0 max=2; missing 0
+  stamped->view ms, first pin of a cell: n=9 min=0 median=1 max=2; missing 0
+  stamped->view ms, later pins: n=9 min=0 median=1 max=1; missing 0
+  stamped->panel ms, all: n=18 min=5 median=7.0 max=10; missing 0
+  stamped->panel ms, first pin of a cell: n=9 min=7 median=8 max=10; missing 0
+  stamped->panel ms, later pins: n=9 min=5 median=7 max=9; missing 0
+== new-L0: job conclusions {'success': 10}; logs 10: 10 green, 0 red, no done line []; scenarios ok 10/10; cache-hit {'yes': 10}; cpu {'Intel(R) Xeon(R) 6975P-C': 4, 'AMD EPYC 9V45 96-Core Processor': 1, 'AMD EPYC 9V74 80-Core Processor': 4, 'AMD EPYC 7763 64-Core Processor': 1}
+  helper pins 20, first-look misses 0 (cells with a miss: 0); by (label, kind): {}; ms until there on a miss: n=0
+  stamped->view ms, all: n=20 min=0 median=1.0 max=2; missing 0
+  stamped->view ms, first pin of a cell: n=10 min=1 median=1.0 max=2; missing 0
+  stamped->view ms, later pins: n=10 min=0 median=1.0 max=1; missing 0
+  stamped->panel ms, all: n=20 min=6 median=7.5 max=9; missing 0
+  stamped->panel ms, first pin of a cell: n=10 min=7 median=8.0 max=9; missing 0
+  stamped->panel ms, later pins: n=10 min=6 median=6.5 max=9; missing 0

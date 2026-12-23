@@ -1,0 +1,57 @@
+== all pins
+  stamp_minus_command  n=30 min=1 median=2.0 max=8
+  viewConstructed      n=30 min=-2 median=1.0 max=4
+  svsDone              n=30 min=3 median=9.5 max=20
+  revealDone           n=30 min=6 median=10.0 max=24
+  addPanel             n=30 min=6 median=10.0 max=24
+  rtt                  n=30 min=0.47 median=0.855 max=3.11
+  command->addPanel    n=30 min=9 median=12.0 max=29
+  command->view        n=30 min=2 median=3.0 max=8
+== first pin of a session
+  stamp_minus_command  n=6 min=2 median=3.0 max=5
+  viewConstructed      n=6 min=0 median=1.0 max=4
+  svsDone              n=6 min=3 median=5.0 max=13
+  revealDone           n=6 min=7 median=11.0 max=24
+  addPanel             n=6 min=7 median=11.0 max=24
+  rtt                  n=6 min=0.65 median=1.05 max=2.04
+  command->addPanel    n=6 min=10 median=13.5 max=29
+  command->view        n=6 min=3 median=3.5 max=8
+== later pins
+  stamp_minus_command  n=24 min=1 median=2.0 max=8
+  viewConstructed      n=24 min=-2 median=1.0 max=2
+  svsDone              n=24 min=6 median=10.0 max=20
+  revealDone           n=24 min=6 median=10.0 max=21
+  addPanel             n=24 min=6 median=10.0 max=21
+  rtt                  n=24 min=0.47 median=0.78 max=3.11
+  command->addPanel    n=24 min=9 median=12.0 max=26
+  command->view        n=24 min=2 median=3.0 max=7
+GH347-MEASURE {"pin":1,"rel":"Lifecycle/crlf.md","rtt":1.89,"stamp_minus_command":4,"svsCall":3,"viewConstructed":4,"svsDone":13,"revealDone":22,"addPanel":22}
+GH347-MEASURE {"pin":2,"rel":"Lifecycle/callout.md","rtt":1.74,"stamp_minus_command":8,"svsCall":-1,"viewConstructed":-1,"svsDone":17,"revealDone":18,"addPanel":18}
+GH347-MEASURE {"pin":3,"rel":"Lifecycle/nested.md","rtt":1.89,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":16,"revealDone":16,"addPanel":16}
+GH347-MEASURE {"pin":4,"rel":"Lifecycle/straycr-twins.md","rtt":1.77,"stamp_minus_command":4,"svsCall":1,"viewConstructed":1,"svsDone":20,"revealDone":21,"addPanel":21}
+GH347-MEASURE {"pin":5,"rel":"Lifecycle/straycr-cronly.md","rtt":3.1,"stamp_minus_command":4,"svsCall":1,"viewConstructed":1,"svsDone":17,"revealDone":17,"addPanel":17}
+GH347-MEASURE {"pin":1,"rel":"Lifecycle/crlf.md","rtt":2.04,"stamp_minus_command":5,"svsCall":2,"viewConstructed":3,"svsDone":13,"revealDone":24,"addPanel":24}
+GH347-MEASURE {"pin":2,"rel":"Lifecycle/callout.md","rtt":3.11,"stamp_minus_command":8,"svsCall":-2,"viewConstructed":-2,"svsDone":15,"revealDone":15,"addPanel":15}
+GH347-MEASURE {"pin":3,"rel":"Lifecycle/nested.md","rtt":0.95,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":10,"revealDone":10,"addPanel":10}
+GH347-MEASURE {"pin":4,"rel":"Lifecycle/straycr-twins.md","rtt":0.58,"stamp_minus_command":2,"svsCall":1,"viewConstructed":1,"svsDone":14,"revealDone":14,"addPanel":14}
+GH347-MEASURE {"pin":5,"rel":"Lifecycle/straycr-cronly.md","rtt":0.77,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":11,"revealDone":11,"addPanel":11}
+GH347-MEASURE {"pin":1,"rel":"Lifecycle/crlf.md","rtt":1.08,"stamp_minus_command":3,"svsCall":0,"viewConstructed":0,"svsDone":3,"revealDone":8,"addPanel":8}
+GH347-MEASURE {"pin":2,"rel":"Lifecycle/callout.md","rtt":0.53,"stamp_minus_command":1,"svsCall":1,"viewConstructed":2,"svsDone":10,"revealDone":10,"addPanel":10}
+GH347-MEASURE {"pin":3,"rel":"Lifecycle/nested.md","rtt":1.2,"stamp_minus_command":3,"svsCall":-1,"viewConstructed":-1,"svsDone":6,"revealDone":6,"addPanel":6}
+GH347-MEASURE {"pin":4,"rel":"Lifecycle/straycr-twins.md","rtt":0.65,"stamp_minus_command":2,"svsCall":0,"viewConstructed":0,"svsDone":7,"revealDone":7,"addPanel":7}
+GH347-MEASURE {"pin":5,"rel":"Lifecycle/straycr-cronly.md","rtt":0.73,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":8,"revealDone":8,"addPanel":8}
+GH347-MEASURE {"pin":1,"rel":"Lifecycle/crlf.md","rtt":1,"stamp_minus_command":3,"svsCall":-1,"viewConstructed":0,"svsDone":3,"revealDone":7,"addPanel":7}
+GH347-MEASURE {"pin":2,"rel":"Lifecycle/callout.md","rtt":0.83,"stamp_minus_command":3,"svsCall":-1,"viewConstructed":-1,"svsDone":8,"revealDone":8,"addPanel":8}
+GH347-MEASURE {"pin":3,"rel":"Lifecycle/nested.md","rtt":1.08,"stamp_minus_command":2,"svsCall":-1,"viewConstructed":0,"svsDone":7,"revealDone":7,"addPanel":7}
+GH347-MEASURE {"pin":4,"rel":"Lifecycle/straycr-twins.md","rtt":0.57,"stamp_minus_command":3,"svsCall":-1,"viewConstructed":0,"svsDone":9,"revealDone":9,"addPanel":9}
+GH347-MEASURE {"pin":5,"rel":"Lifecycle/straycr-cronly.md","rtt":0.49,"stamp_minus_command":2,"svsCall":1,"viewConstructed":1,"svsDone":11,"revealDone":12,"addPanel":12}
+GH347-MEASURE {"pin":1,"rel":"Lifecycle/crlf.md","rtt":1.02,"stamp_minus_command":3,"svsCall":1,"viewConstructed":1,"svsDone":4,"revealDone":9,"addPanel":9}
+GH347-MEASURE {"pin":2,"rel":"Lifecycle/callout.md","rtt":0.72,"stamp_minus_command":2,"svsCall":1,"viewConstructed":1,"svsDone":8,"revealDone":9,"addPanel":9}
+GH347-MEASURE {"pin":3,"rel":"Lifecycle/nested.md","rtt":1.17,"stamp_minus_command":2,"svsCall":1,"viewConstructed":1,"svsDone":8,"revealDone":8,"addPanel":8}
+GH347-MEASURE {"pin":4,"rel":"Lifecycle/straycr-twins.md","rtt":0.64,"stamp_minus_command":4,"svsCall":-1,"viewConstructed":0,"svsDone":8,"revealDone":8,"addPanel":8}
+GH347-MEASURE {"pin":5,"rel":"Lifecycle/straycr-cronly.md","rtt":0.47,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":8,"revealDone":8,"addPanel":8}
+GH347-MEASURE {"pin":1,"rel":"Lifecycle/crlf.md","rtt":0.65,"stamp_minus_command":2,"svsCall":1,"viewConstructed":1,"svsDone":6,"revealDone":13,"addPanel":13}
+GH347-MEASURE {"pin":2,"rel":"Lifecycle/callout.md","rtt":0.88,"stamp_minus_command":2,"svsCall":1,"viewConstructed":1,"svsDone":12,"revealDone":12,"addPanel":12}
+GH347-MEASURE {"pin":3,"rel":"Lifecycle/nested.md","rtt":0.79,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":15,"revealDone":16,"addPanel":16}
+GH347-MEASURE {"pin":4,"rel":"Lifecycle/straycr-twins.md","rtt":0.74,"stamp_minus_command":1,"svsCall":1,"viewConstructed":1,"svsDone":14,"revealDone":14,"addPanel":14}
+GH347-MEASURE {"pin":5,"rel":"Lifecycle/straycr-cronly.md","rtt":0.59,"stamp_minus_command":3,"svsCall":0,"viewConstructed":0,"svsDone":9,"revealDone":9,"addPanel":9}

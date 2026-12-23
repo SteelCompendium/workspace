@@ -1,0 +1,243 @@
+diff --git a/tmp/claude-1000/s/064837149387/scratchpad/gh347-r1/new.mjs b/home/scott/code/steelCompendium/worktrees/gh347-gs11/draw-steel-elements/visual-harness/obsidian-lifecycle.gh347-gh-new.mjs
+index cafbc63b..cd8c8fff 100644
+--- a/tmp/claude-1000/s/064837149387/scratchpad/gh347-r1/new.mjs
++++ b/home/scott/code/steelCompendium/worktrees/gh347-gs11/draw-steel-elements/visual-harness/obsidian-lifecycle.gh347-gh-new.mjs
+@@ -1065,7 +1065,17 @@ function makeHarness(cdp) {
+ 		// #347: "Send block to sidebar" stamps the note BEFORE the sidebar leaf and its panel exist. Wait here, right after the stamp,
+ 		// before reading `getLeavesOfType('dse-sidebar')[0].view`. Only a loaded DSE sidebar view has `panels` (a deferred leaf's
+ 		// getState() can name panels that are not mounted).
+-		sidebarPanel: (label) => t.waitFor(`(app.workspace.getLeavesOfType('dse-sidebar')[0]?.view?.panels?.length ?? 0) > 0`, `${label}: a panel in the sidebar`),
++		sidebarPanel: async (label) => {
++			const has = `(app.workspace.getLeavesOfType('dse-sidebar')[0]?.view?.panels?.length ?? 0) > 0`;
++			const t0 = Date.now();
++			await t.ev('true'); // one round trip, as the old harness's Math.random restore before its read
++			const first = await t.ev(`({ leaf: !!app.workspace.getLeavesOfType('dse-sidebar')[0], panel: ${has} })`);
++			if (!first.panel) {
++				await sleep(80);
++				await t.waitFor(has, `${label}: a panel in the sidebar`);
++			}
++			console.log(`GH347-PIN ${JSON.stringify({ label, miss: first.panel ? null : first.leaf ? 'leaf-without-panel' : 'no-leaf', ms: Date.now() - t0 })}`);
++		},
+ 		async open(rel, leafExpr = 'app.workspace.getMostRecentLeaf()') {
+ 			await t.ev(`(async () => { const leaf = ${leafExpr}; await leaf.setViewState({ type: 'markdown', state: { file: ${JSON.stringify(rel)}, mode: 'preview' }, active: true }); })()`);
+ 			await t.waitFor(`(${leafExpr})?.view?.file?.path === ${JSON.stringify(rel)}`, `open ${rel}`);
+@@ -3592,7 +3602,7 @@ const SCENARIOS = [
+ 				const t0 = Date.now();
+ 				while (!pred(t.read(rel))) {
+ 					if (Date.now() - t0 > 15000) throw new Error(`timed out waiting for ${what}; disk is ${JSON.stringify(t.read(rel))}`);
+-					await sleep(100);
++					await sleep(what === 'the anchor stamp' ? G347.poll : 100);
+ 				}
+ 			};
+ 			const check = (label, text, value) => {
+@@ -3685,7 +3695,7 @@ const SCENARIOS = [
+ 					const t0 = Date.now();
+ 					while (!pred(t.read(rel))) {
+ 						if (Date.now() - t0 > 15000) throw new Error(`${rel}: timed out waiting for ${what}; disk is ${JSON.stringify(t.read(rel))}`);
+-						await sleep(100);
++						await sleep(what === 'the anchor stamp' ? G347.poll : 100);
+ 					}
+ 				};
+ 				const checkShape = (label, text) => {
+@@ -3716,6 +3726,7 @@ const SCENARIOS = [
+ 				t.expect(stamped === expectedStamp, `${rel}: the stamp is not exactly one prefixed anchor line inside the block:\n got  ${JSON.stringify(stamped)}\n want ${JSON.stringify(expectedStamp)}`);
+ 				const held = await t.ev(`app.workspace.getLeavesOfType('dse-sidebar')[0].view.getState().panels.map((p) => p.anchorId)`);
+ 				t.expect(held.length === 1 && held[0] === id, `${rel}: the panel holds ${JSON.stringify(held)} but disk has anchor ${JSON.stringify(id)}`);
++				if (process.env.GH347_THROW === '1') throw new Error('GH347 forced failure after the first pin');
+ 
+ 				// 2. Click Increase INSIDE the sidebar panel: the write goes through SidebarBlockHost.
+ 				const panelCounter = `Array.from(app.workspace.getLeavesOfType('dse-sidebar')[0].view.containerEl.querySelectorAll('[data-dse-element="counter"]')).find((x) => x.isConnected)`;
+@@ -3749,7 +3760,7 @@ const SCENARIOS = [
+ 				const t0 = Date.now();
+ 				while (!pred(t.read(rel))) {
+ 					if (Date.now() - t0 > 15000) throw new Error(`${rel}: timed out waiting for ${what}; disk is ${JSON.stringify(t.read(rel))}`);
+-					await sleep(100);
++					await sleep(what === 'the anchor stamp' ? G347.poll : 100);
+ 				}
+ 			};
+ 			/** `which` = index of the block that must hold current_value 11, every other block still 10. */
+@@ -9732,6 +9743,143 @@ async function resolveObsidian() {
+ 	};
+ }
+ 
++// ---------------------------------------------------------------------------- GH347 scratch instrumentation (never committed)
++const G347 = {
++	poll: Number(process.env.GH347_POLL ?? 100),
++	holdSvs: Number(process.env.GH347_HOLD_SVS ?? 0),
++	holdSvsCount: Number(process.env.GH347_HOLD_SVS_COUNT ?? 1000),
++	holdReveal: Number(process.env.GH347_HOLD_REVEAL ?? 0),
++	measure: process.env.GH347_MEASURE === '1',
++	spin: process.env.GH347_SPIN === '1',
++};
++async function gh347Install(t) {
++	console.log(`GH347-LEVERS ${JSON.stringify(G347)} load=${os.loadavg()[0].toFixed(2)}`);
++	if (G347.spin) {
++		// How wide is the window a CDP eval can actually SEE? After the command, evals are fired back to back (no sleep) until the panel
++		// exists; counted: the ones SENT after node saw the stamp on disk that found no leaf, or a leaf with no panel.
++		const ev = t.ev.bind(t);
++		t.ev = async (expr) => {
++			if (!expr.includes("executeCommandById('draw-steel-elements:send-block-to-sidebar')")) return ev(expr);
++			const rel = await ev('app.workspace.getActiveFile()?.path ?? null');
++			const out = await ev(expr);
++			const r = { rel, samples: 0, beforeStamp: 0, noLeaf: 0, noPanel: 0, msStampToPanelSeen: null };
++			let seen = 0;
++			const t0 = Date.now();
++			while (Date.now() - t0 < 5000) {
++				if (!seen && fs.readFileSync(path.join(vault, rel), 'utf8').includes('_dse_anchor:')) seen = performance.now();
++				const onDisk = seen > 0;
++				const x = await ev(`(() => { const l = app.workspace.getLeavesOfType('dse-sidebar')[0]; return { leaf: !!l, panels: l?.view?.panels?.length ?? 0 }; })()`);
++				r.samples++;
++				if (x.panels > 0) { if (seen) r.msStampToPanelSeen = +(performance.now() - seen).toFixed(2); break; }
++				if (!onDisk) r.beforeStamp++;
++				else if (!x.leaf) r.noLeaf++;
++				else r.noPanel++;
++			}
++			console.log(`GH347-SPIN ${JSON.stringify(r)}`);
++			return out;
++		};
++	}
++	G347.win = true;
++	G347.t = t;
++	await t.ev(`(() => {
++		const G = window.__gh347 = { ev: [], held: 0 };
++		const rec = (k, x) => G.ev.push(Object.assign({ k, t: Date.now() }, x || {}));
++		const proto = Object.getPrototypeOf(app.workspace.getMostRecentLeaf());
++		const svs = proto.setViewState;
++		proto.setViewState = async function (vs, es) {
++			if (vs?.type !== 'dse-sidebar') return svs.call(this, vs, es);
++			rec('svs-call');
++			if (${G347.holdSvs} > 0 && G.held < ${G347.holdSvsCount}) { G.held++; rec('svs-held'); await new Promise((r) => setTimeout(r, ${G347.holdSvs})); }
++			const out = await svs.call(this, vs, es);
++			rec('svs-done');
++			return out;
++		};
++		const ws = app.workspace;
++		const reveal = ws.revealLeaf;
++		ws.revealLeaf = async function (leaf) {
++			const side = leaf?.view?.getViewType?.() === 'dse-sidebar';
++			if (side) rec('reveal-call');
++			if (side && ${G347.holdReveal} > 0) await new Promise((r) => setTimeout(r, ${G347.holdReveal}));
++			const out = await reveal.call(this, leaf);
++			if (side) rec('reveal-done');
++			return out;
++		};
++		const vr = app.viewRegistry;
++		const factory = vr.viewByType['dse-sidebar'];
++		vr.viewByType['dse-sidebar'] = (leaf) => {
++			const v = factory(leaf);
++			rec('view-constructed');
++			const add = v.addPanel;
++			v.addPanel = function (st) { rec('addPanel'); return add.call(this, st); };
++			return v;
++		};
++		const vp = app.vault.process;
++		app.vault.process = async function (file, fn, o) {
++			let stamped = false;
++			const out = await vp.call(this, file, (c) => { const n = fn(c); if (!c.includes('_dse_anchor:') && n.includes('_dse_anchor:')) stamped = true; return n; }, o);
++			if (stamped) rec('stamped');
++			return out;
++		};
++		const exec = app.commands.executeCommandById;
++		app.commands.executeCommandById = function (id) { if (id === 'draw-steel-elements:send-block-to-sidebar') rec('command'); return exec.apply(this, arguments); };
++		return true;
++	})()`);
++	if (!G347.measure) return;
++	// Measure mode: node watches the pinned note with a 1 ms readFileSync poll, started BEFORE the command; the scenario is then held
++	// for 1.5 s (so its own reads cannot disturb the numbers) and one line per pin is printed.
++	const ev = t.ev.bind(t);
++	let pin = 0;
++	t.ev = async (expr) => {
++		if (!expr.includes("executeCommandById('draw-steel-elements:send-block-to-sidebar')")) return ev(expr);
++		const rel = await ev('app.workspace.getActiveFile()?.path ?? null');
++		const rtt = [];
++		for (let i = 0; i < 3; i++) { const a = performance.now(); await ev('1'); rtt.push(+(performance.now() - a).toFixed(2)); }
++		const mark = await ev('window.__gh347.ev.length');
++		let seen = 0;
++		let stop = false;
++		const watch = (async () => {
++			while (!stop && !seen) {
++				if (fs.readFileSync(path.join(vault, rel), 'utf8').includes('_dse_anchor:')) seen = Date.now();
++				else await sleep(1);
++			}
++		})();
++		const out = await ev(expr);
++		await sleep(1500);
++		stop = true;
++		await watch;
++		const rec = (await ev(`window.__gh347.ev.slice(${mark})`)) ?? [];
++		const at = (k) => rec.find((e) => e.k === k)?.t;
++		const d = (k) => (at(k) === undefined || !seen ? null : at(k) - seen);
++		console.log(`GH347-MEASURE ${JSON.stringify({ pin: ++pin, rel, rtt: rtt.sort((a, b) => a - b)[1], stamp_minus_command: seen ? seen - at('command') : null, svsCall: d('svs-call'), viewConstructed: d('view-constructed'), svsDone: d('svs-done'), revealDone: d('reveal-done'), addPanel: d('addPanel') })}`);
++		return out;
++	};
++}
++
++if (process.env.GH347_PROBE) SCENARIOS.push({
++	id: 'GH347-P',
++	async run(t) {
++		const variant = process.env.GH347_PROBE; // same | diff
++		const rel = 'Lifecycle/gh347-probe.md';
++		const text = `# probe\n\n${COUNTER(10, 'Alpha')}\n\nMID\n\n${COUNTER(20, 'Beta')}\n`;
++		await t.ev(`(async () => { for (const l of app.workspace.getLeavesOfType('dse-sidebar')) l.detach(); await app.vault.create(${JSON.stringify(rel)}, ${JSON.stringify(text)}); })()`);
++		await t.sleep(500);
++		await t.ev(`(async () => { await (${LC_LEAF}).setViewState({ type: 'markdown', state: { file: ${JSON.stringify(rel)}, mode: 'source', source: false }, active: true }); })()`);
++		await t.sleep(1500);
++		const lines = text.split('\n');
++		const a = lines.indexOf('name: Alpha');
++		const b = variant === 'diff' ? lines.indexOf('name: Beta') : a;
++		const rightTypes = `(() => { const out = []; app.workspace.iterateAllLeaves((l) => { if (l.getRoot() === app.workspace.rightSplit) out.push(l.view.getViewType()); }); return out; })()`;
++		const before = await t.ev(rightTypes);
++		const m = await t.mark();
++		const ran = await t.ev(`(() => { const ed = (${LC_LEAF}).view.editor; const c = 'draw-steel-elements:send-block-to-sidebar'; ed.setCursor({ line: ${a}, ch: 0 }); const r1 = app.commands.executeCommandById(c); ed.setCursor({ line: ${b}, ch: 0 }); const r2 = app.commands.executeCommandById(c); return [r1, r2]; })()`);
++		await t.sleep(3000);
++		const leaves = await t.ev(`app.workspace.getLeavesOfType('dse-sidebar').map((l) => ({ panels: (l.view.getState?.()?.panels ?? []).map((p) => ({ alias: p.alias, anchorId: p.anchorId })), mounted: Array.from(l.view.containerEl.querySelectorAll('[data-dse-element="counter"] .dse-counter__name')).map((n) => n.textContent), shown: l.view.containerEl.isShown() }))`);
++		console.log(`GH347-PROBE ${JSON.stringify({ variant, hold: G347.holdSvs, ran, rightBefore: before, rightAfter: await t.ev(rightTypes), leaves, note: t.read(rel), notices: await t.noticesSince(m), errors: await t.errorsSince(m) })}`);
++		await t.ev(`(async () => { for (const l of app.workspace.getLeavesOfType('dse-sidebar')) l.detach(); await app.vault.delete(app.vault.getAbstractFileByPath(${JSON.stringify(rel)})); })()`);
++		return `probe ${variant} hold=${G347.holdSvs}`;
++	},
++});
++
+ // ---------------------------------------------------------------------------- main
+ async function main() {
+ 	// DSE_LIFECYCLE_BUNDLE: take the built plugin from another dir (used to prove the gate
+@@ -9848,16 +9996,32 @@ async function main() {
+ 		await t.waitFor('window.__lcFirstFrame === true', "the window's first animation frame", 30000);
+ 		await sleep(800);
+ 		await t.ev(PAGE_HELPERS);
++		await gh347Install(t);
+ 		const version = await t.ev('require("electron").ipcRenderer.sendSync("version")');
+ 		t.obsidianVersion = version; // SC-719: scenarios whose expectation depends on the running Obsidian (G-S112's hover slice) read it here
+ 		// SC-719 r3 INFO-4: the asar is chosen by its file NAME; a pin that names a file holding another version must not run (before any scenario)
+ 		if (ob.expectVersion !== undefined && version !== ob.expectVersion) envFail(`${ob.expectedBy} launched Obsidian ${version}: the pinned file does not hold the version it is named for`);
+ 		console.log(`OBSIDIAN-LIFECYCLE start: obsidian ${version} [${ob.label}], display ${x.display}, port ${PORT}, ${selected.length} scenario(s)`);
++		const gh347Windows = async (id) => {
++			try {
++				const ev = (await t.ev('window.__gh347 ? window.__gh347.ev.splice(0) : []')) ?? [];
++				const pins = [];
++				ev.forEach((e, i) => {
++					if (e.k !== 'stamped') return;
++					const after = (k) => { const h = ev.slice(i + 1).find((x) => x.k === k); return h ? h.t - e.t : null; };
++					pins.push({ view: after('view-constructed'), panel: after('addPanel') });
++				});
++				if (pins.length) console.log(`GH347-WIN ${JSON.stringify({ id, pins })}`);
++			} catch {
++				/* best effort */
++			}
++		};
+ 		for (const s of selected) {
+ 			try {
+ 				const summary = await s.run(t);
+ 				ok++;
+ 				console.log(`OBSIDIAN-LIFECYCLE ${s.id} ok (${summary})`);
++				await gh347Windows(s.id);
+ 			} catch (e) {
+ 				// SC-343 fix round 2 (Minor-6): a SIGINT/SIGTERM kills Obsidian, which closes
+ 				// the CDP socket and fails whatever scenario is mid-run — that's the signal
+@@ -9866,6 +10030,7 @@ async function main() {
+ 				// run (exit 2), not a batch of fake FAILs.
+ 				if (shuttingDownOnSignal) break;
+ 				failed++;
++				await gh347Windows(s.id);
+ 				let shotPath = '';
+ 				try {
+ 					shotPath = ` [shot ${await t.shot(`${s.id}-FAIL`)}]`;
