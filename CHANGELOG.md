@@ -83,6 +83,12 @@ go under an *Internal* sub-heading.
 
   *Internal:* DSE plugin: the real-Obsidian lifecycle gate runs in Plugin CI again, on every pull request and every push to `develop` and `main` (the `lifecycle-part` jobs and the `lifecycle` check, draw-steel-elements #333).
 
+## 2026-12-23 — DSE plugin 7.0.6 released (draw-steel-elements ab65144c)
+
+- **DSE plugin 7.0.6: two fixes from community contributor LegendaryGatz (draw-steel-elements #343, #344).** The Initiative Tracker's Stamina and Conditions windows name the creature they are for ("Ogre #2 Stamina", "Ogre #2 - Conditions"; #240), and field suggestions inside a `ds-*` block leave out the fields the block already has, so picking one never writes a duplicate (#281).
+
+  *Internal:* a full `npm run shots` deletes the last run's print PNGs first, so the freeze check can no longer pass on a stale file (#345, #330).
+
 ## 2026-12-23 — DSE plugin 7.0.5 released (draw-steel-elements c764bc5b)
 
 - **DSE plugin 7.0.5: the menu panel above a card stays under the pointer after + or -, in a hover preview and in Reading view (draw-steel-elements #332).** Before, the panel disappeared from under the pointer about half a second after the press, when the change was saved; a click on the Edit pencil then went through to the text behind, and in a hover preview that turned the preview into a source editor. In a Live Preview pane the panel still disappears (#334).
