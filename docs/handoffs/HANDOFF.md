@@ -16,6 +16,15 @@
 > **2026-11-27 — project wind-down.** Scott: MCDM said he needs to shut down (their community policy bars AI use). Plan: finish the DSE 7.0.0 release. **Revised 2026-12-10, Scott: "The deferred tickets will be worked on after 7.0.0 - do not delete them"** — keep every `Deferred from 7.0.0` ticket, worktree and branch. Both home pages (steelcompendium.io and /v2) now carry a "no longer actively developed" notice (v2 `457b617f5d`, org site `2e587120`, workspace `c34ec65f`; deployed and checked live). **2026-12-12, Scott, asked whether the plugin README, docs or release notes should get that line:** "skip for now. I will likely make a few hotfix releases in the coming weeks/months. Also others has asked to make PRs and I said I would merge". So no notice in the plugin. Hotfix releases after 7.0.0 are expected, and community PRs will be merged.
 
 
+### 2026-12-23 — draw-steel-elements#340: two cards in one embed or hover preview both keep saving (LANDED 2026-12-23, dse develop `f657ae67`; after 7.0.6, NOT released)
+Goal: with two different counters in one embedded or hovered section, a + on one stopped the other from saving until the note was reopened (clicks lost).
+- **Cause:** after Alpha saves, Obsidian keeps Beta's card and gives it the new section text. `rebaseCardPin`'s drawn-from check (SC-607) laid that new text over the note as it was when the card was mounted, so it never matched again and every write was refused. Any two cards that save, all four places (embed and hover, Reading view and Live Preview).
+- **Fix:** the snapshot keeps the section text and the card's line of the mount too, and those are compared. The strict line map and the twin rule still decide. The review found one regression in the first version (a save landing 220-285 ms after a hover starts), fixed in the last commit. Rule: dse-verify, "The part of the MOUNT, not of now".
+- **Proof:** unfixed, jest 25 of 33 red and all 6 cells of the new lifecycle scenario `G-S340` red; fixed, all green. Randomized model, 120,000 sequences: no outside edit overwritten.
+- **Accepted:** residual R2 (SC-621: the drawn section deleted while an identical one takes its name) can now also happen after another card's save, as it always could without one.
+- **Filed:** #350 (two rare hover sequences still refused until reopened, as before). Not verified: Obsidian 1.16.x, mobile, popout windows.
+- **Ledger:** `docs/superpowers/dse-overhaul/build-ledgers/gh340-two-counters/`. Gate numbers: dse-verify CURRENT.
+
 ### 2026-12-23 — draw-steel-elements#347: lifecycle G-S11 no longer reads the sidebar before it has opened (LANDED 2026-12-23, dse develop `e7367bd2`)
 Goal: fix the one flake left after #333. Harness only; no plugin change.
 - **Cause:** the plugin writes the anchor into the note first and opens the sidebar after it (its panel is there 4 to 12 ms later on GitHub runners, 280 pins); the harness read the sidebar at once.
