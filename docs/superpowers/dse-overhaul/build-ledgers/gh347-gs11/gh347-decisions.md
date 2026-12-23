@@ -62,3 +62,4 @@ Workers: Opus/Sonnet/Haiku only, never Fable. Usage is limited. Landing (`just w
   - I1: pre-existing, same on the old harness; DROP. I2 (null leaf: stamped, no Notice): already #127. I4: wording "no injected delay" FOLD.
 - r4 (Sonnet, a939e114d0c5865d0) DONE: rebased onto develop `ab65144c` (7.0.6): fix `c3bc3ead`, plugin docs `e7367bd2`. Gates on `e7367bd2`, all green: tsc, lint 0 errors, lint:review 0/42, jest 15806/2 skipped, check-parts 7/64,
   lifecycle 64/64, e2e 1027/1034 0 failed 7 known-bug 564/564. Shots/freeze/parity carried from `ab65144c` (CI run 51354347205). Landing by this owner (authorised by the task).
+- **LANDED 2026-12-23**: dse develop `e7367bd2` (fix `c3bc3ead`), workspace main `504f9957`. Plugin CI on develop run 51380638336: all jobs green, all seven lifecycle parts included. #347 commented and closed. Probe branch and worktree removed.

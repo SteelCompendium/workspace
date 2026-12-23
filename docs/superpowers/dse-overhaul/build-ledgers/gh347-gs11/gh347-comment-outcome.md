@@ -36,4 +36,4 @@ What the sample does not show: none of its 200 pins happened to fall in the gap,
 
 **For the maintainer:** no lifecycle scenario is known to be flaky now, so `lifecycle` can be made a required check on `develop`. That is a repository setting and was not changed.
 
-Landed on `develop`: `<FIX>` (harness), `<HEAD>` (docs). Plugin CI on `develop`: <CI>.
+Landed on `develop`: c3bc3ead (harness), e7367bd2 (docs). Plugin CI on `develop`: run 51380638336, all jobs green.
