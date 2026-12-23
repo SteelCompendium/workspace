@@ -36,7 +36,7 @@ Goal: fix the one flake left after #333. Harness only; no plugin change.
 - **Found on the way, not fixed here:** #351 (two pins before the sidebar has opened make two sidebar tabs).
 - **Branch:** worktree and dse branch `gh347-gs11`.
 - **Gates:** dse-verify CURRENT.
-- **Required check (Scott's step; repository settings, NOT done):** `lifecycle`, never `lifecycle-part (N)`, may now be made required. Lifecycle stays a required LOCAL gate for landing a plugin change.
+- **Required check (DONE 2026-12-23, ruleset 30320869 `develop: required checks`):** `test` and `lifecycle` (the aggregate job, never `lifecycle-part (N)`) are required on `develop`; `shots-freeze` waits on #346 and `e2e` on #325. Lifecycle stays a required LOCAL gate for landing a plugin change.
 - **Ledger:** `docs/superpowers/dse-overhaul/build-ledgers/gh347-gs11/`.
 
 ### 2026-12-22 — draw-steel-elements#333: the lifecycle jobs are back in Plugin CI (LANDED 2026-12-22, dse develop `63ec9cfb`; one flake left open then, #347, fixed 2026-12-23)
@@ -46,7 +46,7 @@ Goal: put the `lifecycle-part` x7 matrix and the `lifecycle` aggregate back in `
 - **Open: #347, not fixed here.** Fixed 2026-12-23, see above. The one red (part 2 copy 7): `G-S11`, then `G-S12`, `G-S33`, `G-S40` on the sidebar it left open. Likely a harness race (the sidebar is read before the plugin has opened it), not reproduced on demand. Decision (ticket-owner): all seven parts in CI, nothing held; about 1 lifecycle run in 40 can go red on it.
 - **Branch:** worktree and dse branch `gh333-lifecycle-ci`, on develop `418bfa1e`; landed shas `ee876277` (workflow) and `63ec9cfb` (docs), PR #348. The real workflow on the PR: run 51193256955, all green.
 - **Gates:** tsc, lint, `lint:review`, jest, `--check-parts`: dse-verify CURRENT. Lifecycle, e2e and shots were not re-run locally; the PR run did all three on the landed commit.
-- **Required check (Scott's step; repository settings, NOT done):** `lifecycle`, never `lifecycle-part (N)`, recommended (#347 is fixed, see above). Lifecycle stays a required LOCAL gate for landing a plugin change.
+- **Required check (DONE 2026-12-23, ruleset 30320869 `develop: required checks`):** `test` and `lifecycle` (the aggregate job, never `lifecycle-part (N)`) are required on `develop`; `shots-freeze` waits on #346 and `e2e` on #325. Lifecycle stays a required LOCAL gate for landing a plugin change.
 - **Ledger:** `docs/superpowers/dse-overhaul/build-ledgers/gh333-lifecycle-ci/`.
 
 ### 2026-12-22 — draw-steel-elements#254: lifecycle G-S61 no longer fails on a torn disk read (LANDED dse develop `202e6ff2`, 2026-12-22)
