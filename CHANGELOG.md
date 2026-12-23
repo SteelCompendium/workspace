@@ -83,6 +83,12 @@ go under an *Internal* sub-heading.
 
   *Internal:* DSE plugin: the real-Obsidian lifecycle gate runs in Plugin CI again, on every pull request and every push to `develop` and `main` (the `lifecycle-part` jobs and the `lifecycle` check, draw-steel-elements #333).
 
+## 2026-12-23 — DSE plugin 7.0.5 released (draw-steel-elements c764bc5b)
+
+- **DSE plugin 7.0.5: the menu panel above a card stays under the pointer after + or -, in a hover preview and in Reading view (draw-steel-elements #332).** Before, the panel disappeared from under the pointer about half a second after the press, when the change was saved; a click on the Edit pencil then went through to the text behind, and in a hover preview that turned the preview into a source editor. In a Live Preview pane the panel still disappears (#334).
+
+  *Internal:* the four flaky lifecycle scenarios are fixed (#237, #254, #331, #332) and the real-Obsidian lifecycle gate is a Plugin CI job again (#333); one known flake remains (`G-S11`, #347). `test` is a required status check on `develop` (ruleset 30320869, admins bypass).
+
 ## 2026-12-22 — DSE plugin 7.0.4 released (draw-steel-elements 16d204f3)
 
 - **DSE plugin 7.0.4: fourteen bug fixes, most from community contributors (draw-steel-elements #314, #315, #316, #318, #319, #320, #321, #322, #327, #328, #335, #336, #338, thanks LegendaryGatz and hunkyukang).** Compendium sync moves the old folder to the trash only after the new release has downloaded, syncs again when every old-layout file is blocked, and its migration window no longer promises link updates when Obsidian's setting is off. Stamina bars, projects and montages keep keys and hand-typed actions they cannot read instead of deleting them on save; a counter's number box no longer rewrites a number you did not change; an all-indented hero block saves without breaking. In the initiative tracker a builder-made minion squad gets its With Captain bonus, a captain can name a statblock-only squad, the Edit form's preview matches the live card, and the minion pool window's Apply row wraps. The Recoveries popover setting reaches open blocks, and a block sent to the sidebar reads `style:` as before.
