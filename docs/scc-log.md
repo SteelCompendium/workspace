@@ -911,9 +911,10 @@ corpus test now fails on a link to another class's same-named feature.
 
 Linking only: no code added, removed or renamed, and the registry stays at **3,109** codes.
 
-28 links in the Heroes source are gone. In 27 of them ordinary prose ("tooth and claw", "a vessel
-for divine power", "seek and destroy") linked to a class feature or ability of the same name; the
-other, "kit bonuses", opened the Boren kit's bonuses where the general Kits chapter is meant.
+29 links in the Heroes source are gone. In 28 of them ordinary prose or an unrelated name ("tooth
+and claw", "a vessel for divine power", "seek and destroy") linked to a class feature or ability of
+the same name; the other, "kit bonuses", opened the Boren kit's bonuses where the general Kits
+chapter is meant.
 
 13 "Growing Ferocity" links moved off `feature.fury.boren/growing-ferocity`: ten to
 `feature.fury.level-1/growing-ferocity`, and one each to the Corven, Raden and Vuken tables. With
