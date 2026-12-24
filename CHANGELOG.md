@@ -8,6 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **v2 site: the small header that appears as you scroll a companion statblock no longer shows raw link code (SC-394).** On all 14 beastheart companion pages it printed `Skills [Sneak](…/sneak.md)`; it now reads `Skills Sneak`. The card itself keeps its links.
 - **Data: a statblock with no Movement now leaves it out instead of writing a dash (SC-412).** A dash in the book for "no Movement" used to give `"movement": "—"` in JSON and `movement: —` in YAML and markdown, on 31 Summoner book statblocks. The key is now absent. If your tool read it, treat a missing key as none. `"ev": "-"` is unchanged on the 29 Monsters and Heroes statblocks that have it, since those books print "EV -".
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **v2 site: the display face is now Cinzel, at the weight the design always wanted
@@ -23,6 +24,8 @@ go under an *Internal* sub-heading.
 - **Display headers: the outline now scales with size (SC-315).** The Forum display role painted a fixed 2px stroke on every header, from the page title down to 32px card heads, so card names and the goal numeral looked bloated. The stroke is now 0.02em, unchanged on the page title and a hairline on card heads and stat values.
 
 ### Internal
+
+- **Companion cards read their stats from frontmatter (SC-394).** The site builder no longer parses the stat table on a beastheart companion page; it uses the same frontmatter fields as monster statblocks. The site output is unchanged.
 
 - **Filter abilities by condition (SC-90).** The feature Search & Filter page gained a
   **Condition** chip row — bleeding, dazed, frightened, grabbed, prone, restrained,
