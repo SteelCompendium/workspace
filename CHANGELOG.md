@@ -8,6 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **Site: the Beastheart companion cards no longer hold broken links.** On the cards of the Beastheart companion page, the skill names, and "Elementally Attuned" on the drake's card, linked to pages that do not exist. They are now plain text. Each card still opens its companion's page, where those links work (SC-768)
 - **Site: the Rivals page now has a "Summoner" folder card in each echelon section.** It sits after that echelon's rivals and opens the same folder as the card on the echelon's own page, where the Rival Summoner's minions are. Before, the Rivals page did not show it (SC-766)
 - **Site: the Rivals page now has a card for Rival Malice.** The card for "Rival Malice (Level 1+ Malice Features)" sits under the introduction, above the "1st Echelon" section, and opens its page. Before, the Rivals page did not list it (SC-765)
 - **Site and data: the echelon introductions of Demons, Rivals, Undead and War Dogs are now on each group's page, and search finds them.** Text such as the lesser demons' descriptions, "Customizing Rivals", "Vampires and Sunlight" and the war dogs' weapons was only in the Monsters book under Books, where search skipped it. Each group's Browse page now shows it under its echelon heading, above that echelon's cards. Undead's Bonecage and Lithgekh text moved from the top of the page to the 4th Echelon. In the unified data, the four group pages (`monster/group/<group>`) now carry the text too (SC-345)
