@@ -1019,7 +1019,7 @@ The Director's resource. Spent to empower villain abilities, trigger complicatio
 
 A pool shared by the party. It starts each session equal to the number of heroes, and unused tokens disappear at the end of the session. The Director awards more for taking big risks to save others, and a test that succeeds with a reward can also earn one.
 
-Uses (only one per turn or per test): spend 1 to gain 2 surges; spend 1 to succeed on a failed saving throw; spend 1 to reroll a test (you must use the new roll); spend 2 on your turn or when you take damage to regain Stamina equal to your recovery value.
+Uses (only one per turn or per test): spend 1 to gain 2 surges; spend 1 to succeed on a failed saving throw; spend 1 to reroll a test (you must use the new roll); spend 2 on your turn or when you take damage (before the damage applies) to regain Stamina equal to your recovery value.
 
 ## Victories
 
