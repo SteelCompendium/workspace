@@ -869,3 +869,16 @@ This finishes the rule SC-412 asked for. Its other half, no `null` for an absent
 `ev: "-"` (29 statblocks: 28 Monsters, 1 Heroes) stays on purpose: those books print
 "EV -", the site shows it that way, the bestiary search treats "-" as a legal value, and
 `statblock.schema.json` requires `ev`.
+
+## 2026-12-24 — a link covers whole words (SC-705)
+
+Linking convention only; no code was added, removed or renamed. 101 links in the Heroes
+source started or ended inside a word, left by earlier scripted link passes (the other
+three books had none). `l[and prone]` is now `land [prone]`, `WEAK[, prone]` is
+`WEAK, [prone]`, and `[teleport]ed` is `[teleported]`. Ordinary words lost their link
+(`arranged`, `impatience`, `instability`, `implementing`, `objectively`, `interested`,
+`renowned`). With links stripped, the source is byte-identical before and after.
+
+`gen` and `validate` now warn about a link that starts or ends inside a word, or whose
+text starts with a space or punctuation or ends with a space, and `scripts/link_apply.py`
+skips such matches. Rule: `steel-etl/docs/linking-guide.md` → "Case and variants".
