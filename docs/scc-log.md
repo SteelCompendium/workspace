@@ -906,3 +906,16 @@ the Heart. Eight "triggered action" links (seven "free triggered action" ones an
 Protection domain piety text) moved from `feature.conduit.level-1/triggered-action` to
 `rule.combat/triggered-action`, and two links on the words "morning light" were removed. A
 corpus test now fails on a link to another class's same-named feature.
+
+## 2026-12-24 — plain-English phrases unlinked, Growing Ferocity re-pointed (SC-756)
+
+Linking only: no code added, removed or renamed, and the registry stays at **3,109** codes.
+
+28 links in the Heroes source are gone. In 27 of them ordinary prose ("tooth and claw", "a vessel
+for divine power", "seek and destroy") linked to a class feature or ability of the same name; the
+other, "kit bonuses", opened the Boren kit's bonuses where the general Kits chapter is meant.
+
+13 "Growing Ferocity" links moved off `feature.fury.boren/growing-ferocity`: ten to
+`feature.fury.level-1/growing-ferocity`, and one each to the Corven, Raden and Vuken tables. With
+links stripped, the source is byte-identical before and after. Rule:
+`steel-etl/docs/linking-guide.md` → "Feature and ability names".
