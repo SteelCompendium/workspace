@@ -250,7 +250,7 @@ Non-combat features. One from career, more from class advancement. Six types: Cr
 - **Hero Tokens**: Spend to reroll any test.
 
 ### Montage Tests
-Multi-round collaborative skill challenges (2 rounds default). Each hero acts once per round: test, assist, or use an ability. Can't reuse the same skill. Director sets success/failure limits. Three outcomes: total success, partial success, total failure.
+Multi-round collaborative skill challenges (2 rounds default). Each hero acts once per round: test, assist, or use an ability. Can't reuse the same skill. Director sets success/failure limits. Three outcomes: total success, partial success, total failure. Victories per hero: total success earns 1 (easy or moderate) or 2 (hard); partial success earns 1 (moderate or hard) or none (easy); total failure earns none.
 
 ---
 
@@ -367,7 +367,7 @@ Conduits/Censors progress from ritual orisons to personal saint relationships to
 - **4th echelon** (level 10): Legendary/demigod-tier heroes
 
 ### Reward Cadence
-- Victories: 1 per combat/montage/negotiation success; 2 for hard encounters.
+- Victories: 1 per combat/montage/negotiation success; 2 for a hard combat encounter or total success on a hard montage test; none for partial success on an easy montage test.
 - Treasures: 2 leveled per hero by 10th level; 1 trinket per hero per echelon; 1-3 consumables per level.
 - Titles: ~1 every other level.
 - Renown: ~1 per level.
