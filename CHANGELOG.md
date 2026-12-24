@@ -8,6 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **Site and data: the Summoner's "Call Forth" no longer has its cost in its name, and 20 Summoner abilities now show their Essence cost everywhere.** Call Forth was published as "Call Forth (1+ Essence)"; its name is now "Call Forth" and its cost "1+ Essence". The other 19 showed their cost on the class page, but not in the data, on their own pages or in the ability lists. Minion Bridge's "1 Essence" option also now shows as a cost, instead of as a section named "1 Essence" (SC-753)
 - **Site and data: the Gnoll Malice "Iron Jaws" and Lizardfolk Malice "Net Trap" abilities are whole again.** Iron Jaws was split in two: an "Iron Jaws" with no effect, and a second entry named after its table cell that held the effect and test. Net Trap had no keywords, usage, distance or target, and its table showed up as effect text. The Ashen Hoarder's "Claw and Blade" effect also no longer ends in two stray `|` characters (SC-748)
 - **SCC API: `url` values now open the right page.** Links for statblocks, featureblocks,
   monster and skill group pages, chapters and kit abilities pointed at pages that do not
