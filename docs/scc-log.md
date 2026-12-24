@@ -866,6 +866,6 @@ line changed, and the site differs only by those 31 frontmatter lines.
 This finishes the rule SC-412 asked for. Its other half, no `null` for an absent list
 (`keywords`, `immunities`, `weaknesses`), landed on 2026-12-12 in steel-etl#21.
 
-`ev: "-"` (29 statblocks) stays on purpose: the book prints "EV -", the site shows it that
-way, the bestiary search treats "-" as a legal value, and `statblock.schema.json` requires
-`ev`.
+`ev: "-"` (29 statblocks: 28 Monsters, 1 Heroes) stays on purpose: those books print
+"EV -", the site shows it that way, the bestiary search treats "-" as a legal value, and
+`statblock.schema.json` requires `ev`.

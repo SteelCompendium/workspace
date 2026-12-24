@@ -8,7 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
-- **Data: a statblock with no Movement now leaves it out instead of writing a dash (SC-412).** A dash in the book for "no Movement" used to give `"movement": "—"` in JSON and `movement: —` in YAML and markdown, on 31 Summoner book statblocks. The key is now absent. If your tool read it, treat a missing key as none. `"ev": "-"` is unchanged, since the book prints "EV -".
+- **Data: a statblock with no Movement now leaves it out instead of writing a dash (SC-412).** A dash in the book for "no Movement" used to give `"movement": "—"` in JSON and `movement: —` in YAML and markdown, on 31 Summoner book statblocks. The key is now absent. If your tool read it, treat a missing key as none. `"ev": "-"` is unchanged on the 29 Monsters and Heroes statblocks that have it, since those books print "EV -".
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
 - **v2 site: the display face is now Cinzel, at the weight the design always wanted
   (SC-325).** Forum had a single 400 weight, so every heading's boldness was faked
