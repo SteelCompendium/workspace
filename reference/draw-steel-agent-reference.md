@@ -84,7 +84,7 @@ Having an applicable skill grants **+2** to a power roll. Only one skill applies
 - **Opposed Power Roll**: Both sides roll, highest total wins. No tiers. Double edges/banes become flat +/-4.
 - **Reactive Test**: Director calls for a roll without context (to detect hidden things, etc.), revealing the reason after.
 - **Group Test**: Everyone rolls the same test. Succeeds if half or more succeed.
-- **Hero Tokens**: Spend to reroll any test. Earned by the Director for risk-taking, dramatic play, etc.
+- **Hero Tokens**: Spend 1 to reroll a test (you must use the new roll). See "Hero Tokens" in Part 12 for the other uses.
 
 ### Montage Tests
 
@@ -94,7 +94,7 @@ Multi-round collaborative skill challenges for prolonged tasks (crossing a deser
 - **Can't reuse the same skill** within a montage test (per individual).
 - Director sets **success limit** and **failure limit** based on difficulty and party size.
 - **Three outcomes**: Total success (hit success limit), partial success (time/failures run out but successes exceed failures by 2+), total failure.
-- Total success and hard partial success award **Victories**.
+- **Victories** (per hero): total success earns 1 on an easy or moderate montage test and 2 on a hard one. Partial success earns 1 on a moderate or hard montage test and none on an easy one. Total failure earns none.
 
 ---
 
@@ -996,7 +996,7 @@ Gods are real but forbidden from acting directly. They work through **saints** -
 
 | Reward | Rate |
 |--------|------|
-| Victories | 1 per combat/montage/negotiation; 2 for hard encounters |
+| Victories | 1 per combat/montage/negotiation success; 2 for a hard combat encounter or total success on a hard montage test; none for partial success on an easy montage test |
 | Leveled Treasures | 2 per hero by 10th level |
 | Trinkets | 1 per hero per echelon |
 | Consumables | 1-3 per level |
@@ -1017,7 +1017,9 @@ The Director's resource. Spent to empower villain abilities, trigger complicatio
 
 ## Hero Tokens
 
-Awarded by the Director for risk-taking, dramatic play, and heroic moments. Spent to reroll any test.
+A pool shared by the party. It starts each session equal to the number of heroes, and unused tokens disappear at the end of the session. The Director awards more for taking big risks to save others, and a test that succeeds with a reward can also earn one.
+
+Uses (only one per turn or per test): spend 1 to gain 2 surges; spend 1 to succeed on a failed saving throw; spend 1 to reroll a test (you must use the new roll); spend 2 on your turn or when you take damage (before the damage applies) to regain Stamina equal to your recovery value.
 
 ## Victories
 
