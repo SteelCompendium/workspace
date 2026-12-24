@@ -949,8 +949,9 @@ text, which is now the new entry's. Its site page still shows all three item typ
 All 62 links to `rule.treasure/enhancement` in the Heroes source are gone. That code sits on the
 Imbue Armor section, so the word "enhancement" opened the armor rules even in weapon and implement
 text. 48 now open `project/imbue-treasure`, whose text has the general rules on enhancements, and the
-14 inside that project's own text are plain text. "Imbue Treasure" in Making New Treasures gained a
-link. With links and annotation comments stripped, the source is byte-identical before and after.
+14 inside that project's own text are plain text. "Imbue Treasure" gained a link in two places that
+name the project: the Melee keyword text and Making New Treasures. With links and annotation comments
+stripped, the source is byte-identical before and after.
 
 `rule.treasure/enhancement` stays on Imbue Armor: codes are permalinks, and moving one would change
 what a saved link opens. A corpus test fails on a link from the word to that code. Rule:
