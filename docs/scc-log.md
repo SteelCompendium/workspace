@@ -961,3 +961,26 @@ Implement and Imbue Weapon paragraphs do.
 `rule.treasure/enhancement` stays on Imbue Armor: codes are permalinks, and moving one would change
 what a saved link opens. A corpus test fails on a link from the word to that code. Rule:
 `steel-etl/docs/linking-reference.md` → "treasure".
+
+## 2026-12-24 — Monsters and Beastheart link the Heroes entries they name (SC-774)
+
+Linking only: no code added, removed or renamed, and the registry stays at **3,110** codes.
+
+138 links added, all to Heroes entries. 111 are in the Monsters source: 22 treasures and 3 titles in
+the five sample-treasure boxes, 8 enhancement names and the 8 words "enhancement" after them, 17
+"Chapter N: Name" references, 20 hero class names, 8 hero ability and feature names, 6 "Wealth"
+links, 8 project labels, the "Characteristic" in one of them, 3 "Find a Cure" mentions, the 3 project
+names in the Monster Basics list ("Discovering Lore", "Finding a Cure", "Crafting Treasures"), and
+the shambling mound's "Reason test" and "Reason or Intuition". "Project Goal" stays plain, as in
+Heroes. 27 are in the Beastheart source: 3 treasures and 24 uses of "trinket", "consumable",
+"echelon" and "leveled treasure" (including "leveled armor treasures" and "leveled weapon
+treasures"). With links stripped, both sources are byte-identical before and after.
+
+A single enhancement has no code, so its name opens the page that shows it: `rule.treasure/enhancement`
+(Imbue Armor), `rule.treasure/implement` or `rule.treasure/imbue-weapon`. "Color Cloak (any color)"
+stays plain, as there are three Color Cloak pages and none for all of them. Rule:
+`steel-etl/docs/linking-guide.md` → "Treasures and enhancements".
+
+These are the first chapter links from another book into Heroes. The site builder placed every
+chapter link inside the linking page's book; it now sends a link to the book that has the chapter
+(`linkedBookFolder`, `steel-etl/docs/site-builder.md`).
