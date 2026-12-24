@@ -1,0 +1,44 @@
+diff --git a/.repo-docs/decisions/2026-09-06-custom-search-worker.md b/.repo-docs/decisions/2026-09-06-custom-search-worker.md
+index 9b5287f6b9..1d5ac30214 100644
+--- a/.repo-docs/decisions/2026-09-06-custom-search-worker.md
++++ b/.repo-docs/decisions/2026-09-06-custom-search-worker.md
+@@ -70,7 +70,10 @@ burying the leaf page the query actually named.
+ 
+ The index now includes Read-tab (book) sections that no Browse page carries (steel-etl
+ `search_uncovered_only: [Read]`; covered headings are `data-search-exclude`). Book
+-results rank at the default boost, below boosted Browse pages. The worker appends the
++results rank at the default boost, below boosted Browse pages. Since SC-346 the four book
++landings (`Read/<book>/`) are the exception: their chapter cards are out of search, and
++steel-etl stamps `boost: 2` on them so each stays first for its book's name; `Read/` has
++none. The worker appends the
+ book to a book result group's page title ("Combat · Draw Steel: Heroes") via
+ `BOOK_LABELS`, which mirrors `site.yaml` `books:` and is drift-tested. Display-only:
+ scores use the raw title. Spec: workspace
+diff --git a/tests/search/bench.cjs b/tests/search/bench.cjs
+index 40ed72033a..9bac7984a1 100644
+--- a/tests/search/bench.cjs
++++ b/tests/search/bench.cjs
+@@ -36,6 +36,13 @@ const NAMED = [
+   { q: "free strike", want: ["Browse/feature/common/main-actions/free-strike/"], top: 1 },
+   { q: "hide", want: ["Browse/skill/intrigue/hide/", "Browse/feature/common/maneuvers/hide/"], top: 2 },
+   { q: "knockback", want: ["Browse/feature/ability/common/knockback/", "Browse/feature/common/maneuvers/knockback/"], top: 2 },
++  // SC-346: a book landing is still the first result for its book's name, and
++  // Read/ (which holds the book descriptions) for what only they say.
++  { q: "rulebook", want: ["Read/"], top: 1 },
++  { q: "the beastheart", want: ["Read/beastheart/"], top: 1 },
++  { q: "the summoner", want: ["Read/summoner/"], top: 1 },
++  { q: "draw steel heroes", want: ["Read/heroes/"], top: 1 },
++  { q: "draw steel monsters", want: ["Read/bestiary/"], top: 1 },
+   // SC-329: book text is searchable; covered text comes from its Browse page.
+   { q: "move freely through an ally's space", want: ["Browse/rule/combat/movement/"], top: 3 },
+   { q: "can't cut corners", want: ["Browse/rule/combat/movement/"], top: 3 },
+@@ -53,6 +60,9 @@ const ABSENT = [
+   // the "Arcane Trick" perk) — python-markdown de-dupes its slug against the
+   // covered parent heading's own "arcane-trick" anchor.
+   { q: "arcane trick", loc: "Read/heroes/perks/#arcane-trick_1", page: "Read/heroes/perks/" },
++  // SC-346: a book landing's chapter cards are out of search, so a chapter's
++  // opening text does not also return the book's contents page.
++  { q: "flow of play", loc: "Read/heroes/", page: "Read/heroes/" },
+ ];
+ 
+ async function loadIndex(src) {
