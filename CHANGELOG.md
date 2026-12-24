@@ -8,7 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
-- **Site and data: the Gnoll Malice "Iron Jaws" and Lizardfolk Malice "Net Trap" abilities are whole again.** Iron Jaws was split in two: an "Iron Jaws" with no effect, and a second entry named after its table cell that held the effect and test. Net Trap had no keywords, usage, distance or target, and its table showed up as effect text (SC-748)
+- **Site and data: the Gnoll Malice "Iron Jaws" and Lizardfolk Malice "Net Trap" abilities are whole again.** Iron Jaws was split in two: an "Iron Jaws" with no effect, and a second entry named after its table cell that held the effect and test. Net Trap had no keywords, usage, distance or target, and its table showed up as effect text. The Ashen Hoarder's "Claw and Blade" effect also no longer ends in two stray `|` characters (SC-748)
 - **SCC API: `url` values now open the right page.** Links for statblocks, featureblocks,
   monster and skill group pages, chapters and kit abilities pointed at pages that do not
   exist; 685 entries were wrong (SC-413).
