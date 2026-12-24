@@ -1,0 +1,12 @@
+# SC-345 round 3: rebase onto SC-757 and rerun every gate
+
+Same worktree (W), working rules and return contract as `sc345-r1-implementer-brief.md` in this folder. No behavior change is intended: if the rebase needs more than a mechanical conflict resolution, stop and return the conflict to the owner.
+
+1. `git -C W/steel-etl fetch origin` and rebase the branch (tip ddbebbd, 3 commits) on `origin/main` (d677241, SC-757: trait and feature card text on Browse listings).
+2. The superproject branch is one unpushed commit, 4fe706c6. The owner squashed it, so your old tip b1baf00c is gone on purpose. Fetch and rebase that one commit on `origin/main` (past 0e4d23cb), and amend it to pin the new steel-etl tip and name its short sha in the subject. It must end as ONE commit, so that no commit pins a steel-etl sha the rebase orphaned. In `CHANGELOG.md` keep every bullet from both sides. Every submodule pin other than steel-etl must equal `origin/main`'s, with those submodules checked out at their pins.
+3. Build twice with `gen --config pipeline.yaml --all` and `site --config ../v2/site.yaml`: once with steel-etl at d677241 and once at the rebased tip. For the base, use a separate checkout in your scratch folder, not W. Diff data and docs. Expected: the same 48 data files (4 groups, 6 formats, 2 trees) and 4 Browse landings (demon, rival, undead, war-dog) as in round 1, and nothing else. Explain any other difference.
+4. On the new build: `sc345-gap-measure.py` reports 0 blocks for `Read/bestiary/monsters.md`; SC-757's card text is present on listings exactly as in the base build; each restored paragraph of 8 or more words is in the search index exactly once.
+5. All gates on the rebased tip: `go build ./...`, `go vet ./...`, `gofmt -l internal cmd` (compare with the same command at d677241; no file you touched may be listed), `go test -count=1 ./...`, `validate --scc-stable`, `mkdocs build`, then the search bench with `--gate` and `sc345-v2.patch` applied (passes at #1 >= 95% with all named cases ok; it was 98.2% before). Remove the patch from W/v2 afterward and confirm it still applies cleanly.
+6. Restore generated files as in round 2. All trees must end clean, with no co-author or AI attribution lines in any commit. Do not push or land.
+
+Append a "Round 3" section to `sc345-r1-implementer-report.md`. Return the shas, ahead/behind counts against both `origin/main`s after a fresh fetch, the gate numbers, any conflict and how you resolved it, and anything unexpected.

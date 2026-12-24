@@ -1,0 +1,35 @@
+diff --git a/site.yaml b/site.yaml
+index e13b26e6b9..d4b20d793d 100644
+--- a/site.yaml
++++ b/site.yaml
+@@ -114,11 +114,10 @@ sections:
+ # Browse page already carries (steel-etl marks those data-search-exclude), so
+ # book text is findable exactly once: text with no Browse page (movement
+ # basics, Director guidance, worked examples…) comes up from Read, everything
+-# else from its Browse page. Not quite every word: a covered container page's
+-# own intro prose (e.g. a Monsters group landing's per-echelon introduction)
+-# is excluded from Read but not reproduced on its Browse page either — findable
+-# nowhere; deferred to Backlog SC-345. `search_exclude` (whole sections) is
+-# still supported but unused here.
++# else from its Browse page. This relies on a covered section's Browse page
++# carrying its text: a Monsters group landing carries its echelon sections'
++# prose, which have no page of their own (SC-345). `search_exclude` (whole
++# sections) is still supported but unused here.
+ search_uncovered_only:
+   - Read
+ 
+diff --git a/tests/search/bench.cjs b/tests/search/bench.cjs
+index 40ed72033a..64d68234e2 100644
+--- a/tests/search/bench.cjs
++++ b/tests/search/bench.cjs
+@@ -40,6 +40,10 @@ const NAMED = [
+   { q: "move freely through an ally's space", want: ["Browse/rule/combat/movement/"], top: 3 },
+   { q: "can't cut corners", want: ["Browse/rule/combat/movement/"], top: 3 },
+   { q: "your first session", want: ["Read/heroes/making-a-hero/"], top: 3 },
++  // SC-345: a monster group's echelon prose is on its Browse landing.
++  { q: "vampires and sunlight", want: ["Browse/monster/undead/"], top: 3 },
++  { q: "customizing rivals", want: ["Browse/monster/rival/"], top: 3 },
++  { q: "pitlings resemble rodents", want: ["Browse/monster/demon/"], top: 3 },
+ ];
+ 
+ // SC-329 no-duplicate guard: a heading Browse already carries must not ALSO be
