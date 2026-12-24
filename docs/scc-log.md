@@ -884,3 +884,25 @@ and the like) now cover only `prone`, for 130 links changed in all.
 `gen` and `validate` now warn about a link that starts or ends inside a word, or whose
 text starts with a space or punctuation or ends with a space, and `scripts/link_apply.py`
 skips such matches. Rule: `steel-etl/docs/linking-guide.md` → "Case and variants".
+
+## 2026-12-24 — the Conduit's 4th-level domain features get codes (SC-418)
+
+Twelve codes added, none removed or renamed: `feature.conduit.level-4/<id>` for
+`blessing-of-life`, `blessing-of-secrets`, `impervious-touch`, `improved-hands-of-the-maker`,
+`improved-sanctified-weapon`, `invocation-of-the-heart`, `light-of-revelation`,
+`oracular-warning`, `saints-epiphany`, `seance`, `windwalk` and `wode-road`. The registry goes
+from 3,097 to **3,109** codes (heroes 1,963 to 1,975).
+
+Their headings were unannotated, so the Conduit's table linked the Censor's versions, whose
+rules differ (Presence and My Life for Yours, not Intuition and Healing Grace). They are now
+annotated like its 1st- and 7th-level ones. `feature.conduit.level-4/4th-level-domain-feature`
+keeps its code and loses only the folded feature text and the Blessing of Secrets `ability`
+block, which now sit on the new entries.
+
+Links re-pointed in the Heroes source: 32 in the Conduit chapter from Censor codes to Conduit
+codes, and four in the Talent chapter from Null codes to Talent codes. Nine domain table rows
+that had no link gained one (six Conduit, three Censor), as did two mentions of Invocation of
+the Heart. Seven "free triggered action" links moved from
+`feature.conduit.level-1/triggered-action` to `rule.combat/triggered-action`, and two links on
+the words "morning light" were removed. A corpus test now fails on a link to another class's
+same-named feature.
