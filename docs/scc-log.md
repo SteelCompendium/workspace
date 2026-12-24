@@ -878,6 +878,8 @@ three books had none). `l[and prone]` is now `land [prone]`, `WEAK[, prone]` is
 `WEAK, [prone]`, and `[teleport]ed` is `[teleported]`. Ordinary words lost their link
 (`arranged`, `impatience`, `instability`, `implementing`, `objectively`, `interested`,
 `renowned`). With links stripped, the source is byte-identical before and after.
+A further 27 prone links that also covered a connecting word (`[prone and]`, `[are prone]`
+and the like) now cover only `prone`, for 128 links changed in all.
 
 `gen` and `validate` now warn about a link that starts or ends inside a word, or whose
 text starts with a space or punctuation or ends with a space, and `scripts/link_apply.py`
