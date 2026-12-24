@@ -937,3 +937,21 @@ Tempest" off `rule.world/saint` to those two features; one "Hide maneuver" off
 off `career/artisan` and `career/sage` to `rule.general/follower-types`. With links stripped, the
 source is byte-identical before and after. Rule: `steel-etl/docs/linking-guide.md` → "Rules,
 classes, complications, titles, careers, kits and perks".
+
+## 2026-12-24 — "enhancement" opens Imbue Treasure, Imbue Weapon gets a code (SC-772)
+
+One code added, none removed or renamed: `mcdm.heroes.v1/rule.treasure/imbue-weapon`. The registry
+goes from 3,109 to **3,110** codes (heroes 1,975 to 1,976). Imbue Weapon had no code, so no page,
+while Imbue Armor and Imbue Implement did.
+In the data files (md, md-dse, JSON, YAML), `project/imbue-treasure` no longer holds the Imbue Weapon
+text, which is now the new entry's. Its site page still shows all three item types.
+
+All 62 links to `rule.treasure/enhancement` in the Heroes source are gone. That code sits on the
+Imbue Armor section, so the word "enhancement" opened the armor rules even in weapon and implement
+text. 48 now open `project/imbue-treasure`, whose text has the general rules on enhancements, and the
+14 inside that project's own text are plain text. "Imbue Treasure" in Making New Treasures gained a
+link. With links and annotation comments stripped, the source is byte-identical before and after.
+
+`rule.treasure/enhancement` stays on Imbue Armor: codes are permalinks, and moving one would change
+what a saved link opens. A corpus test fails on a link from the word to that code. Rule:
+`steel-etl/docs/linking-reference.md` → "treasure".
