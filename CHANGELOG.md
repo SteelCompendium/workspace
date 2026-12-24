@@ -8,6 +8,7 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **Site: four class features now show the book's sidebar in its own box.** On Ferocity (Fury), Focus (Tactician), Drama (Troubadour) and Minions (Summoner), on those four class pages and in the class chapters under Books (Heroes "Classes", "The Summoner Class"), the sidebar ran together as one paragraph full of `>` characters. It is now a separate box with its title, such as "Where's My Maneuver?" (SC-762)
 - **Site: the Beastheart companion cards no longer hold broken links.** On the cards of the Beastheart companion page, the skill names, and "Elementally Attuned" on the drake's card, linked to pages that do not exist. They are now plain text. Each card still opens its companion's page, where those links work (SC-768)
 - **Site: the Rivals page now has a "Summoner" folder card in each echelon section.** It sits after that echelon's rivals and opens the same folder as the card on the echelon's own page, where the Rival Summoner's minions are. Before, the Rivals page did not show it (SC-766)
 - **Site: the Rivals page now has a card for Rival Malice.** The card for "Rival Malice (Level 1+ Malice Features)" sits under the introduction, above the "1st Echelon" section, and opens its page. Before, the Rivals page did not list it (SC-765)
