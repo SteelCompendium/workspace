@@ -84,7 +84,7 @@ Having an applicable skill grants **+2** to a power roll. Only one skill applies
 - **Opposed Power Roll**: Both sides roll, highest total wins. No tiers. Double edges/banes become flat +/-4.
 - **Reactive Test**: Director calls for a roll without context (to detect hidden things, etc.), revealing the reason after.
 - **Group Test**: Everyone rolls the same test. Succeeds if half or more succeed.
-- **Hero Tokens**: Spend to reroll any test. Earned by the Director for risk-taking, dramatic play, etc.
+- **Hero Tokens**: Spend 1 to reroll a test (you must use the new roll). See "Hero Tokens" in Part 12 for the other uses.
 
 ### Montage Tests
 
@@ -1017,7 +1017,9 @@ The Director's resource. Spent to empower villain abilities, trigger complicatio
 
 ## Hero Tokens
 
-Awarded by the Director for risk-taking, dramatic play, and heroic moments. Spent to reroll any test.
+A pool shared by the party. It starts each session equal to the number of heroes, and unused tokens disappear at the end of the session. The Director awards more for taking big risks to save others, and a test that succeeds with a reward can also earn one.
+
+Uses (only one per turn or per test): spend 1 to gain 2 surges; spend 1 to succeed on a failed saving throw; spend 1 to reroll a test (you must use the new roll); spend 2 on your turn or when you take damage to regain Stamina equal to your recovery value.
 
 ## Victories
 
