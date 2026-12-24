@@ -28,6 +28,12 @@ Scott, 2026-12-24: at work, few design answers; "pick up tickets and work throug
 - **Queue, not started:** DSE #221, #342, #334, #249, #246, #324, #349, #352, #353, #355; SC-762, SC-763. Held as design calls: SC-750, SC-754 (needs a `v2` push = deploy), DSE #354 and #357 (wait on a data release).
 - **Footnote:** v2 `origin/main` is at `b890d08a2a` (AI-disclosure banner) while workspace `main` pins `86f1b88990`; left alone.
 
+### 2026-12-24 — draw-steel-elements#221: embedded tracker at 0/30 after Reset encounter was already fixed by SC-576; now tested
+- **Finding:** never embed-specific. SC-576 (in 7.0.0) redraws from the written note. No product change, no CHANGELOG entry.
+- **Tests:** INIT-X08 (Reading view), INIT-X09 (Live Preview). Red on the `97a9c93b` source, on Obsidian 1.14.4 and 1.15.1.
+- **Not probed:** hover previews, canvas, pop-out windows, mobile.
+- **Ledger:** `gh221-embedded-tracker-reset-stamina/` (copy to `build-ledgers/`).
+
 ### 2026-12-24 — draw-steel-elements#352: old `roles:` blocks keep Retainer, Companion and Champion
 - **Fix:** the legacy-key shim's organization set (`src/model/StatblockConfig.ts`) now has the SDK reader's nine names (SC-415). `[Retainer, Harrier]` in either order shows "Retainer Harrier". `docs/statblock.md` lists all nine.
 - **Known, accepted:** a list with two organizations, one of them a new name (`[Minion, Champion]`), now shows only the last. One combined entry (`- Harrier Retainer`, the old compendium's form) is not split; the card shows both words as before.
