@@ -920,3 +920,20 @@ chapter is meant.
 `feature.fury.level-1/growing-ferocity`, and one each to the Corven, Raden and Vuken tables. With
 links stripped, the source is byte-identical before and after. Rule:
 `steel-etl/docs/linking-guide.md` → "Feature and ability names".
+
+## 2026-12-24 — everyday words unlinked from same-named entries (SC-760)
+
+Linking only: no code added, removed or renamed, and the registry stays at **3,109** codes.
+
+268 links in the Heroes source are gone: ordinary English or a name ("turn invisible", "a bounty
+hunter", "the Iron Saint") linked to a rule, complication, title, culture, career, class, kit,
+perk, condition or movement type that the sentence is not about.
+
+15 links moved, to four groups of targets: ten "animal form" links off
+`complication/animal-form` (four to `feature.elementalist.level-2/disciple-of-the-green`, six to
+`feature.fury.stormwight-kits/aspect-benefits-and-animal-form`); "Saint's Vigilance" and "Saint's
+Tempest" off `rule.world/saint` to those two features; one "Hide maneuver" off
+`skill.intrigue/hide` to `feature.common.maneuvers/hide`; and the "Artisan" and "Sage" followers
+off `career/artisan` and `career/sage` to `rule.general/follower-types`. With links stripped, the
+source is byte-identical before and after. Rule: `steel-etl/docs/linking-guide.md` → "Rules,
+classes, complications, titles, careers, kits and perks".
