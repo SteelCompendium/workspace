@@ -8,6 +8,9 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **SCC API: `url` values now open the right page.** Links for statblocks, featureblocks,
+  monster and skill group pages, chapters and kit abilities pointed at pages that do not
+  exist; 685 entries were wrong (SC-413).
 - **v2 site: the small header that appears as you scroll a companion statblock no longer shows raw link code (SC-394).** On all 14 beastheart companion pages it printed `Skills [Sneak](…/sneak.md)`; it now reads `Skills Sneak`. The card itself keeps its links.
 - **Data: a statblock with no Movement now leaves it out instead of writing a dash (SC-412).** A dash in the book for "no Movement" used to give `"movement": "—"` in JSON and `movement: —` in YAML and markdown, on 31 Summoner book statblocks. The key is now absent. If your tool read it, treat a missing key as none. `"ev": "-"` is unchanged on the 29 Monsters and Heroes statblocks that have it, since those books print "EV -".
 - **Site: the home pages say the project is no longer actively developed.** steelcompendium.io and steelcompendium.io/v2 show a short notice under the title, with thanks to everyone who used and contributed to the project.
