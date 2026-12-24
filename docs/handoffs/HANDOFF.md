@@ -28,6 +28,13 @@ Scott, 2026-12-24: at work, few design answers; "pick up tickets and work throug
 - **Queue, not started:** DSE #221, #342, #334, #249, #246, #324, #349, #352, #353, #355; SC-762, SC-763. Held as design calls: SC-750, SC-754 (needs a `v2` push = deploy), DSE #354 and #357 (wait on a data release).
 - **Footnote:** v2 `origin/main` is at `b890d08a2a` (AI-disclosure banner) while workspace `main` pins `86f1b88990`; left alone.
 
+### 2026-12-24 — draw-steel-elements#352: old `roles:` blocks keep Retainer, Companion and Champion
+- **Fix:** the legacy-key shim's organization set (`src/model/StatblockConfig.ts`) now has the SDK reader's nine names (SC-415). `[Retainer, Harrier]` in either order shows "Retainer Harrier". `docs/statblock.md` lists all nine.
+- **Known, accepted:** a list with two organizations, one of them a new name (`[Minion, Champion]`), now shows only the last. One combined entry (`- Harrier Retainer`, the old compendium's form) is not split; the card shows both words as before.
+- **Not verified:** an old `roles:` block in a real Obsidian; shots, freeze, parity.
+- **Ledger:** `gh352-statblock-roles-organization/` (copy to `build-ledgers/`).
+- **After landing:** fill the sha, gate line and CI link in `gh352-closing-comment-draft.md`, post it, close #352, remove its `in progress` label.
+
 ### 2026-12-24 — draw-steel-elements#339: the migration report note no longer claims links were updated when they may not have been (LANDED 2026-12-24, dse develop `ceb80e08`; NOT released)
 - **Fix:** the setting read in the Move click travels window -> `main.ts` -> `execute` -> report. Off or unreadable: how to fix a link, plus old and new path of every moved file. The end-of-run Notice and two docs pages made the same claim and are fixed.
 - **Rule:** the plugin cannot see the user's answers to Obsidian's prompts, so the text never says more than "only if you told it to". `linksSentence` is shared by the window and the note.
