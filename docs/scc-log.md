@@ -902,7 +902,7 @@ block, which now sit on the new entries.
 Links re-pointed in the Heroes source: 32 in the Conduit chapter from Censor codes to Conduit
 codes, and four in the Talent chapter from Null codes to Talent codes. Nine domain table rows
 that had no link gained one (six Conduit, three Censor), as did two mentions of Invocation of
-the Heart. Seven "free triggered action" links moved from
-`feature.conduit.level-1/triggered-action` to `rule.combat/triggered-action`, and two links on
-the words "morning light" were removed. A corpus test now fails on a link to another class's
-same-named feature.
+the Heart. Eight "triggered action" links (seven "free triggered action" ones and one in the
+Protection domain piety text) moved from `feature.conduit.level-1/triggered-action` to
+`rule.combat/triggered-action`, and two links on the words "morning light" were removed. A
+corpus test now fails on a link to another class's same-named feature.
