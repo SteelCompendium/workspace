@@ -989,13 +989,13 @@ chapter link inside the linking page's book; it now sends a link to the book tha
 
 Linking only: no code added, removed or renamed, and the registry stays at **3,110** codes.
 
-154 links added, 94 in the Beastheart source and 60 in the Summoner source. In all 27 treasures (14
+155 links added, 94 in the Beastheart source and 61 in the Summoner source. In all 27 treasures (14
 Beastheart, 13 Summoner), "Item Prerequisite", "Project Source", "Project Roll" and
 "Characteristic" now link as they do in Heroes (108 links), and Beastheart's 35 roll
-characteristics link as Summoner's already did. "Project Goal" stays plain. The other 11: "Perks"
+characteristics link as Summoner's already did. "Project Goal" stays plain. The other 12: "Perks"
 in five Summoner lines and "Kits" in Beastheart open the Heroes chapters; Beastheart's "talent's"
-and "Applied Chronometrics" open the Talent class and ability; Summoner's "Follower Types" and
-"Attract Followers" open `rule.general/follower-types` and `rule.general/follower`, and "Minions"
-opens the Monsters `rule.organization/minion`. With links stripped, both sources are
-byte-identical before and after. Rule: `steel-etl/docs/linking-guide.md` → "Treasures and
+and "Applied Chronometrics" open the Talent class and ability; Summoner's "elementalist" opens the
+Elementalist class, "Follower Types" and "Attract Followers" open `rule.general/follower-types` and
+`rule.general/follower`, and "Minions" opens the Monsters `chapter/monster-basics`, which holds
+"Using Minions". With links stripped, both sources are byte-identical before and after. Rule: `steel-etl/docs/linking-guide.md` → "Treasures and
 enhancements" and "Chapters and sections of another book".
