@@ -851,3 +851,21 @@ The other contributor PRs landed the same day (steel-etl#14–#18, #21) changed 
 `complication/infernal-contract`) to `complication/rogue-talent` and
 `complication/infernal-contract-but-like-bad`, per the whole-entity rule in
 `steel-etl/docs/linking-guide.md`.
+
+## 2026-12-24 — a dash for "no Movement" leaves the key out (SC-412)
+
+No code changed: the registry holds the same **3,097** codes before and after, counted from
+`gen --all` registries at steel-etl `cb2f05c` and `8a4df30`.
+
+31 statblocks, all in the Summoner book, carried `movement: "—"`. The key is now absent in
+every format (json, yaml, markdown frontmatter and the `ds-sb` blocks), in both `books/`
+and `unified/`. Stamina, Size, Movement, With Captain and Free Strike Damage Type had
+compared against literal dashes; all five now drop a lone "-", "–" or "—". No other data
+line changed, and the site differs only by those 31 frontmatter lines.
+
+This finishes the rule SC-412 asked for. Its other half, no `null` for an absent list
+(`keywords`, `immunities`, `weaknesses`), landed on 2026-12-12 in steel-etl#21.
+
+`ev: "-"` (29 statblocks) stays on purpose: the book prints "EV -", the site shows it that
+way, the bestiary search treats "-" as a legal value, and `statblock.schema.json` requires
+`ev`.
