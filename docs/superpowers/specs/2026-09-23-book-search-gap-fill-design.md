@@ -112,6 +112,13 @@ Consequences, by design:
   `<address>` wrapper for cards (`markSearchExcluded`, `embed_cards.go`) cannot misfire
   here: headings never nest, so the heading's own close tag removes it from the skip set.
   Embedded cards on Read pages keep their existing `<address data-search-exclude>` wrap.
+  Since SC-346 a heading with an `id` inside such a card is marked too: the wrap hides its
+  text but the heading still opened an empty section under the page's title.
+- **Landing pages.** A book landing (`Read/<book>/`) stays indexed by its title, but its
+  card grid is wrapped the same way (SC-346), because a chapter card repeats the chapter's
+  opening text. It carries `search: boost: 2`, since with only a title indexed a chapter
+  sharing the book's name would rank first. The section landing (`Read/`) is indexed in
+  full and unboosted: its cards carry the book descriptions, which are on no other page.
 
 ### Ranking and result labels (v2 search worker)
 
