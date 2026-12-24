@@ -37,8 +37,8 @@ Two complementary parts; both approved.
 
 - **Part A — search gap-fill:** index the Read (book) sections that no Browse page covers,
   and only those. Fixes the whole class: nearly every word of every book becomes findable
-  with no duplicate results (a covered container page's own intro prose is the exception —
-  deferred to Backlog SC-345).
+  with no duplicate results. A covered section's Browse page has to carry its text: the
+  Monsters group landings carry their echelon sections' prose for this reason (SC-345).
 - **Part B — rule pages:** mint `rule.*` codes for ten high-value Heroes rules sections, so
   they get Browse pages, permalinks, SCC API entries and inbound links.
 
