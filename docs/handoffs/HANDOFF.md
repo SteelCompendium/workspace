@@ -23,9 +23,16 @@ Scott, 2026-12-24: at work, few design answers; "pick up tickets and work throug
 - **Scott's actions:** `just deploy` (SC-413's API urls and every steel-etl fix above go live only then); the next SDK release (five SDK fixes under Unreleased).
 - **Also landed after the list above:** SC-760, SC-755 (steel-etl `main` `f1db0fd`), DSE #266 (dse `develop` `480d0381`, Plugin CI run 51637405803 not yet read).
 - **Resumed 2026-12-24 after the limit reset.** SC-761 landed (steel-etl `main` `8235c7b`). Plugin CI on the #266 commit `480d0381` (run 51637405803) is green.
-- **In flight** (worktree = ledger dir name under `.superpowers/sdd/`; all six owners were cut off by the limit and resumed by SendMessage): `gh339-migration-report-links`, `gh251-sidebar-prefs-outside-edit`, `sc740-roll-two-trailing-numbers`, `sc745-dse-repo-docs-layout` (plugin, on `480d0381`); `sc757-domain-feature-card-text`, `sc345-search-echelon-lore` (steel-etl, on `8235c7b`).
+- **Landed since the reset:** SC-757, SC-345, SC-765, SC-766, SC-768, SC-762, SC-764 (steel-etl `main` `fa4403b`); SC-745 and DSE #339 (dse `develop` `ceb80e08`). 33 landed in all. SC-345's held v2 patch is `build-ledgers/sc345-search-echelon-lore/sc345-v2.patch` (SC-767).
+- **In flight** (worktree = ledger dir name under `.superpowers/sdd/`): `gh251-sidebar-prefs-outside-edit`, `sc740-roll-two-trailing-numbers` (plugin); `sc769-links-to-missing-pages` (wanted before Scott's deploy), `sc771-rivals-summon-label` (steel-etl).
 - **Queue, not started:** DSE #221, #342, #334, #249, #246, #324, #349, #352, #353, #355; SC-762, SC-763. Held as design calls: SC-750, SC-754 (needs a `v2` push = deploy), DSE #354 and #357 (wait on a data release).
 - **Footnote:** v2 `origin/main` is at `b890d08a2a` (AI-disclosure banner) while workspace `main` pins `86f1b88990`; left alone.
+
+### 2026-12-24 — draw-steel-elements#339: the migration report note no longer claims links were updated when they may not have been (LANDED 2026-12-24, dse develop `ceb80e08`; NOT released)
+- **Fix:** the setting read in the Move click travels window -> `main.ts` -> `execute` -> report. Off or unreadable: how to fix a link, plus old and new path of every moved file. The end-of-run Notice and two docs pages made the same claim and are fixed.
+- **Rule:** the plugin cannot see the user's answers to Obsidian's prompts, so the text never says more than "only if you told it to". `linksSentence` is shared by the window and the note.
+- **Filed:** #353. Known: #269. **Not verified:** unreadable setting in real Obsidian, macOS, Windows, phones.
+- **Ledger:** `gh339-migration-report-links/` (under `docs/superpowers/dse-overhaul/build-ledgers/`).
 
 ### 2026-12-23 — draw-steel-elements#340: two cards in one embed or hover preview both keep saving (LANDED 2026-12-23, dse develop `f657ae67`; after 7.0.6, NOT released)
 Goal: with two different counters in one embedded or hovered section, a + on one stopped the other from saving until the note was reopened (clicks lost).
