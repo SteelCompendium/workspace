@@ -1,0 +1,5 @@
+# dse-verify numbers for #246 (add above the entry for `fa4dc3e2` as CURRENT; turn that one into PREVIOUS)
+
+**CURRENT — dse develop @ `b16117e2` (2026-12-25; GitHub #246 on `fa4dc3e2`; a montage's hand-typed `rounds` / `current_round` are read in range, so Reopen always gives a live round, `src/elements/montage/model.ts`; NOT released):** tsc clean (incl. `tsc -p e2e`) · lint 0 errors (1 warning) · `lint:review` **0 errors / 42 warnings** · jest **16333 passed / 1 skipped** (350 suites passed + 1 skipped) with the shots cache (+58 on `fa4dc3e2`); expect 16332 / 2 in a fresh worktree · e2e **`OBSIDIAN-E2E done: 1040/1047 ok, 0 failed, 7 known-bug, coverage: 564/564 pairs`** (new `MONT-W12`) · lifecycle **66/66** · shots 656, `shots strict: OK` with the private HOME (1.15.1 asar; a plain local run exits 1 on #349) · freeze 320/320 · parity 0 / 0 / 24 · `main.js` sha256 `3b1523722d448cd684579fe047b9ea0de92b17bad39d9130b3155a6b2c806020`, `styles.css` `9209e9851e0fa65cc3540273c7973059a28f62ec6d77c230d5968dde54b4c09a` (unchanged). All gates ran once on this commit, no reruns.
+
+The e2e count in the battery table (row 4b) and any "today" number go to 1040/1047.
