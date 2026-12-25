@@ -999,3 +999,16 @@ Elementalist class, "Follower Types" and "Attract Followers" open `rule.general/
 `rule.general/follower`, and "Minions" opens the Monsters `chapter/monster-basics`, which holds
 "Using Minions". With links stripped, both sources are byte-identical before and after. Rule: `steel-etl/docs/linking-guide.md` → "Treasures and
 enhancements" and "Chapters and sections of another book".
+
+## 2026-12-24 — Beastheart linking pass (SC-776)
+
+Linking only: no code added, removed or renamed, and the registry stays at **3,110** codes.
+
+The first full pass over the Beastheart book's rules, from the class to the perks: 1,089 links
+added (954 into Heroes, 135 within the book), 2 retargeted and 1 removed. Heroes terms link as
+Heroes links them, so "damage", "save ends" and "main action" in prose stay plain. "the Hide
+maneuver" now opens the maneuver, not the Hide skill (2 links), and a "weakened" that did not
+mean the condition is plain again. The ability tables inside companion stat blocks stay plain:
+the stat block page would show a linked keyword as raw Markdown. With links stripped, the source
+and the generated data and pages are unchanged. Rules:
+`steel-etl/docs/beastheart-linking-reference.md`.
