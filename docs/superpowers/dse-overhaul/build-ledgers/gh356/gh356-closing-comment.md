@@ -1,5 +1,9 @@
 Fixed. In a narrow pane, a statblock now shows all five stats and all five characteristics. Both rows wrap, usually three above two, so Free Strike and Presence are no longer cut off.
 
+![A statblock pinned to a 300 px sidebar. Before: Free Strike and Presence are cut off at the right edge. After: both rows wrap and everything is on the card.](https://raw.githubusercontent.com/SteelCompendium/draw-steel-elements/f955fbb9eaccbaf57f5ae340736e28a47a18ad3f/github/356/sidebar-before-after.png)
+
+The picture is a real Obsidian sidebar, 300 px wide.
+
 - It works anywhere a statblock is drawn narrow: the sidebar, a split pane, a popout window and a hover preview.
 - With secondary stats set to "Ledger", Immunity, Weakness and Movement were cut off too. They now go one to a line when two do not fit. "Grid (centered)" does the same on very narrow cards.
 - A wide statblock looks the same as before, and so does print.
@@ -17,4 +21,4 @@ Fixed. In a narrow pane, a statblock now shows all five stats and all five chara
 - #375: with the sidebar at its narrowest, an ability's Target and villain actions are still cut off. This was so before.
 - The hero sheet has the same problem, and how it should wrap is your decision in #98.
 
-Landed on `develop`: `<SHA>`.
+Landed on `develop`: `2ed07425`.
