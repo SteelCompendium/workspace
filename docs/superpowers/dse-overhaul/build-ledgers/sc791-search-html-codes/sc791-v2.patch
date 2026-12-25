@@ -1,0 +1,258 @@
+diff --git a/docs/javascripts/sc-search-core.js b/docs/javascripts/sc-search-core.js
+index 9c3eabbdcb..1091760759 100644
+--- a/docs/javascripts/sc-search-core.js
++++ b/docs/javascripts/sc-search-core.js
+@@ -13,6 +13,10 @@
+  *     applies through MiniSearch's boostDocument and breaks ties
+  *   - results grouped per page in Material's {items: Doc[][]} shape; each
+  *     group holds its page-level doc (score 0 if it did not match itself)
++ *   - SC-791: index and result strings are HTML, everything in between is
++ *     plain text. The index's title/text go through plainText() once; the
++ *     query already is plain; results are escaped again (plus <mark>)
++ *     because the search UI inserts them as HTML.
+  */
+ ;(function (root, factory) {
+   if (typeof module === "object" && module.exports) module.exports = factory();
+@@ -20,7 +24,11 @@
+ })(typeof self !== "undefined" ? self : this, function () {
+   "use strict";
+ 
+-  var TOKEN_RE = /[\n\r\p{Z}\p{P}]+/u; // MiniSearch's default split
++  // MiniSearch's default split, plus < and > (symbols to Unicode, not
++  // punctuation), so "M<WEAK" is two words.
++  var TOKEN_RE = /[\n\r\p{Z}\p{P}<>]+/u;
++  // The only codes Material's indexer writes (Python escape, quote=False).
++  var CODES = { "&lt;": "<", "&gt;": ">", "&amp;": "&" };
+   var TITLE_BOOST = 8;
+   var MAX_GROUPS = 300;
+   var SNIPPET = 320;
+@@ -38,6 +46,15 @@
+ 
+   function stripTags(s) { return String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); }
+ 
++  // HTML → plain. Tags first, then ONE decoding pass: a page that shows the
++  // text "&lt;" is indexed as "&amp;lt;" and must come out as "&lt;".
++  function plainText(html) {
++    return stripTags(html).replace(/&(?:lt|gt|amp);/g, function (c) { return CODES[c]; });
++  }
++
++  // plain → HTML (element content only, so quotes stay).
++  function escapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
++
+   function processTerm(t) {
+     t = String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+     if (t.length > 3 && t.charAt(t.length - 1) === "s" && t.slice(-2) !== "ss") t = t.slice(0, -1);
+@@ -46,7 +63,8 @@
+ 
+   function splitWords(s) { return String(s || "").split(TOKEN_RE).filter(Boolean); }
+ 
+-  function tokenize(s) { return splitWords(stripTags(s)).map(processTerm); }
++  // tokenize, normalize and titleTier take plain text.
++  function tokenize(s) { return splitWords(s).map(processTerm); }
+ 
+   function normalize(s) { return tokenize(s).join(" "); }
+ 
+@@ -59,6 +77,7 @@
+   }
+ 
+   // Page-level docs only (location without "#"); display-only, never scored.
++  // `title` is HTML; the BOOK_LABELS need no escaping.
+   function pageTitle(location, title) {
+     var label = bookLabel(location);
+     return label ? title + " · " + label : title;
+@@ -91,26 +110,33 @@
+     return parts.length ? new RegExp("\\b(" + parts.join("|") + ")", "giu") : null;
+   }
+ 
++  // plain → HTML. Matches the plain text and escapes the pieces, so no <mark>
++  // can land inside a code. split() puts the matches at the odd indexes.
+   function highlight(s, terms) {
+     var re = markRe(terms);
+-    return re ? s.replace(re, "<mark>$1</mark>") : s;
++    return (re ? s.split(re) : [s]).map(function (piece, i) {
++      return i % 2 ? "<mark>" + escapeHtml(piece) + "</mark>" : escapeHtml(piece);
++    }).join("");
+   }
+ 
++  // plain → HTML. Cut first, escape after: a cut never falls inside a code, and
++  // SNIPPET/LEAD count the characters the reader sees.
+   function snippet(text, terms) {
+-    var plain = stripTags(text).replace(/\s+/g, " ").trim();
+     var re = markRe(terms), start = 0;
+-    if (re) { var m = re.exec(plain); if (m) start = Math.max(0, m.index - LEAD); }
+-    var out = plain.slice(start, start + SNIPPET);
++    if (re) { var m = re.exec(text); if (m) start = Math.max(0, m.index - LEAD); }
++    var out = text.slice(start, start + SNIPPET);
+     if (start > 0) out = "…" + out;
+-    if (start + SNIPPET < plain.length) out += "…";
++    if (start + SNIPPET < text.length) out += "…";
+     return highlight(out, terms);
+   }
+ 
+   function createEngine(MiniSearch, docs) {
+     var byLocation = new Map();
++    // The index docs as plain text: what is indexed, matched and tiered.
+     var records = docs.map(function (d, i) {
+-      byLocation.set(d.location, d);
+-      return { id: i, location: d.location, title: stripTags(d.title), text: stripTags(d.text), boost: d.boost || 1 };
++      var r = { id: i, location: d.location, title: plainText(d.title), text: plainText(d.text), boost: d.boost || 1 };
++      byLocation.set(d.location, r);
++      return r;
+     });
+     var ms = new MiniSearch({
+       fields: ["title", "text"],
+@@ -138,7 +164,7 @@
+     function suggestFor(items, terms) {
+       if (!items.length) return [];
+       var last = terms[terms.length - 1];
+-      var words = tokenize(items[0][0].title);
++      var words = tokenize(plainText(items[0][0].title)); // a result title: HTML
+       for (var j = 0; j < words.length; j++) {
+         if (words[j] !== last && words[j].indexOf(last) === 0) return [words[j]];
+       }
+@@ -164,7 +190,7 @@
+         if (!g) { g = []; groups.set(page, g); }
+         g.push({
+           location: d.location,
+-          title: d.location === page ? pageTitle(page, highlight(stripTags(d.title), terms)) : highlight(stripTags(d.title), terms),
++          title: d.location === page ? pageTitle(page, highlight(d.title, terms)) : highlight(d.title, terms),
+           text: snippet(d.text, terms),
+           score: h.score * titleTier(d.title, query),
+           terms: termsMap
+@@ -177,7 +203,7 @@
+         if (!g.some(function (x) { return x.location === page; })) {
+           var pd = byLocation.get(page);
+           if (!pd) return; // orphan section — the client needs a page doc per group
+-          g.push({ location: pd.location, title: pageTitle(pd.location, stripTags(pd.title)), text: "", score: 0, terms: {} });
++          g.push({ location: pd.location, title: pageTitle(pd.location, escapeHtml(pd.title)), text: "", score: 0, terms: {} });
+         }
+         items.push(g);
+       });
+@@ -194,6 +220,7 @@
+ 
+   return {
+     createEngine: createEngine,
++    plainText: plainText,
+     tokenize: tokenize,
+     normalize: normalize,
+     processTerm: processTerm,
+diff --git a/tests/sc-search-core.test.js b/tests/sc-search-core.test.js
+index 28fc26505c..c9a0fb8c82 100644
+--- a/tests/sc-search-core.test.js
++++ b/tests/sc-search-core.test.js
+@@ -127,8 +127,8 @@ test("suggest looks only at the top group, not lower-ranked ones", () => {
+   assert.deepStrictEqual(warEngine.search("warl", { suggest: true }).suggest, ["warlock"]);
+ });
+ 
+-test("tokenize inserts a separator where a tag is stripped, not a weld", () => {
+-  assert.deepStrictEqual(Core.tokenize("Effect<p>The target</p>"), ["effect", "the", "target"]);
++test("plainText inserts a separator where a tag is stripped, not a weld", () => {
++  assert.deepStrictEqual(Core.tokenize(Core.plainText("Effect<p>The target</p>")), ["effect", "the", "target"]);
+ });
+ 
+ test("empty query → no items", () => {
+@@ -207,3 +207,83 @@ test("SC-329: BOOK_LABELS mirrors v2/site.yaml books (folder → label)", () =>
+   });
+   assert.deepStrictEqual(Core.BOOK_LABELS, fromYaml);
+ });
++
++// SC-791: Material's index is HTML (tags, plus &lt; &gt; &amp;). Matching runs
++// on the plain text; the results go into the page as HTML, so are escaped again.
++const CODE_DOCS = [
++  { location: "potency/", title: "Shove", text: "<p>M &lt; WEAK, slowed (save ends)</p>" },
++  { location: "gods/", title: "Gods &amp; Religion", text: "Orden has many faiths." },
++  { location: "primer/", title: "Gods Religion Primer", text: "An overview." },
++  { location: "literal/", title: "Data repo", text: "<code>en/&amp;lt;format&amp;gt;/</code> folders" },
++  { location: "markup/", title: "&lt;img src=x onerror=alert(1)&gt;", text: "<p>Type &lt;script&gt;alert(1)&lt;/script&gt; here</p>" },
++  { location: "markup/#part", title: "Part", text: "A zebra." },
++  { location: "long/", title: "Long", text: "&lt; ".repeat(40) + "needle " + "&amp; ".repeat(200) },
++];
++const codes = Core.createEngine(MiniSearch, CODE_DOCS);
++const hits = (q) => codes.search(q).items.flat();
++const hit = (q, loc) => hits(q).find((d) => d.location === loc);
++const onlyMarkTags = (s) => !/<(?!\/?mark>)/.test(s);
++
++test("SC-791: 'lt' and 'gt' do not find the code of a < in the text", () => {
++  assert.strictEqual(hit("lt", "potency/"), undefined);
++  assert.strictEqual(hit("gt", "markup/"), undefined);
++});
++
++test("SC-791: a potency is found with and without the <, and reads 'M &lt; WEAK'", () => {
++  for (const q of ["M < WEAK", "M<WEAK", "weak"]) {
++    const d = hit(q, "potency/");
++    assert.ok(d, q);
++    assert.strictEqual(d.text, "M &lt; <mark>WEAK</mark>, slowed (save ends)", q);
++    assert.ok(Object.values(d.terms).every(Boolean), q);
++  }
++});
++
++test("SC-791: < and > separate words", () => {
++  assert.deepStrictEqual(Core.tokenize("M<WEAK a>b"), ["m", "weak", "a", "b"]);
++});
++
++test("SC-791: a query is plain text: '<weak>' is not stripped as a tag", () => {
++  assert.ok(hit("<weak>", "potency/"));
++});
++
++test("SC-791: a query is plain text: a typed '&lt;' is not decoded", () => {
++  // It asks for the word "lt" too, which the potency does not have.
++  assert.strictEqual(hit("M &lt; WEAK", "potency/").terms.lt, false);
++});
++
++test("SC-791: 'am' does not find a title's &, and the exact title gets its tier", () => {
++  assert.strictEqual(hit("am", "gods/"), undefined);
++  // "Gods Religion Primer" has the prefix tier: only the exact tier beats it.
++  assert.strictEqual(codes.search("Gods & Religion").items[0][0].location, "gods/");
++  assert.strictEqual(hit("Gods & Religion", "gods/").title, "<mark>Gods</mark> &amp; <mark>Religion</mark>");
++});
++
++test("SC-791: suggestions never offer the word inside a code", () => {
++  assert.deepStrictEqual(codes.search("am", { suggest: true }).suggest, []);
++  // OR fallback: the top title is "Gods & Religion" itself.
++  assert.deepStrictEqual(codes.search("faiths religion am", { suggest: true }).suggest, []);
++});
++
++test("SC-791: a page that shows the text &lt; keeps it (decoded once)", () => {
++  assert.strictEqual(hit("folders", "literal/").text, "en/&amp;lt;format&amp;gt;/ <mark>folders</mark>");
++  assert.strictEqual(hit("lt", "literal/").text, "en/&amp;<mark>lt</mark>;format&amp;gt;/ folders");
++  assert.strictEqual(hit("amp", "literal/"), undefined);
++});
++
++test("SC-791: text that decodes to markup comes back escaped", () => {
++  const d = hit("script", "markup/");
++  assert.strictEqual(d.text, "Type &lt;<mark>script</mark>&gt;alert(1)&lt;/<mark>script</mark>&gt; here");
++  assert.strictEqual(d.title, "&lt;img src=x onerror=alert(1)&gt;");
++  // The page doc added for a section-only hit takes its own path.
++  assert.strictEqual(hit("zebra", "markup/").title, "&lt;img src=x onerror=alert(1)&gt;");
++  for (const r of hits("img onerror alert")) assert.ok(onlyMarkTags(r.title + r.text), r.title + r.text);
++  assert.strictEqual(Core.highlight("<b>&", []), "&lt;b&gt;&amp;");
++});
++
++test("SC-791: a snippet is cut and measured on the plain text, never inside a code", () => {
++  // The window is 64 characters before the match to 320 after its start.
++  assert.strictEqual(
++    hit("needle", "long/").text,
++    "…" + "&lt; ".repeat(32) + "<mark>needle</mark> " + "&amp; ".repeat(124) + "&amp;…"
++  );
++});
+diff --git a/tests/search/bench.cjs b/tests/search/bench.cjs
+index 40ed72033a..df9b235e33 100644
+--- a/tests/search/bench.cjs
++++ b/tests/search/bench.cjs
+@@ -18,6 +18,7 @@
+ "use strict";
+ const fs = require("fs");
+ const path = require("path");
++const Core = require("../../docs/javascripts/sc-search-core.js"); // plainText only, whichever worker runs
+ 
+ const args = process.argv.slice(2);
+ const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
+@@ -113,7 +114,7 @@ async function main() {
+   const byType = {};
+   const misses = [];
+   for (const p of sample) {
+-    const q = strip(p.title);
++    const q = Core.plainText(p.title); // what a reader types: the index title is HTML
+     const items = await query(q);
+     const rank = items.findIndex((g) => pageOf(g) === p.location) + 1;
+     hist[rank === 0 ? "missing" : rank === 1 ? 1 : rank <= 3 ? "2-3" : rank <= 10 ? "4-10" : ">10"]++;
