@@ -72,3 +72,4 @@ Independent review of 03415ae / 23355631: verdict fix first, one Medium (returne
 
 - 2026-12-24: done, docs only: steel-etl 74bea46 on 46e96c2, superproject 4a0017bc on 2ba3d858. The sentence covers both "Link when" rules, since "link every instance" also conflicted with the first-mention rule for "companion". Owner checked the delta, the trees and the commit messages. Tests and validate pass on 74bea46.
 - LAND-READY: steel-etl 74bea46 on 46e96c2, superproject 4a0017bc on 2ba3d858. No v2 change. Ticket comment posted: sc776-comment-1.md.
+- 2026-12-24: LANDED (dispatcher): steel-etl main 74bea46, workspace main 6bc84589. Not deployed. Ticket set to Done.
