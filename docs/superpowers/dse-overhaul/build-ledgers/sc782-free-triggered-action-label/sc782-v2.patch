@@ -1,0 +1,63 @@
+diff --git a/docs/javascripts/steel-feature-browser.js b/docs/javascripts/steel-feature-browser.js
+index 0dc480877d..5e82ae70c0 100644
+--- a/docs/javascripts/steel-feature-browser.js
++++ b/docs/javascripts/steel-feature-browser.js
+@@ -19,8 +19,12 @@
+        // trait:
+        action?, grants?, benefits?, tag?,        // action accents the spine
+        // ability:
+-       action, cost, keywords?, conditions?, distance?, targets?,
+-       cost_tier? }
++       action, action_label?, cost, keywords?, conditions?, distance?,
++       targets?, cost_tier? }
++       // action is the filter group (accent, glyph, Action facet). The card
++       // prints action_label when present, else the group's ACTIONS label;
++       // steel-etl writes it only when the two differ ("Free Triggered
++       // Action", "Free Maneuver").
+        // conditions[] = Draw Steel conditions the ability's MECHANICAL text
+        // mentions (inflicts / requires / removes — not distinguished; flavor
+        // excluded). Derived build-side in steel-etl internal/site/conditions.go.
+@@ -117,7 +121,7 @@
+     var footHTML = foot.length ? '<div class="sc-prev__foot">' + foot.join("") + "</div>" : "";
+     // Subclass rides the action eyebrow ("Maneuver · Black Ash"), matching the
+     // trait card — abilities otherwise never surface their subclass.
+-    var eyebrow = esc(a.label) + (it.subclass ? " · " + esc(it.subclass) : "");
++    var eyebrow = esc(it.action_label || a.label) + (it.subclass ? " · " + esc(it.subclass) : "");
+     return '<a class="sc-prev sc-prev--ability sc-fil" data-action="' + esc(act) + '" href="' + esc(it.href || "#") + '">' +
+       '<div class="sc-prev__head">' +
+         '<span class="sc-crest sc-prev__crest"><span class="sc-prev__glyph">' + esc(a.glyph) + '</span></span>' +
+diff --git a/tests/steel-feature-browser-card.test.js b/tests/steel-feature-browser-card.test.js
+new file mode 100644
+index 0000000000..8e51e15608
+--- /dev/null
++++ b/tests/steel-feature-browser-card.test.js
+@@ -0,0 +1,29 @@
++const test = require("node:test");
++const assert = require("node:assert");
++
++// The browser script is not a module: it hangs SCBrowse on `window` and waits
++// for DOMContentLoaded to mount. Stub just enough of both.
++global.window = {};
++global.document = { readyState: "loading", addEventListener() {} };
++require("../docs/javascripts/steel-feature-browser.js");
++const { card } = global.window.SCBrowse;
++
++const ability = (extra) =>
++  Object.assign({ kind: "ability", name: "Sample", action: "triggered", href: "sample/" }, extra);
++const eyebrow = (html) => html.match(/<span class="sc-prev__dia"><\/span>(.*?)<\/div>/)[1];
++
++test("ability card prints action_label over the filter group's label", () => {
++  const html = card(ability({ action_label: "Free Triggered Action" }));
++  assert.strictEqual(eyebrow(html), "Free Triggered Action");
++  assert.match(html, /data-action="triggered"/);
++});
++
++test("ability card falls back to the filter group's label without action_label", () => {
++  assert.strictEqual(eyebrow(card(ability({}))), "Triggered Action");
++  assert.strictEqual(eyebrow(card(ability({ action: "maneuver" }))), "Maneuver");
++});
++
++test("ability card escapes action_label and keeps the subclass after it", () => {
++  const html = card(ability({ action_label: '<b>"x"</b>', subclass: "Black Ash" }));
++  assert.strictEqual(eyebrow(html), "&lt;b&gt;&quot;x&quot;&lt;/b&gt; · Black Ash");
++});
