@@ -45,3 +45,5 @@ Scott is unavailable this session: the owner makes the calls, records them here 
 - Dispatcher: #360 landed, dse develop is now `9117187e` (statblock labels). Baselines there: jest 15963 / 2 skipped, e2e 1038/1045, lifecycle 65/65. Order: rebase onto it and re-run the gates before land-ready. All r3 gates must be on the rebased head; anything measured on the old base does not count.
 - r3 DONE, final head `e612bbf1` on `9117187e` (two commits, range-diff: only CHANGELOG context changed). Checked by the owner from the logs: jest 15971 / 2 skipped, full e2e 1038/1045 0 failed 564/564, lifecycle 65/65, no reruns. `styles.css` identical to baseline; shots, freeze, parity not run (D5). The post-review text delta (one docs passage, one comment) was read by the owner.
 - LAND-READY reported to the dispatcher 2026-12-25. Next: dispatcher lands; owner fills LANDED_SHA in gh353-closing-comment.md, posts it, closes #353.
+
+- 2026-12-25: LANDED, dse develop `e612bbf1`, workspace merge `947540a2`. Closing comment posted, #353 closed. Plugin CI run 51728771214 in progress then; the dispatcher watches it.
