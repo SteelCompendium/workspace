@@ -1,0 +1,509 @@
+From 28edea72381e28802e36e2da6bd1d1e071d26c22 Mon Sep 17 00:00:00 2001
+From: Scott Tomaszewski <scottTomaszewski@gmail.com>
+Date: Fri, 25 Dec 2026 00:19:13 -0500
+Subject: [PATCH] feat(site): give downtime project cards the chrome plate,
+ with MD and PNG (SC-796)
+
+Add .pj as the sixth card family: FAMILIES, frame offsets and clip
+relaxation, cardKind. With the clip gone, the head's band clips its own
+top corners and the prose keeps phone tables inside the card. The
+permalink and pin move from the page strip to the plate.
+On touch screens project pages reserve more room above the card than
+the other families, so the plate clears the rule that only they show.
+
+Fixes needed for the PNG to show the whole card:
+- the export clone kept the card's margin, so every family's PNG had a
+  blank strip on top and lost the card's foot
+- a table's scroll box could grow a scrollbar into the image
+
+Drive-by fixes: stale comments on card families and hidden page H1s.
+---
+ .repo-docs/conventions.md              |   4 +-
+ docs/javascripts/sc-chrome.js          |  13 +-
+ docs/javascripts/sc-export.js          |   3 +
+ docs/javascripts/scc-card-copy-core.js |   7 +-
+ docs/javascripts/scc-card-copy.js      |   7 +-
+ docs/stylesheets/steel-chrome.css      |  37 +++++-
+ docs/stylesheets/steel-copylink.css    |   2 +-
+ docs/stylesheets/steel-export.css      |  11 +-
+ docs/stylesheets/steel-pins.css        |   2 +-
+ tests/e2e/chrome-panel.e2e.cjs         | 171 +++++++++++++++++++------
+ tests/scc-card-copy-core.test.js       |   6 +
+ 11 files changed, 205 insertions(+), 58 deletions(-)
+
+diff --git a/.repo-docs/conventions.md b/.repo-docs/conventions.md
+index b98b3ddd57..78eb6fff9a 100644
+--- a/.repo-docs/conventions.md
++++ b/.repo-docs/conventions.md
+@@ -67,8 +67,8 @@ the core's `window` global); stylesheets go in `extra_css`. Real-browser checks
+ Controls that act on a card page (copy-link, ★ pin, add-to-encounter, MD/PNG export)
+ mount into a shared hover-revealed **chrome plate** seated above the card's top edge
+ (`sc-chrome.js` + `steel-chrome.css`), right-anchored and growing right-to-left, on
+-all five card families that host page actions (statblock, featureblock, ability,
+-trait, kit). Never place controls in the `.sc-head` grid's column 3: they collide
++all six card families that host page actions (statblock, featureblock, ability,
++trait, kit, downtime project). Never place controls in the `.sc-head` grid's column 3: they collide
+ with the Level chip / role mini. Full contract: workspace `DESIGN.md` → "Card header
+ system" + "The element chrome panel".
+ 
+diff --git a/docs/javascripts/sc-chrome.js b/docs/javascripts/sc-chrome.js
+index f0074fadb3..0ec0330d16 100644
+--- a/docs/javascripts/sc-chrome.js
++++ b/docs/javascripts/sc-chrome.js
+@@ -30,13 +30,16 @@
+  * chapter, an index page, a statblock's nested features, a kit's signature
+  * ability) matches nothing here and is untouched.
+  *
+- * ROLLOUT — adding a card family is two edits and nothing else:
++ * ROLLOUT — adding a card family is three edits and nothing else:
+  *   1. its selector in FAMILIES below;
+  *   2. its `--sc-chrome-frame-top/right` block under "PER-FAMILY FRAME OFFSETS"
+  *      in steel-chrome.css (plus the clip relaxation if the card node clips its
+- *      own overflow, as .sc-ability does).
+- * SC-297 round 2 rolls the panel out to all five families that carried the old
+- * floating top-centre strip: statblock, featureblock, ability, trait, kit.
++ *      own overflow, as .sc-ability and .pj do);
++ *   3. its branch in `cardKind`, scc-card-copy-core.js — without it the card
++ *      gets a plate but no copy-link button.
++ * Six families: statblock, featureblock, ability, trait, kit (SC-297 round 2,
++ * the ones that carried the old floating top-centre strip) and the downtime
++ * project card (SC-796).
+  *
+  * instant-nav safe: no listeners at all, and no document$ subscription. panel() is
+  * lazy and idempotent — it looks for an existing plate on the current main card
+@@ -49,7 +52,7 @@
+   // One entry per ported card family — see ROLLOUT above. Not order-significant:
+   // querySelector on a selector list returns the first match in DOCUMENT order,
+   // not list order, and only one family can ever be adjacent to the page's hr.
+-  var FAMILIES = [".sb-wrap", ".sc-ability", ".fb-wrap", ".sc-trait", ".sc-kit"];
++  var FAMILIES = [".sb-wrap", ".sc-ability", ".fb-wrap", ".sc-trait", ".sc-kit", ".pj"];
+ 
+   // No bare descendant selectors: an embedded card deeper in prose must NOT
+   // match. Each family matches directly after the hr, OR after the single
+diff --git a/docs/javascripts/sc-export.js b/docs/javascripts/sc-export.js
+index 91b507998d..420396b94c 100644
+--- a/docs/javascripts/sc-export.js
++++ b/docs/javascripts/sc-export.js
+@@ -75,6 +75,9 @@
+         window.htmlToImage.toPng(card, {
+           pixelRatio: 2,
+           backgroundColor: getComputedStyle(document.body).backgroundColor,
++          // The image is sized to the card's border box, but the clone keeps the
++          // card's own margin, which would shift it down and cut off its foot.
++          style: { margin: "0" },
+         }).then(function (url) {
+           document.body.classList.remove("sc-export-shooting");
+           const a = document.createElement("a");
+diff --git a/docs/javascripts/scc-card-copy-core.js b/docs/javascripts/scc-card-copy-core.js
+index 1b247d737b..6a61aa952a 100644
+--- a/docs/javascripts/scc-card-copy-core.js
++++ b/docs/javascripts/scc-card-copy-core.js
+@@ -15,9 +15,9 @@
+   // Classify a card element by its className string. Whole-token matching (split
+   // on whitespace) so "scc-ability-foo" never matches the "sc-ability" token.
+   // Embedded statblock features carry "sb__feat" and are rejected — only the
+-  // standalone ability page card qualifies. All five SC-297 chrome-panel
+-  // families are covered (round 4, HIGH-1: kit/trait were missing, so their
+-  // card's copy-link button was never created at all).
++  // standalone ability page card qualifies. All six chrome-panel families
++  // (sc-chrome.js FAMILIES) are covered (SC-297 round 4, HIGH-1: kit/trait were
++  // missing, so their card's copy-link button was never created at all).
+   function cardKind(className) {
+     var tokens = String(className == null ? "" : className).split(/\s+/);
+     function has(c) { return tokens.indexOf(c) !== -1; }
+@@ -26,6 +26,7 @@
+     if (has("sc-ability") && !has("sb__feat")) return "ability";
+     if (has("sc-kit")) return "kit";
+     if (has("sc-trait")) return "trait";
++    if (has("pj")) return "project";
+     return "";
+   }
+ 
+diff --git a/docs/javascripts/scc-card-copy.js b/docs/javascripts/scc-card-copy.js
+index 7ebd056d27..9b0a5a8300 100644
+--- a/docs/javascripts/scc-card-copy.js
++++ b/docs/javascripts/scc-card-copy.js
+@@ -1,9 +1,10 @@
+ /**
+  * SCC card copy-link button.
+  *
+- * Card pages hide their page <h1> (per family, so the native heading-permalink
+- * (¶) copy affordance scc-headerlinks.js wires elsewhere is hidden too). This
+- * module restores a copy affordance for those pages: it injects ONE small
++ * Card pages have no heading-permalink (¶) on their page <h1>: most families
++ * hide the h1 altogether, and steel-pageact.css hides the h1 ¶ on every page
++ * (project cards keep the h1 visible). This module restores a copy affordance
++ * for those pages: it injects ONE small
+  * button into the page's primary card's chrome plate that copies the stable
+  * /scc/<code>/ permalink (from the page's <meta name="scc-permalink">) to the
+  * clipboard.
+diff --git a/docs/stylesheets/steel-chrome.css b/docs/stylesheets/steel-chrome.css
+index 888a56ad49..c2e54b5089 100644
+--- a/docs/stylesheets/steel-chrome.css
++++ b/docs/stylesheets/steel-chrome.css
+@@ -55,12 +55,14 @@
+    the one piece of chrome that DOES occupy layout (the touch/narrow reserved
+    top space) is inside `@media screen` too.
+ 
+-   SC-297 round 2 rolls the panel out to all five families that carried the old
+-   strip — statblock (.sb-wrap), ability card (.sc-ability), featureblock
+-   (.fb-wrap), trait (.sc-trait) and kit (.sc-kit). Adding a family is two edits:
++   Six families carry the plate — statblock (.sb-wrap), ability card
++   (.sc-ability), featureblock (.fb-wrap), trait (.sc-trait), kit (.sc-kit)
++   (SC-297 round 2, the five that carried the old strip) and the downtime project
++   card (.pj, SC-796). Adding a family is three edits:
+      1. its selector in FAMILIES, sc-chrome.js;
+      2. its frame-offset block in "PER-FAMILY FRAME OFFSETS" below (and, if the
+-        card node CLIPS its overflow, the clip relaxation next to it).
++        card node CLIPS its overflow, the clip relaxation next to it);
++     3. its branch in `cardKind`, scc-card-copy-core.js (the copy-link button).
+    Nothing else.
+ */
+ 
+@@ -205,6 +207,25 @@
+     --sc-chrome-frame-top: 1px;
+     --sc-chrome-frame-right: 1px;
+   }
++  /* .pj (downtime project, steel-project.css) is the .sc-ability case: a 1px
++     framed card that CLIPS. Only the page's main card is an anchor; the
++     enhancement cards on Imbue Treasure and every embedded project card keep
++     their clip. With it relaxed, two children have to take over what it did:
++       - the head's background band is square, so it clips its own top corners
++         to the curve the card's clip followed (0.6rem less the 1px border).
++         `clip-path`, not `border-radius`, which re-dithers the whole gradient;
++         the negative bottom inset leaves room for the ◆ straddling the foot.
++       - on phones Material bleeds a table's scroll wrapper 16px each way, past
++         the prose's 0.7rem padding, so the prose clips it at the card edge. */
++  .md-typeset .pj.sc-chrome-anchor {
++    --sc-chrome-frame-top: 1px;
++    --sc-chrome-frame-right: 1px;
++    overflow: visible;
++  }
++  .md-typeset .pj.sc-chrome-anchor > .pj__head {
++    clip-path: inset(0 0 -20px 0 round calc(0.6rem - 1px) calc(0.6rem - 1px) 0 0);
++  }
++  .md-typeset .pj.sc-chrome-anchor > .pj__prose { overflow-x: clip; }
+ 
+   /* -- REVEAL -------------------------------------------------------------- */
+   /* The cursor over the CARD or over the plate (which is a descendant of the
+@@ -243,13 +264,19 @@
+      bottom 4.11px. 2.5em (47.5px) clears the plate's 44px with margin to
+      spare and does not visibly change anything on the other four families
+      (their clearance was already 90-130px of empty reserved space; this
+-     only grows an already-invisible buffer by ~7px). */
++     only grows an already-invisible buffer by ~7px).
++
++     Project pages need more (.pj, SC-796): they are the only ones that leave
++     the page's rule, diamond and all, visible above the card, and 2.5em is
++     short of the plate where the text is 16px, as on a tablet. */
+   @media (hover: none) {
+     .md-typeset .sc-chrome-anchor.sc-chrome-anchor { margin-top: 2.5em; }
++    .md-typeset .pj.sc-chrome-anchor.sc-chrome-anchor { margin-top: max(3.1em, 58px); }
+     .sc-chrome { opacity: 1; pointer-events: auto; }
+   }
+   @media (max-width: 30em) {
+     .md-typeset .sc-chrome-anchor.sc-chrome-anchor { margin-top: 2.5em; }
++    .md-typeset .pj.sc-chrome-anchor.sc-chrome-anchor { margin-top: max(3.1em, 58px); }
+     .sc-chrome { opacity: 1; pointer-events: auto; }
+   }
+ 
+diff --git a/docs/stylesheets/steel-copylink.css b/docs/stylesheets/steel-copylink.css
+index 15c675e418..26098d2fb9 100644
+--- a/docs/stylesheets/steel-copylink.css
++++ b/docs/stylesheets/steel-copylink.css
+@@ -3,7 +3,7 @@
+ 
+    SC-297 (round 2): placement now lives in steel-chrome.css — the button
+    mounts inside the shared chrome plate on every family that carries one
+-   (statblock, featureblock, ability), which re-grounds position/opacity/
++   (sc-chrome.js FAMILIES), which re-grounds position/opacity/
+    colour with a more specific selector. What remains here is just the base
+    look (size, glyph, hover accent, the "Copied" flash, print hide) — a
+    sensible default, not something any page currently shows unstyled. */
+diff --git a/docs/stylesheets/steel-export.css b/docs/stylesheets/steel-export.css
+index 08a200051f..2d9083d2df 100644
+--- a/docs/stylesheets/steel-export.css
++++ b/docs/stylesheets/steel-export.css
+@@ -2,7 +2,7 @@
+ 
+    SC-297 (round 2): the chip pair now mounts inside the shared chrome plate
+    (steel-chrome.css), which re-grounds position/opacity with a more specific
+-   selector — all five card families that carry exports are ported. */
++   selector — every card family that carries exports is ported. */
+ .sc-export__btn {
+   height: 1.7rem; padding: 0 .35rem;
+   display: grid; place-items: center;
+@@ -14,9 +14,16 @@
+ .sc-export__btn:hover { color: var(--md-accent-fg-color); border-color: currentColor; }
+ 
+ /* Keep the statblock sticky header out of PNG shots. The chrome plate itself
+-   (copy-link/pin/encounter-add/exports, all five families now) has its own
++   (copy-link/pin/encounter-add/exports, all six families now) has its own
+    twin of this rule in steel-chrome.css (`.sc-export-shooting .sc-chrome`,
+    plus the four control classes individually as a belt-and-braces — round 4,
+    MEDIUM-1) — so this file only needs the one rule nothing else covers. */
+ .sc-export-shooting .sb__sticky { display: none !important; }
++/* Keep table scrollbars out of the picture (SC-796). A table sits in two scroll
++   boxes: the site's own, and Material's around it. The image is drawn without
++   the page's web fonts in places, so rows can wrap a line longer there than the
++   box is tall; and a table can be wider than its box, which this does not cure:
++   its last column is still cut off. */
++.sc-export-shooting .table-scroll-wrapper { overflow: visible; }
++.sc-export-shooting .md-typeset__scrollwrap { overflow-x: clip; overflow-y: visible; }
+ @media print { .sc-export { display: none !important; } }
+diff --git a/docs/stylesheets/steel-pins.css b/docs/stylesheets/steel-pins.css
+index 3a4df163c5..cb7428c0b8 100644
+--- a/docs/stylesheets/steel-pins.css
++++ b/docs/stylesheets/steel-pins.css
+@@ -2,7 +2,7 @@
+ 
+    SC-297 (round 2): on card pages the pin now mounts inside the shared chrome
+    plate (steel-chrome.css), which re-grounds position/opacity/colour with a
+-   more specific selector — all five card families are ported. On plain pages
++   more specific selector — all six card families are ported. On plain pages
+    it still lives in the always-visible top-right page action strip
+    (steel-pageact.css), unchanged. */
+ 
+diff --git a/tests/e2e/chrome-panel.e2e.cjs b/tests/e2e/chrome-panel.e2e.cjs
+index 199b8353a6..dbbb1f5d78 100644
+--- a/tests/e2e/chrome-panel.e2e.cjs
++++ b/tests/e2e/chrome-panel.e2e.cjs
+@@ -14,7 +14,7 @@
+  * nothing left behind in the card head; `display: none` under print; at 375px
+  * always visible with reserved top space, the same geometry, and clearance
+  * against the last *rendered* preceding sibling (round 4, MEDIUM-3: walks
+- * past `display:none` elements — every family's injected h1/hr is hidden, so
++ * past `display:none` elements — each SC-297 family's injected h1/hr is hidden, so
+  * the old check against the immediate previousElementSibling measured a zero
+  * rect and could never fail). Also the two SC-297 Read-chapter fixes (D1/D2):
+  * an embedded card in a chapter must mount neither an encounter-add chip nor
+@@ -27,6 +27,14 @@
+  * minion pages (HIGH-2), per-family expected-contents assertions (MEDIUM-2),
+  * and fixes the two vacuous assertions (MEDIUM-3).
+  *
++ * SC-796: adds the sixth family, the downtime project card (.pj), on a
++ * one-card project and on Imbue Treasure, whose nine enhancement cards get no
++ * plate. For every page it also asserts one plate on the whole page, no page
++ * strip, a plate that no ancestor clips, and (where there is a PNG button) a
++ * download that holds the card from its top edge to its bottom edge. On project
++ * pages the touch checks also run at 820px, and clearance counts the diamond on
++ * the page rule.
++ *
+  * Run:
+  *   cd v2
+  *   devbox run -- mkdocs build
+@@ -81,6 +89,15 @@ const PAGES = [
+     expect: ["sc-copylink", "sc-export", "sc-pin"] },
+   { name: "kit", url: "Browse/kit/cloak-and-dagger/", card: ".md-typeset > .sc-kit",
+     expect: ["sc-copylink", "sc-pin"] },
++  // SC-796: project pages keep their H1 and rule visible, so the phone
++  // clearance check below measures against a rendered <hr>. Fishing has tables,
++  // which Material bleeds past the card's edge on a phone. Imbue Treasure has
++  // ten .pj cards as direct children of the article; only the one after the
++  // page's hr is the main card.
++  { name: "project", url: "Browse/project/fishing/", card: ".md-typeset > h1:first-child + hr + .pj",
++    expect: ["sc-copylink", "sc-export", "sc-pin"] },
++  { name: "project-imbue-treasure", url: "Browse/project/imbue-treasure/", card: ".md-typeset > h1:first-child + hr + .pj",
++    expect: ["sc-copylink", "sc-export", "sc-pin"] },
+   // SC-297 round 4, HIGH-2: these three pages render
+   // <h1> -> <hr> -> <p class="sb-backlink">Summoned by <a>…</a></p> -> .sb-wrap.
+   // The intervening <p> used to defeat SCChrome's strict adjacency, so no
+@@ -155,12 +172,35 @@ function ok(cond, msg) { console.log((cond ? "PASS " : "FAIL ") + msg); if (!con
+         console.log(`INFO ${tag} order=${JSON.stringify(rest.order)} cardOverflow=${rest.cardOverflow}`);
+       }
+ 
++      const tier = await page.evaluate(() => ({
++        plates: document.querySelectorAll(".sc-chrome").length,
++        pageact: !!document.querySelector(".sc-pageact"),
++      }));
++      ok(tier.plates === 1, `${tag} one plate on the page (found ${tier.plates})`);
++      ok(!tier.pageact, `${tag} no page action strip on a card page`);
++      // SC-796: with the card's clip relaxed, the head's square band must round
++      // its own top corners or it paints over the card's.
++      if (rest.panel && pg.name.startsWith("project")) {
++        const clip = await page.evaluate((s) => getComputedStyle(document.querySelector(s + " > .pj__head")).clipPath, pg.card);
++        ok(clip !== "none", `${tag} head keeps the card's round corners (clip-path=${clip})`);
++      }
++      // Nothing below can be measured without a plate; report and move on.
++      if (!rest.panel) { await ctx.close(); continue; }
++
+       // hover reveal
+       const cr = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; }, pg.card);
+       await page.mouse.move(cr.x + cr.w / 2, cr.y + 60);
+       await page.waitForTimeout(400);
+       const hovOp = await page.evaluate((s) => getComputedStyle(document.querySelector(s).querySelector(":scope > .sc-chrome")).opacity, pg.card);
+       ok(hovOp === "1", `${tag} revealed on card hover (opacity=${hovOp})`);
++      // SC-796: the rect checks above pass even when an `overflow: hidden` card
++      // clips the whole plate away, so hit-test what is painted at its centre.
++      const hit = await page.evaluate((s) => {
++        const p = document.querySelector(s).querySelector(":scope > .sc-chrome");
++        const r = p.getBoundingClientRect();
++        return p.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
++      }, pg.card);
++      ok(hit, `${tag} plate is not clipped by the card`);
+ 
+       // Round 4, MEDIUM-3: move the mouse away and confirm the plate actually
+       // hides again BEFORE testing :focus-within — otherwise a stray :hover
+@@ -189,6 +229,39 @@ function ok(cond, msg) { console.log((cond ? "PASS " : "FAIL ") + msg); if (!con
+       const focOp = await page.evaluate((s) => getComputedStyle(document.querySelector(s).querySelector(":scope > .sc-chrome")).opacity, pg.card);
+       ok(focOp === "1", `${tag} revealed by :focus-within with the mouse away (opacity=${focOp})`);
+ 
++      // SC-796: the downloaded PNG holds the whole card. Mark its top and bottom
++      // edges and read them back; a card margin carried into the image pushes
++      // the foot out of frame.
++      if (cs === "dark" && pg.expect.includes("sc-export")) {
++        await page.evaluate((s) => {
++          // an overlay paints over everything in the card and moves nothing
++          const mark = document.createElement("div");
++          mark.style.cssText = "position:absolute !important; inset:0; z-index:99 !important; margin:0 !important; " +
++            "border-top:6px solid rgb(255, 0, 255); border-bottom:6px solid rgb(255, 0, 255)";
++          document.querySelector(s).appendChild(mark);
++        }, pg.card);
++        const [download] = await Promise.all([
++          page.waitForEvent("download"),
++          page.evaluate((s) => document.querySelector(s).querySelector(".sc-chrome .sc-export__png").click(), pg.card),
++        ]);
++        const png = fs.readFileSync(await download.path()).toString("base64");
++        const edges = await page.evaluate(async (data) => {
++          const img = new Image();
++          img.src = "data:image/png;base64," + data;
++          await img.decode();
++          const canvas = document.createElement("canvas");
++          canvas.width = img.width; canvas.height = img.height;
++          const g = canvas.getContext("2d");
++          g.drawImage(img, 0, 0);
++          const marked = (y) => {
++            const [r, gr, b] = g.getImageData(img.width / 2, y, 1, 1).data;
++            return r > 200 && gr < 60 && b > 200;
++          };
++          return { top: marked(2), bottom: marked(img.height - 3) };
++        }, png);
++        ok(edges.top && edges.bottom, `${tag} PNG holds the card edge to edge (${JSON.stringify(edges)})`);
++      }
++
+       // legacy strip must be gone from the head
+       const stray = await page.evaluate(() => ({
+         headCopy: !!document.querySelector(".sc-head .sc-copylink, .sb__head > .sc-copylink"),
+@@ -211,41 +284,67 @@ function ok(cond, msg) { console.log((cond ? "PASS " : "FAIL ") + msg); if (!con
+       await page.emulateMedia({ media: "screen" });
+       await ctx.close();
+ 
+-      // phone
+-      const pctx = await browser.newContext({ colorScheme: cs, viewport: { width: 375, height: 820 }, isMobile: true, hasTouch: true });
+-      const ppage = await pctx.newPage();
+-      await ppage.goto(BASE + pg.url, { waitUntil: "networkidle" });
+-      await ppage.waitForTimeout(600);
+-      const ph = await ppage.evaluate((s) => {
+-        const card = document.querySelector(s);
+-        const p = card.querySelector(":scope > .sc-chrome");
+-        const cr = card.getBoundingClientRect(), pr = p.getBoundingClientRect();
+-        // Round 4, MEDIUM-3: walk past hidden/zero-rect siblings to the last
+-        // one actually rendered (every family's injected h1/hr is
+-        // display:none; the sb-backlink minion pages' <p> is the one case
+-        // that IS rendered, and clearance must be measured against it).
+-        let sib = card.previousElementSibling, prevRect = null;
+-        while (sib) {
+-          const cs2 = getComputedStyle(sib);
+-          const r = sib.getBoundingClientRect();
+-          if (cs2.display !== "none" && (r.width > 0 || r.height > 0)) { prevRect = r; break; }
+-          sib = sib.previousElementSibling;
+-        }
+-        return {
+-          opacity: getComputedStyle(p).opacity,
+-          marginTop: getComputedStyle(card).marginTop,
+-          clearsPrev: prevRect ? pr.top - prevRect.bottom : null,
+-          prevTag: sib ? sib.tagName + "." + sib.className : null,
+-          rightGap: cr.right - pr.right,
+-          bottomDelta: pr.bottom - cr.top,
+-        };
+-      }, pg.card);
+-      ok(ph.opacity === "1", `${tag} phone: always visible (opacity=${ph.opacity})`);
+-      ok(parseFloat(ph.marginTop) >= 30, `${tag} phone: reserved top space (margin-top=${ph.marginTop})`);
+-      ok(ph.clearsPrev === null || ph.clearsPrev >= -0.5,
+-        `${tag} phone: panel clears the last rendered element above (gap=${ph.clearsPrev}, prev=${ph.prevTag})`);
+-      ok(Math.abs(ph.rightGap - 10) < 0.6 && Math.abs(ph.bottomDelta) < 0.6, `${tag} phone: geometry holds (right ${ph.rightGap.toFixed(2)}, bottom ${ph.bottomDelta.toFixed(2)})`);
+-      await pctx.close();
++      // Touch. Project pages run at a tablet width too: the text is smaller
++      // there, so the space reserved in em above the card is smaller (SC-796).
++      // Not every family: the sb-backlink pages overlap by 4px at that width,
++      // an older fault.
++      const touch = [["phone", 375], ...(pg.name.startsWith("project") ? [["tablet", 820]] : [])];
++      for (const [size, width] of touch) {
++        const pctx = await browser.newContext({ colorScheme: cs, viewport: { width, height: 820 }, isMobile: true, hasTouch: true });
++        const ppage = await pctx.newPage();
++        await ppage.goto(BASE + pg.url, { waitUntil: "networkidle" });
++        await ppage.waitForTimeout(600);
++        const ph = await ppage.evaluate((s) => {
++          const card = document.querySelector(s);
++          const p = card.querySelector(":scope > .sc-chrome");
++          const cr = card.getBoundingClientRect(), pr = p.getBoundingClientRect();
++          // Round 4, MEDIUM-3: walk past hidden/zero-rect siblings to the last
++          // one actually rendered (the SC-297 families' injected h1/hr is
++          // display:none; the sb-backlink minion pages' <p> and the project
++          // pages' <hr> ARE rendered, and clearance is measured against them).
++          let sib = card.previousElementSibling, prevRect = null;
++          while (sib) {
++            const cs2 = getComputedStyle(sib);
++            const r = sib.getBoundingClientRect();
++            if (cs2.display !== "none" && (r.width > 0 || r.height > 0)) { prevRect = r; break; }
++            sib = sib.previousElementSibling;
++          }
++          // SC-796: the rule's diamond (hr::after, a rotated square with ring
++          // shadows) hangs below the rule's own box, so measure from its tip.
++          let prevBottom = prevRect && prevRect.bottom;
++          const mark = sib && sib.tagName === "HR" && getComputedStyle(sib, "::after");
++          if (prevRect && mark && mark.content !== "none") {
++            const spreads = [...mark.boxShadow.matchAll(/(?:-?[\d.]+px ){3}(-?[\d.]+)px/g)].map((m) => parseFloat(m[1]));
++            const side = parseFloat(mark.width) + 2 * Math.max(0, ...spreads);
++            prevBottom = Math.max(prevBottom, prevRect.top + prevRect.height / 2 + side / Math.SQRT2);
++          }
++          return {
++            opacity: getComputedStyle(p).opacity,
++            marginTop: getComputedStyle(card).marginTop,
++            clearsPrev: prevRect ? pr.top - prevBottom : null,
++            prevTag: sib ? sib.tagName + "." + sib.className : null,
++            rightGap: cr.right - pr.right,
++            bottomDelta: pr.bottom - cr.top,
++          };
++        }, pg.card);
++        ok(ph.opacity === "1", `${tag} ${size}: always visible (opacity=${ph.opacity})`);
++        ok(parseFloat(ph.marginTop) >= 30, `${tag} ${size}: reserved top space (margin-top=${ph.marginTop})`);
++        ok(ph.clearsPrev === null || ph.clearsPrev >= -0.5,
++          `${tag} ${size}: panel clears the last rendered element above (gap=${ph.clearsPrev}, prev=${ph.prevTag})`);
++        ok(Math.abs(ph.rightGap - 10) < 0.6 && Math.abs(ph.bottomDelta) < 0.6, `${tag} ${size}: geometry holds (right ${ph.rightGap.toFixed(2)}, bottom ${ph.bottomDelta.toFixed(2)})`);
++        // SC-796: an unclipped card must still keep its tables inside its frame.
++        // Probe the half pixel just right of the card, level with a table.
++        const spill = await ppage.evaluate((s) => {
++          const card = document.querySelector(s);
++          const table = card.querySelector(".md-typeset__scrollwrap");
++          if (!table) return false;
++          table.scrollIntoView({ block: "center" });
++          const t = table.getBoundingClientRect();
++          return card.contains(document.elementFromPoint(card.getBoundingClientRect().right + 0.5, t.top + t.height / 2));
++        }, pg.card);
++        ok(!spill, `${tag} ${size}: no table paints past the card's edge`);
++        await pctx.close();
++      }
+     }
+   }
+ 
+diff --git a/tests/scc-card-copy-core.test.js b/tests/scc-card-copy-core.test.js
+index db7cf44c38..a07e9545c1 100644
+--- a/tests/scc-card-copy-core.test.js
++++ b/tests/scc-card-copy-core.test.js
+@@ -10,6 +10,12 @@ test("cardKind maps every SC-297 chrome-panel family", () => {
+   assert.strictEqual(C.cardKind("sc-trait sc-trait--crest sc-trait--lead"), "trait");
+ });
+ 
++test("cardKind maps the downtime project card, the sixth family (SC-796)", () => {
++  assert.strictEqual(C.cardKind("pj"), "project");
++  assert.strictEqual(C.cardKind("pj sc-chrome-anchor"), "project");
++  assert.strictEqual(C.cardKind("pj__head"), "");
++});
++
+ test("cardKind rejects embedded statblock/featureblock sub-features", () => {
+   // sb__feat/fb__feat abilities carry "sc-ability" too — must not be misread
+   // as a standalone ability card (round 4, HIGH-1 regression guard).
+-- 
+2.34.1
+
