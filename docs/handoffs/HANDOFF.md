@@ -23,11 +23,20 @@ Scott, 2026-12-24: at work, few design answers; "pick up tickets and work throug
 - **Scott's actions:** `just deploy` (SC-413's API urls and every steel-etl fix above go live only then); the next SDK release (five SDK fixes under Unreleased).
 - **Also landed after the list above:** SC-760, SC-755 (steel-etl `main` `f1db0fd`), DSE #266 (dse `develop` `480d0381`, Plugin CI run 51637405803 not yet read).
 - **Resumed 2026-12-24 after the limit reset.** SC-761 landed (steel-etl `main` `8235c7b`). Plugin CI on the #266 commit `480d0381` (run 51637405803) is green.
-- **Landed since the reset:** SC-757, SC-345, SC-765, SC-766, SC-768, SC-762, SC-764, SC-769, SC-771, SC-772, SC-773, SC-774, SC-775, SC-346, SC-777, SC-778, SC-776, SC-781 (steel-etl `main` `ad20ef7`); SC-745, DSE #339, SC-740, DSE #352, DSE #221 (dse `develop` `cd331874`, Plugin CI green on it). 46 landed in all; none deployed, released or published.
+- **Landed since the reset:** SC-757, SC-345, SC-765, SC-766, SC-768, SC-762, SC-764, SC-769, SC-771, SC-772, SC-773, SC-774, SC-775, SC-346, SC-777, SC-778, SC-776, SC-781 (steel-etl `main` `ad20ef7`); SC-745, DSE #339, SC-740, DSE #352, DSE #221, DSE #251 (dse `develop` `484c31e4`, Plugin CI run 51707284950 pending). 47 landed in all; none deployed, released or published.
 - **More for Scott to veto before the next deploy:** SC-772 added the code `mcdm.heroes.v1/rule.treasure/imbue-weapon` (registry 3,110). **Held v2 patches** (SC-767, apply with or after the deploy): `build-ledgers/sc345-search-echelon-lore/sc345-v2.patch` and `build-ledgers/sc346-search-noise/sc346-v2.patch`. SC-770 (remove `roamlinks`) and SC-754 need a v2 push, so they are his.
-- **In flight** (worktree = ledger dir name under `.superpowers/sdd/`): `gh251-sidebar-prefs-outside-edit` (plugin; the only one, so `develop` is held still for it; waiting on a reviewer comparing lifecycle `G-S61` against plain develop), `sc779-companion-flavor-asterisks`, `sc782-free-triggered-action-label` (steel-etl). SC-780 (Beastheart source typos, needs the printed book) is left for Scott.
+- **In flight** (worktree = ledger dir name under `.superpowers/sdd/`): `gh342-press-lost-on-redraw` (also #365), `gh353`, `gh360` (plugin), `sc779-companion-flavor-asterisks`, `sc782-free-triggered-action-label` (steel-etl). SC-780 (Beastheart source typos, needs the printed book) is left for Scott.
 - **Queue, not started:** DSE #342, #334, #249, #246, #324, #349, #353, #355, #358, #359, #360; SC-763. Held as design calls: SC-750, DSE #354 and #357 (wait on a data release).
 - **Footnote:** v2 `origin/main` is at `b890d08a2a` (AI-disclosure banner) while workspace `main` pins `86f1b88990`; left alone.
+
+### 2026-12-24 — draw-steel-elements#251: the open sidebar card follows an outside edit to `prefs:` or the collapse keys (LANDED 2026-12-24, dse develop `484c31e4`; NOT released)
+- **Cause:** the sidebar's in-place refresh used the fresh `prefs:` and collapse keys only for the next save; the open card kept those of its first draw.
+- **Fix:** `applyReservedKeys` (`src/framework/pipeline.ts`), called by `SidebarPanel` after the pending save has settled. Attributes become what a fresh draw would stamp. The fold is resolved again only if a collapse key changed. The review found that a montage or initiative tracker with its own window open ignored the edit; fixed.
+- **Rule:** the reader's own fold still beats a changed `collapsed:` line, as measured on the in-note block. An edit to any other line never moves the fold.
+- **No CHANGELOG entry:** the sidebar is behind `experimental` (#173).
+- **Filed:** #356 (a pinned statblock is cut off at sidebar width), #365 (lifecycle `G-S61` can go red on any branch; a tried patch is in the issue). Measurements added to #342.
+- **Not verified:** popout windows, mobile, a real print during a refresh.
+- **Ledger:** `docs/superpowers/dse-overhaul/build-ledgers/gh251-sidebar-prefs-outside-edit/`. Gate numbers: dse-verify CURRENT.
 
 ### 2026-12-24 — draw-steel-elements#221: embedded tracker at 0/30 after Reset encounter was already fixed by SC-576; now tested
 - **Finding:** never embed-specific. SC-576 (in 7.0.0) redraws from the written note. No product change, no CHANGELOG entry.

@@ -81,8 +81,7 @@ the two-commit rule: commit inside the submodule, then commit the superproject p
   to `develop` and `main`, with no retries: tsc, lint, `lint:review`, jest, build, parity and the `--check-parts`
   drift guard in `test`; the full e2e in `e2e`; shots and the freeze check in `shots-freeze`; the lifecycle gate as
   `lifecycle-part` 1 to 7 plus the aggregate `lifecycle`. Lifecycle stays a required LOCAL gate for landing any
-  `draw-steel-elements` change (the rule above is unchanged). No lifecycle scenario is known to be
-  flaky (`G-S11`, #347, is fixed). The check names to make required on `develop` and `main` are **`test` and `shots-freeze`**, and
+  `draw-steel-elements` change (the rule above is unchanged). One lifecycle scenario is known to be flaky, G-S61 (#365) (`G-S11`, #347, is fixed). The check names to make required on `develop` and `main` are **`test` and `shots-freeze`**, and
   **`lifecycle`** (the aggregate, never the `lifecycle-part (N)` cells), which may now be added
   (#347 is fixed; not set yet); `e2e` at Scott's call. Setting them is a repository setting and Scott's step; neither #323 nor #333 did it. Job details,
   caches, minutes and the flake history: `dse-verify`, "CI: Plugin CI runs four gates". A green CI run is a second,
