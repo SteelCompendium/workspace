@@ -1,0 +1,22 @@
+--- a/docs/stylesheets/steel-featureblock.css	2026-12-25 01:44:12.864073740 -0500
++++ b/docs/stylesheets/steel-featureblock.css	2026-12-25 01:44:12.985074698 -0500
+@@ -192,6 +192,8 @@
+ .fb__feat .sc-ability__enh { margin-top: .85rem; }
+ .fb__feat-intro, .fb__feat-body, .fb__feat-trailing { font-size: .92rem; line-height: 1.5; color: var(--md-default-fg-color--light); text-wrap: pretty; margin: .5rem 0 0; }
+ .fb__feat-intro { margin-bottom: .65rem; }
++/* SC-314: a card text <div> that ends in a list adds no space below it */
++.fb__feat-body > :last-child, .fb__feat-trailing > :last-child { margin-bottom: 0; }
+ .fb__feat-intro a, .fb__feat-body a, .fb__feat-trailing a, .fb__feat .sc-ability__section-body a, .fb__feat .res a { color: var(--md-typeset-a-color); text-decoration: none; }
+ .fb__feat-intro a:hover, .fb__feat-body a:hover, .fb__feat-trailing a:hover, .fb__feat .sc-ability__section-body a:hover, .fb__feat .res a:hover { text-decoration: underline; }
+ 
+--- a/docs/stylesheets/steel-statblock.css	2026-12-25 01:44:12.876073835 -0500
++++ b/docs/stylesheets/steel-statblock.css	2026-12-25 01:44:12.986074705 -0500
+@@ -413,6 +413,8 @@
+ .sb__feat .sc-ability__enh { margin-top: .85rem; }
+ .sb__feat-body, .sb__feat-trailing { font-size: .92rem; line-height: 1.5; color: var(--md-default-fg-color--light); text-wrap: pretty; margin: .55rem 0 0; }
+ .sb__feat-body { margin-top: .45rem; }
++/* SC-314: a card text <div> that ends in a list adds no space below it */
++.sb__feat-body > :last-child, .sb__feat-trailing > :last-child { margin-bottom: 0; }
+ .sb__feat-body a, .sb__feat-trailing a, .sb__feat .res a, .sb__feat .sb__field-v a, .sc-ability__section-body a { color: var(--md-typeset-a-color); text-decoration: none; }
+ .sb__feat-body a:hover, .sb__feat-trailing a:hover, .sb__feat .res a:hover, .sb__feat .sb__field-v a:hover, .sc-ability__section-body a:hover { text-decoration: underline; }
+ 
