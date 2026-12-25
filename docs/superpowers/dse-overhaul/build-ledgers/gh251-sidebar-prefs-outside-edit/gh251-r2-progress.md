@@ -1,0 +1,14 @@
+- 12:10 r2 started; briefs, ledger, r1 report read
+- 12:13 private clone at 4b91cae2, tsc ok, static gates + jest running; randomized D1/D2-D4 sweeps written and run
+- 12:15 lint/lint:review/jest green in clone (15854 pass / 4 skip, bare clone); chasing ds-roll and two-montage probe results
+- 12:15 FOUND: montage/initiative with their own window open ignore an outside collapsed: line (update() returns early); confirming. e2e + lifecycle queued on host lock
+- 12:17 prototype fix for F1 verified in scratch (22 suites green); running mutants
+- 12:23 mutants: 16/20 killed, 4 survive (M5 M8 M9 M18); running real-Obsidian probes (--only)
+- 12:24 F1 confirmed in real Obsidian (montage window); SIDE-OE13..16 pass; screenshots viewed; print + focus measured
+- 12:26 proposed killing tests + F1 fix checked in jsdom and real Obsidian; waiting on host lock for full e2e + lifecycle
+- 12:40 full e2e running; lifecycle 7 and 1 queued behind other efforts
+- 12:40 full e2e 1031/1038 ok 0 failed 7 known-bug; lifecycle 7 then 1 waiting for the lock
+- 12:41 base vs head render dump (all elements, reading + live-preview) byte-identical; waiting on lifecycle 7, 1
+- 12:50 still queued for the host lock (lifecycle 7)
+- 12:58 review findings complete; only lifecycle 7 + 1 left, queued behind sc740 and gh339 on the host lock
+- 13:43 DONE: verdict FIX (F1 medium, F2 low), lifecycle 65/65, report gh251-r2-review.md written

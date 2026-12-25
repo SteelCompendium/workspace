@@ -1,0 +1,56 @@
+# gh251 r3 progress
+
+- started; read brief, review, patch, tests, ledger. develop is at 480d0381.
+- rebased onto 480d0381 (clean, no conflicts). RK15..RK18 red on the rebased head: 4 failed, 18 passed (RK19..RK22 pass, they guard mutants). Writing the fix.
+- fix committed cf815f0a; jest related 621/621; mutants M5 M8 M9 M18 and F1 reverted all red; SIDE-OE13..17 ok, SIDE-OE17 red without the fix. Next: e2e commit, doc, gates.
+- doc committed; all gates started on b3937d20, logs in /tmp/claude-1000/s/281410877227/scratchpad/gh251-r3-fix-2018810-1798137942/gates
+- 15:08:07 stopped own gate run on b3937d20 (script 2041892, lifecycle part 5 tree); nothing of mine left running. Parts 1-4 had passed on b3937d20; not carried.
+- 15:08:41 rebased onto ceb80e08; head 47eeb32b. integration.md: develop's text kept, sidebar bullet re-fitted; architecture.md mentions of applyPrefOverrides still true, unchanged. Starting all gates, logs in /tmp/claude-1000/s/281410877227/scratchpad/gh251-r3-fix-2018810-1798137942/gates-ceb80e08
+- 15:09:24 gate tsc exit=0 (47eeb32b)
+- 15:10:14 gate lint exit=0 (47eeb32b)
+- 15:10:56 gate lint-review exit=0 (47eeb32b)
+- 15:14:25 gate jest exit=0 (47eeb32b)
+- 15:14:40 gate build exit=0 (47eeb32b)
+- 15:34:43 gate lifecycle-part1 exit=0 (47eeb32b)
+- 15:52:40 gate lifecycle-part2 exit=0 (47eeb32b)
+- 16:16:34 gate lifecycle-part3 exit=0 (47eeb32b)
+- 16:37:27 gate lifecycle-part4 exit=0 (47eeb32b)
+- 16:59:23 gate lifecycle-part5 exit=0 (47eeb32b)
+- 17:24:29 gate lifecycle-part6 exit=0 (47eeb32b)
+- 17:33:36 gate lifecycle-part7 exit=0 (47eeb32b)
+- 17:53:22 r5: own gate script and its e2e run are already gone (killed with the task stop; no process with cwd in my worktree, lock held by gh221, not me). Lifecycle parts 1-7 passed on 47eeb32b; e2e on 47eeb32b was cut off and has no result.
+- 17:53:35 r5: docs fix cf425646; rebased onto bb88d9b0, head 2f72ad3b; range-diff 9/9 '='. Starting gates, logs in /tmp/claude-1000/s/281410877227/scratchpad/gh251-r3-fix-2018810-1798137942/gates-bb88d9b0
+- 17:53:50 r5 gate tsc exit=0 (2f72ad3b)
+- 17:54:25 r5 gate lint exit=0 (2f72ad3b)
+- 17:54:48 r5 gate lint-review exit=0 (2f72ad3b)
+- 17:56:17 r5 gate jest exit=0 (2f72ad3b)
+- 17:56:29 r5 gate build exit=0 (2f72ad3b)
+- 18:06:13 r5 gate e2e exit=0 (2f72ad3b)
+- 18:20:05 r5 gate shots exit=0 (2f72ad3b)
+- 18:20:05 r5 gate freeze exit=0 (2f72ad3b)
+- 18:20:12 r5 gate parity exit=0 (2f72ad3b)
+- 18:25:07 r5 gate lifecycle-only exit=0 (2f72ad3b)
+- 18:25:44 r5 complete: all gates green on 2f72ad3b (base bb88d9b0), tree clean, report gh251-r3-fix.md written.
+- 18:26:05 r6: rebased onto cd331874, head 484c31e4; range-diff saved. Starting gates, logs in /tmp/claude-1000/s/281410877227/scratchpad/gh251-r3-fix-2018810-1798137942/gates-cd331874
+- 18:26:24 r6 gate tsc exit=0 (484c31e4)
+- 18:26:55 r6 gate lint exit=0 (484c31e4)
+- 18:27:19 r6 gate lint-review exit=0 (484c31e4)
+- 18:29:07 r6 gate jest exit=0 (484c31e4)
+- 18:29:20 r6 gate build exit=0 (484c31e4)
+- 18:32:19 r6 gate lifecycle-part1 exit=0 (484c31e4)
+- 18:37:23 r6 gate lifecycle-part2 exit=0 (484c31e4)
+- 18:43:41 r6 gate lifecycle-part3 exit=0 (484c31e4)
+- 18:48:34 r6 gate lifecycle-part4 exit=1 (484c31e4)
+- 18:54:51 r6 gate lifecycle-part5 exit=0 (484c31e4)
+- 18:59:42 r6 gate lifecycle-part6 exit=0 (484c31e4)
+- 19:04:12 r6 gate lifecycle-part7 exit=0 (484c31e4)
+- 19:12:39 r6 gate e2e exit=0 (484c31e4)
+- 19:21:32 r6 lifecycle part 4 red (G-S61 case (b): 2 of 3 clicks logged; 3/4). Rerunning part 4, then G-S61 alone x6.
+- 19:26:21 r6 rerun rerun-part4 exit=0 (484c31e4)
+- 19:27:57 r6 rerun rerun-gs61-1 exit=0 (484c31e4)
+- 19:29:36 r6 rerun rerun-gs61-2 exit=0 (484c31e4)
+- 19:31:12 r6 rerun rerun-gs61-3 exit=0 (484c31e4)
+- 19:32:48 r6 rerun rerun-gs61-4 exit=0 (484c31e4)
+- 19:34:24 r6 rerun rerun-gs61-5 exit=0 (484c31e4)
+- 19:36:00 r6 rerun rerun-gs61-6 exit=0 (484c31e4)
+- 19:36:33 r6 complete: head 484c31e4 on cd331874; part 4 rerun 4/4 and G-S61 alone 6/6; e2e 1038/1045; hashes match 2f72ad3b so shots/freeze/parity carry; report updated.
