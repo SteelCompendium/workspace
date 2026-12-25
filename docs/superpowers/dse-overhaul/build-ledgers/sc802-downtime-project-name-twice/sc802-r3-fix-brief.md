@@ -1,0 +1,12 @@
+# SC-802 round 3: a better split for the project card head
+
+The review says READY, with one finding to fix. In the reviewer's words: "Discover Lore's title and goal each fit on one line before. Now '(SEE THE / TABLE)' wraps and the head grows from 92 to 113 px", at "831–936, 1069–1181 and 1328–1440 px". "Fix (tried): in the same media block, use `grid-template-columns: max-content auto auto;`. The title and goal then share the row evenly, and whichever is shorter gives its spare room to the other."
+
+1. Rebuild your two commits on top of SC-796's in W/v2, with that rule in the SC-799 commit. Correct every text that says "half": the CSS comment, the SC-799 commit message, the DESIGN.md sentence (it also names `fit-content(50%)`), and the SC-799 CHANGELOG bullet. Say what the rule does now.
+2. In `page-titles.e2e.cjs`, in the SC-799 commit, add: at 1440 px, Discover Lore's goal is on one line. It must fail with the 50% rule and pass with the new one. Correct the comment above the width loop too: "on either side of the wide layout" is not what 1280 and 600 px are.
+3. Survey all project cards again (the 22 pages) at your ten widths plus 1440, and in print, against `site-before`: list every card whose head changes. Expected: Hone Career Skills and Discover Lore, plus Fishing at 481 to 488 px only. No card may have more lines in its title or goal than before, except Hone Career Skills' goal, Discover Lore's goal where its title was broken before, and Fishing in that band. Report anything else.
+4. W is now on newer bases: superproject db791e47, steel-etl df253f3 (v2 still 86f1b88990). Build the site there as in rounds 1 and 2, into `site-before-df253f3` and `site-after-df253f3`, and run all gates on it: unit tests 121 of 121, page-titles on both, chrome-panel 418 PASS and 0 FAIL. If main moves again meanwhile, do not follow it.
+5. Images at 1280 px, dark, same crop as before: replace `L/sc802-r2-hone-desktop-after.png` with `L/sc802-r3-hone-desktop-after.png`; also `L/sc802-r3-discover-lore-1440-before.png` and `-after.png`.
+6. Deliver as in round 2 (`-2` for v2, `-1` for workspace, apply checks on 86f1b88990, on b890d08a2a after the other held patches, and with `git am -3` on db791e47). Restore generated files, reset to the bases in point 4, trees clean, servers stopped.
+
+Report to `L/sc802-r3-implementer-report.md`, summary first. Same return contract and working rules.

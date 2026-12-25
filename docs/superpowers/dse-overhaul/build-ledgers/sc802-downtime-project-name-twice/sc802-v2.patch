@@ -1,0 +1,270 @@
+From c2429abde6b727e319bc5981662d544aee71a021 Mon Sep 17 00:00:00 2001
+From: Scott Tomaszewski <scottTomaszewski@gmail.com>
+Date: Fri, 25 Dec 2026 02:24:41 -0500
+Subject: [PATCH 1/2] fix(site): keep the project card title readable beside a
+ long goal (SC-799)
+
+The shared card head sizes the right column to its text, so a long goal left
+the title no width. On project cards wider than a phone, let the title and
+the goal share the row: the shorter one gives its spare room to the other.
+---
+ docs/stylesheets/steel-project.css |  9 ++++++++
+ tests/e2e/page-titles.e2e.cjs      | 35 ++++++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+
+diff --git a/docs/stylesheets/steel-project.css b/docs/stylesheets/steel-project.css
+index 57b0e960a4..deca8c551f 100644
+--- a/docs/stylesheets/steel-project.css
++++ b/docs/stylesheets/steel-project.css
+@@ -54,6 +54,15 @@
+   font-family: var(--md-large-header-font); font-weight: var(--md-large-header-weight);
+   font-variant-numeric: tabular-nums;
+ }
++/* SC-799: the shared head sizes the goal column to its text, so a long goal (Hone
++   Career Skills) left the title no width and it read one letter per line. With both
++   text columns `auto`, title and goal share the row: evenly when both are long,
++   and whichever is shorter gives its spare room to the other. Only above 30em: at
++   or below it the shared head is one column, with the goal under the title
++   (steel-cardhead.css). */
++@media not all and (max-width: 30em) {
++  .md-typeset .pj__head.sc-head { grid-template-columns: max-content auto auto; }
++}
+ 
+ /* ── shared: field block, ledger form (hairline label/value rows) ────────── */
+ .pj__ledger { padding: .55rem 1.15rem .3rem; display: flex; flex-direction: column; }
+diff --git a/tests/e2e/page-titles.e2e.cjs b/tests/e2e/page-titles.e2e.cjs
+index 7e63beed8f..427098d930 100644
+--- a/tests/e2e/page-titles.e2e.cjs
++++ b/tests/e2e/page-titles.e2e.cjs
+@@ -80,6 +80,41 @@ const CASES = [
+     console.log(`${ok ? "PASS" : "FAIL"} ${c.url} h1 ${shown ? "visible" : "hidden"} (want ${c.visible ? "visible" : "hidden"})`);
+     if (!ok) failures++;
+   }
++  // SC-799: a long goal squeezed Hone Career Skills' card title to one letter per
++  // line. No word of a card title may break across lines, on a desktop (1280px) or
++  // in a narrow window where the head still has two columns (600px).
++  for (const width of [1280, 600]) {
++    await page.setViewportSize({ width, height: 900 });
++    await page.goto(BASE + "Browse/project/hone-career-skills/", { waitUntil: "load" });
++    await page.evaluate(() => document.fonts.ready);
++    const broken = await page.evaluate(() => {
++      const text = document.querySelector(".md-content .pj__head .sc-head__left-primary").firstChild;
++      return [...text.textContent.matchAll(/\S+/g)].filter((word) => {
++        const range = document.createRange();
++        range.setStart(text, word.index);
++        range.setEnd(text, word.index + word[0].length);
++        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1;
++      }).map((word) => word[0]);
++    });
++    const ok = broken.length === 0;
++    console.log(`${ok ? "PASS" : "FAIL"} hone-career-skills card title at ${width}px, words broken across lines: ${broken.join(", ") || "none"}`);
++    if (!ok) failures++;
++  }
++  // SC-799: the title and the goal share the row, so a goal with room for one line
++  // keeps it. Discover Lore at 1440px is where a fixed cap on the goal wrapped it.
++  {
++    await page.setViewportSize({ width: 1440, height: 900 });
++    await page.goto(BASE + "Browse/project/discover-lore/", { waitUntil: "load" });
++    await page.evaluate(() => document.fonts.ready);
++    const lines = await page.evaluate(() => {
++      const range = document.createRange();
++      range.selectNodeContents(document.querySelector(".md-content .pj__head .sc-head__right-primary"));
++      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
++    });
++    const ok = lines === 1;
++    console.log(`${ok ? "PASS" : "FAIL"} discover-lore card goal at 1440px on ${lines} line(s) (want 1)`);
++    if (!ok) failures++;
++  }
+   await browser.close();
+   if (failures) { console.error(`${failures} failure(s)`); process.exit(1); }
+   console.log("page-titles e2e: all pass");
+-- 
+2.34.1
+
+
+From cd3a0a3da5299c9a38becfc24ca1bd6ba59c99e0 Mon Sep 17 00:00:00 2001
+From: Scott Tomaszewski <scottTomaszewski@gmail.com>
+Date: Fri, 25 Dec 2026 01:52:44 -0500
+Subject: [PATCH 2/2] fix(site): show the project name once on downtime project
+ pages (SC-802)
+
+Hide the page H1 and its rule when a project card follows them directly,
+as the other card styles do, and drop the extra touch space SC-796
+reserved to clear that rule.
+---
+ docs/javascripts/scc-card-copy.js  |  7 +++----
+ docs/stylesheets/steel-chrome.css  |  8 +-------
+ docs/stylesheets/steel-project.css |  7 +++++++
+ tests/e2e/chrome-panel.e2e.cjs     | 30 +++++++++---------------------
+ tests/e2e/page-titles.e2e.cjs      | 17 +++++++++++++++++
+ 5 files changed, 37 insertions(+), 32 deletions(-)
+
+diff --git a/docs/javascripts/scc-card-copy.js b/docs/javascripts/scc-card-copy.js
+index 9b0a5a8300..7ebd056d27 100644
+--- a/docs/javascripts/scc-card-copy.js
++++ b/docs/javascripts/scc-card-copy.js
+@@ -1,10 +1,9 @@
+ /**
+  * SCC card copy-link button.
+  *
+- * Card pages have no heading-permalink (¶) on their page <h1>: most families
+- * hide the h1 altogether, and steel-pageact.css hides the h1 ¶ on every page
+- * (project cards keep the h1 visible). This module restores a copy affordance
+- * for those pages: it injects ONE small
++ * Card pages hide their page <h1> (per family, so the native heading-permalink
++ * (¶) copy affordance scc-headerlinks.js wires elsewhere is hidden too). This
++ * module restores a copy affordance for those pages: it injects ONE small
+  * button into the page's primary card's chrome plate that copies the stable
+  * /scc/<code>/ permalink (from the page's <meta name="scc-permalink">) to the
+  * clipboard.
+diff --git a/docs/stylesheets/steel-chrome.css b/docs/stylesheets/steel-chrome.css
+index c2e54b5089..efa7b7a862 100644
+--- a/docs/stylesheets/steel-chrome.css
++++ b/docs/stylesheets/steel-chrome.css
+@@ -264,19 +264,13 @@
+      bottom 4.11px. 2.5em (47.5px) clears the plate's 44px with margin to
+      spare and does not visibly change anything on the other four families
+      (their clearance was already 90-130px of empty reserved space; this
+-     only grows an already-invisible buffer by ~7px).
+-
+-     Project pages need more (.pj, SC-796): they are the only ones that leave
+-     the page's rule, diamond and all, visible above the card, and 2.5em is
+-     short of the plate where the text is 16px, as on a tablet. */
++     only grows an already-invisible buffer by ~7px). */
+   @media (hover: none) {
+     .md-typeset .sc-chrome-anchor.sc-chrome-anchor { margin-top: 2.5em; }
+-    .md-typeset .pj.sc-chrome-anchor.sc-chrome-anchor { margin-top: max(3.1em, 58px); }
+     .sc-chrome { opacity: 1; pointer-events: auto; }
+   }
+   @media (max-width: 30em) {
+     .md-typeset .sc-chrome-anchor.sc-chrome-anchor { margin-top: 2.5em; }
+-    .md-typeset .pj.sc-chrome-anchor.sc-chrome-anchor { margin-top: max(3.1em, 58px); }
+     .sc-chrome { opacity: 1; pointer-events: auto; }
+   }
+ 
+diff --git a/docs/stylesheets/steel-project.css b/docs/stylesheets/steel-project.css
+index deca8c551f..9df3eabd8a 100644
+--- a/docs/stylesheets/steel-project.css
++++ b/docs/stylesheets/steel-project.css
+@@ -1,4 +1,11 @@
+ /* SC-201: approved Steel Plate projects, ledgers and nested enhancement panels. */
++
++/* ── MkDocs H1 hide (the card carries its own name) — leaf pages only,
++   keyed on h1+hr+card ADJACENCY so container pages embedding projects keep
++   their titles. Regression test: tests/e2e/page-titles.e2e.cjs. ── */
++.md-typeset > h1:first-child:has(+ hr + .pj),
++.md-typeset > h1:first-child + hr:has(+ .pj) { display: none; }
++
+ /* ── shared: the outer project card frame ───────────────────────────────── */
+ .md-typeset .pj {
+   position: relative;
+diff --git a/tests/e2e/chrome-panel.e2e.cjs b/tests/e2e/chrome-panel.e2e.cjs
+index dbbb1f5d78..cc2f6ef8e1 100644
+--- a/tests/e2e/chrome-panel.e2e.cjs
++++ b/tests/e2e/chrome-panel.e2e.cjs
+@@ -14,7 +14,7 @@
+  * nothing left behind in the card head; `display: none` under print; at 375px
+  * always visible with reserved top space, the same geometry, and clearance
+  * against the last *rendered* preceding sibling (round 4, MEDIUM-3: walks
+- * past `display:none` elements — each SC-297 family's injected h1/hr is hidden, so
++ * past `display:none` elements — every family's injected h1/hr is hidden, so
+  * the old check against the immediate previousElementSibling measured a zero
+  * rect and could never fail). Also the two SC-297 Read-chapter fixes (D1/D2):
+  * an embedded card in a chapter must mount neither an encounter-add chip nor
+@@ -32,8 +32,7 @@
+  * plate. For every page it also asserts one plate on the whole page, no page
+  * strip, a plate that no ancestor clips, and (where there is a PNG button) a
+  * download that holds the card from its top edge to its bottom edge. On project
+- * pages the touch checks also run at 820px, and clearance counts the diamond on
+- * the page rule.
++ * pages the touch checks also run at 820px.
+  *
+  * Run:
+  *   cd v2
+@@ -89,11 +88,9 @@ const PAGES = [
+     expect: ["sc-copylink", "sc-export", "sc-pin"] },
+   { name: "kit", url: "Browse/kit/cloak-and-dagger/", card: ".md-typeset > .sc-kit",
+     expect: ["sc-copylink", "sc-pin"] },
+-  // SC-796: project pages keep their H1 and rule visible, so the phone
+-  // clearance check below measures against a rendered <hr>. Fishing has tables,
+-  // which Material bleeds past the card's edge on a phone. Imbue Treasure has
+-  // ten .pj cards as direct children of the article; only the one after the
+-  // page's hr is the main card.
++  // SC-796: Fishing has tables, which Material bleeds past the card's edge on a
++  // phone. Imbue Treasure has ten .pj cards as direct children of the article;
++  // only the one after the page's hr is the main card.
+   { name: "project", url: "Browse/project/fishing/", card: ".md-typeset > h1:first-child + hr + .pj",
+     expect: ["sc-copylink", "sc-export", "sc-pin"] },
+   { name: "project-imbue-treasure", url: "Browse/project/imbue-treasure/", card: ".md-typeset > h1:first-child + hr + .pj",
+@@ -299,9 +296,9 @@ function ok(cond, msg) { console.log((cond ? "PASS " : "FAIL ") + msg); if (!con
+           const p = card.querySelector(":scope > .sc-chrome");
+           const cr = card.getBoundingClientRect(), pr = p.getBoundingClientRect();
+           // Round 4, MEDIUM-3: walk past hidden/zero-rect siblings to the last
+-          // one actually rendered (the SC-297 families' injected h1/hr is
+-          // display:none; the sb-backlink minion pages' <p> and the project
+-          // pages' <hr> ARE rendered, and clearance is measured against them).
++          // one actually rendered (every family's injected h1/hr is
++          // display:none; the sb-backlink minion pages' <p> is the one case
++          // that IS rendered, and clearance must be measured against it).
+           let sib = card.previousElementSibling, prevRect = null;
+           while (sib) {
+             const cs2 = getComputedStyle(sib);
+@@ -309,19 +306,10 @@ function ok(cond, msg) { console.log((cond ? "PASS " : "FAIL ") + msg); if (!con
+             if (cs2.display !== "none" && (r.width > 0 || r.height > 0)) { prevRect = r; break; }
+             sib = sib.previousElementSibling;
+           }
+-          // SC-796: the rule's diamond (hr::after, a rotated square with ring
+-          // shadows) hangs below the rule's own box, so measure from its tip.
+-          let prevBottom = prevRect && prevRect.bottom;
+-          const mark = sib && sib.tagName === "HR" && getComputedStyle(sib, "::after");
+-          if (prevRect && mark && mark.content !== "none") {
+-            const spreads = [...mark.boxShadow.matchAll(/(?:-?[\d.]+px ){3}(-?[\d.]+)px/g)].map((m) => parseFloat(m[1]));
+-            const side = parseFloat(mark.width) + 2 * Math.max(0, ...spreads);
+-            prevBottom = Math.max(prevBottom, prevRect.top + prevRect.height / 2 + side / Math.SQRT2);
+-          }
+           return {
+             opacity: getComputedStyle(p).opacity,
+             marginTop: getComputedStyle(card).marginTop,
+-            clearsPrev: prevRect ? pr.top - prevBottom : null,
++            clearsPrev: prevRect ? pr.top - prevRect.bottom : null,
+             prevTag: sib ? sib.tagName + "." + sib.className : null,
+             rightGap: cr.right - pr.right,
+             bottomDelta: pr.bottom - cr.top,
+diff --git a/tests/e2e/page-titles.e2e.cjs b/tests/e2e/page-titles.e2e.cjs
+index 427098d930..172508a252 100644
+--- a/tests/e2e/page-titles.e2e.cjs
++++ b/tests/e2e/page-titles.e2e.cjs
+@@ -62,6 +62,15 @@ const CASES = [
+   { url: "Browse/monster/retainer/summoner/minion/razor/",       visible: false },
+   { url: "Browse/monster/retainer/summoner/minion/gorrre/",      visible: false },
+   { url: "Browse/monster/retainer/summoner/minion/violent/",     visible: false },
++  // SC-802: downtime project pages hide the H1 and the rule under it. The
++  // pages guarded after them have text between the rule and their first
++  // project card (or no card), and keep their titles.
++  { url: "Browse/project/fishing/",                              visible: false, rule: false },
++  { url: "Browse/project/imbue-treasure/",                       visible: false, rule: false },
++  { url: "Browse/project/",                                      visible: true  },
++  { url: "Browse/rule/treasure/enhancement/",                    visible: true  },
++  { url: "Browse/rule/downtime/crafting-project/",               visible: true  },
++  { url: "Read/heroes/downtime-projects/",                       visible: true  },
+ ];
+ 
+ (async () => {
+@@ -79,6 +88,14 @@ const CASES = [
+     const ok = shown === c.visible;
+     console.log(`${ok ? "PASS" : "FAIL"} ${c.url} h1 ${shown ? "visible" : "hidden"} (want ${c.visible ? "visible" : "hidden"})`);
+     if (!ok) failures++;
++    if (c.rule === false) {
++      const rule = await page.evaluate(() => {
++        const hr = document.querySelector(".md-content h1 + hr");
++        return !!hr && getComputedStyle(hr).display !== "none";
++      });
++      console.log(`${rule ? "FAIL" : "PASS"} ${c.url} rule ${rule ? "visible" : "hidden"} (want hidden)`);
++      if (rule) failures++;
++    }
+   }
+   // SC-799: a long goal squeezed Hone Career Skills' card title to one letter per
+   // line. No word of a card title may break across lines, on a desktop (1280px) or
+-- 
+2.34.1
+
