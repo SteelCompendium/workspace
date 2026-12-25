@@ -60,3 +60,4 @@ Evidence: `../gh251-sidebar-prefs-outside-edit/gh251-r7-gs61.md` (trace of 124 l
 - r7 (delta check, r3 identity resumed) dispatched 2026-12-25 on `29829577`.
 - r7 verdict LAND on `29829577`, no findings. Party typed award in real Obsidian: 0 clicks, nothing written (`cd8548ee` awarded 1 instead of 5, 6/6). Counters 48/48. Safe refusals noted (party with a typed award refuses presses on its other buttons mid-redraw; project's own save in Live Preview): ACCEPT, no ticket, develop loses them too.
 - **LAND-READY 2026-12-25: head `29829577` on develop `2a920d51`.** After landing: fill the landed sha into gh342-closing-comment.md and gh365-closing-comment.md, post, close #342 and #365, remove `in progress` (owner's step; the dispatcher reports the sha).
+- 2026-12-25: LANDED, dse `29829577`, workspace merge `30719d81`. Comments posted, #342 and #365 closed, `in progress` removed. dse-verify paste: gh342-dse-verify-paste.md (six replacements, uniqueness checked).

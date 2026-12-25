@@ -4,4 +4,4 @@ Fixed by the #342 fix: a click whose card is redrawn during the press is no long
 
 With the note's save slowed as in the failed run, 9 of 192 clicks were lost before the fix and none after.
 
-Landed on `develop`: `@@SHA@@`.
+Landed on `develop`: `29829577`.

@@ -20,4 +20,4 @@ Measured in Obsidian 1.15.1 with the redraw forced during the press: 216 of 216 
 - #367: quick clicks on one of several identical counters can be overwritten while another is slow to save.
 - #370: party and project cards lose a typed number when another block's save redraws them.
 
-Landed on `develop`: `@@SHA@@`.
+Landed on `develop`: `29829577`.
