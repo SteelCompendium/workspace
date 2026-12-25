@@ -9,6 +9,8 @@ Also fixed here: in a popout window the panel still disappeared, in Reading view
 - The note is changed from somewhere else (typing in it, a sync) while the pointer rests on the panel.
 - Two blocks with exactly the same text: `+` on the first, then the pointer on the second one's pencil.
 
+Reopen this if you want either of those covered.
+
 Tested on Linux with Obsidian 1.15.1. Not tried on a touch device, macOS or Windows.
 
-Commits: `78310ef0` (fix), `bc8497dd` (check and docs), on `develop`.
+Commits: `78310ef0` (fix), `bc8497dd` (check and docs), on `develop`, not in a release yet.

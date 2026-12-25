@@ -48,3 +48,5 @@ Comment 2026-12-22 (Scott's account, written by gh332's owner), verbatim core:
 - The r5 delta is one test and changelog text, no product code: the owner reads it, no further re-review.
 - 2026-12-25 r5 (r1 implementer resumed: two small fixes, full battery) dispatched. `gh334-landing-text.md` written.
 - 2026-12-25 r5 DONE: head `bc8497dd` (`78310ef0` product + jest + changelog, `bc8497dd` harness + docs) on `e612bbf1`. src/ and CSS byte-identical to the reviewed `af109ecb`. Battery on that head: tsc clean, lint 0/1, lint:review 0/42, jest 15997 / 2 skipped, lifecycle 65/65, e2e 1038/1045 0 failed 564/564, shots 656, freeze 320/320, parity 0/0/24. Owner read the delta and checked the summary lines in the logs. LAND-READY, reported to the dispatcher.
+- 2026-12-25 LANDED (dispatcher): dse develop `bc8497dd`, workspace main `bab3a201`. Closing comment posted, #334 closed. Plugin CI run 51752196194 was in progress at that moment (dispatcher watches).
+- 2026-12-25 paste-ready dse-verify text for the dispatcher: `gh334-dse-verify-paste.md` (also corrects footgun (13), which said Live Preview is not covered).
