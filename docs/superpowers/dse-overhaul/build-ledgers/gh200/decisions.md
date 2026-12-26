@@ -59,3 +59,4 @@ Worktree: /home/scott/code/steelCompendium/worktrees/gh200 (branch `gh200`). Bas
 - r4 LOW-1 (two byte-identical trackers: a mode toggle can lose the lower one's pick after a save in the upper) -> accepted, named on the issue. No write, no action on a creature that is not shown.
 - r4 LOW-2 (resetting `groupRepaints` on mount has no test) -> DROP: without it only detached nodes are repainted.
 - LAND-READY: `ebc24649` on develop `fae3f94f`. Paste `gh200-dse-verify-paste.md` (4 sections, each old text found once). Land-ready comment `gh200-comment.md` posted. After the landing: `gh200-closing-comment.md` (check the sha), close #200, remove `in progress`.
+- LANDED: develop `ebc24649` (workspace merge `950cd36d`). Paste applied. Closing comment posted, #200 closed, `in progress` removed. Plugin CI run 51986969566 was still in progress when last checked.
