@@ -78,7 +78,7 @@ Fable-recommended default. Unless overridden, downstream specs proceed on the de
 | OD-2 | Preference storage backend | Plugin `saveData` (per-vault) over `localStorage` (per-device) | D4 |
 | OD-3 | Persisted write-behind | Debounced ~400ms + flush-on-unload (vs write-per-click) | F1 |
 | OD-4 | Validation coverage | `schema.yaml` for every non-SDK element; keep hard-fail | F1 migration |
-| OD-5 | `selectedInstanceKey` | Keep persisting through migration; revisit demotion to session after | F1 |
+| OD-5 | `selectedInstanceKey` | Keep persisting through migration; revisit demotion to session after. **Done in GitHub #200 (2026-12-26): session state, no longer written; a key already in a note is still read** | F1 |
 | OD-6 | Alias hygiene | Keep all current aliases forever | F1 |
 | OD-7 | Statblock interactivity | Migrate statblock as `static`; new interactivity = new effort | F1 step 6 / ROADMAP |
 | OD-8 | Import-boundary ESLint rule | Yes, add in step 0 (framework ⊥ elements) | F1 step 0 |
