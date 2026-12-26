@@ -43,3 +43,4 @@ Never deploy, tag, release, publish or push. The dispatcher lands.
 - INFO-1 (Respite in the hero sheet writes `.inf` / `.nan` as current Stamina when max Stamina is not finite): DROP. Only after someone types infinity or not-a-number as a class note's Stamina or as `max_stamina`; experimental, same on the base, no loop. Named on the issue.
 - INFO-2: D4. INFO-3 (message for `1e300`): DROP, nobody types it. INFO-4 (exact bound not pinned): DROP, any finite bound does the job.
 - LAND-READY: `e79bb5b1` on develop `beae1017`. Paste: `gh379-dse-verify-paste.md`. Closing comment for after the landing: `gh379-closing-comment.md` (check the sha first; then close #379 and remove `in progress`).
+- LANDED: develop `e79bb5b1` (workspace merge `70bcb0c3`). Paste applied. Closing comment posted, #379 closed, `in progress` removed. Plugin CI run 51947010716 was still in progress.
