@@ -19,4 +19,4 @@ Checked in Obsidian 1.15.1 on Linux, in Reading view, Live Preview, embeds, hove
 
 Both cards are still behind the `experimental` switch, so there is no changelog entry.
 
-Landed on `develop`: `LANDED_SHA`. Not released yet.
+Landed on `develop`: `b3f6e448`. Not released yet.
