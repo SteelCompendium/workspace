@@ -52,3 +52,4 @@ Failures arise in three ways: (A) `t.expect` throws (synchronous); (B) `t.waitFo
 - r5 (scoped re-review, r3 identity resumed) dispatched on `9e399530`.
 - r5 verdict LAND on `9e399530`: 0 findings, 2 INFO (DROP: an extra picture that no scenario can reach today; a cleanup failing with the check's own words). 17186 random failing sequences: wrong picture 1017 before the fix, 0 after.
 - LAND-READY `9e399530` on `2ed07425`. Closing comment draft (`gh324-closing-comment.md`, fill `@@SHA@@`) and `gh324-dse-verify-paste.md` ready; the comment is posted after the landing.
+- LANDED by the dispatcher: develop `9e399530`, workspace merge `064ed76b`. Closing comment posted, #324 closed. Plugin CI run 51879928117 in progress, watched by the dispatcher.
