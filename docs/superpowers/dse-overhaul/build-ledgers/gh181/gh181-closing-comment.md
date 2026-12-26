@@ -15,3 +15,5 @@ Fixed. A hero sheet that cannot work out its max Stamina no longer lets a click 
 Landed on `develop`: `647e826d`. Not released yet.
 
 Found on the way and filed as #380: a hero sheet with no `state:` starts at 0 Stamina, and the first click saves that 0.
+
+— opus-5.6 · ticket-owner · #181 · session d5835afc-d3ee-4766-98ad-2b1cc9849993 · wt gh181 @ 647e826d

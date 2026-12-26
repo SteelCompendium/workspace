@@ -45,3 +45,4 @@ Comment (2026-10-20, moved from Linear): SC-427 fixed the Full Heal half; the Da
 - Filed the no-state follow-up as a GitHub issue (see gh181-followup-no-state.md).
 - r3 DONE: head `647e826d` on `ebc24649`, all four folds. jest 16685 / 1 (shots cache), stamina-bar e2e 91/91, `main.js` `dcd36e61...`, `styles.css` unchanged `264d5aa6...`. Follow-up filed as #380. r4 (r2 identity): delta review + full battery.
 - r4 (r2 identity): LAND on `647e826d`, no findings, full battery green on that commit (e2e: first run aborted at start-up hang, second full run 1064/1070). **LAND-READY 2026-12-26: head `647e826d` on develop `ebc24649`.** After landing: check the sha in gh181-closing-comment.md, post it, close #181, remove `in progress` (owner step). Paste: gh181-dse-verify-paste.md.
+- 2026-12-26: LANDED, dse `647e826d`, workspace merge `a6f956fa`. Closing comment posted, #181 closed, `in progress` removed. Paste applied by the dispatcher.
