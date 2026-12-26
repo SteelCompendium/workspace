@@ -1,0 +1,100 @@
+diff --git a/main.ts b/main.ts
+index 811ab64f..0c00d338 100644
+--- a/main.ts
++++ b/main.ts
+@@ -698,7 +698,7 @@ export default class DrawSteelAdmonitionPlugin extends Plugin {
+     private offerTrashOldRoot(report: SyncReport, newRoot: string): void {
+         const left = report.leftInOldRoot;
+         if (left === undefined || Object.keys(left.files).length === 0) return;
+-        new OldCompendiumFolderModal(this.app, left.root, newRoot, Object.keys(left.files).length, left.maybeEdited, () => {
++        this.openSyncWindow(() => new OldCompendiumFolderModal(this.app, left.root, newRoot, Object.keys(left.files).length, left.maybeEdited, () => {
+             void (async () => {
+                 // The Destination may have been set back to the old folder while the window was open: its files are
+                 // then the next Sync's to look at, not the trash's. A Destination that is refused now gets the refusal
+@@ -733,7 +733,7 @@ export default class DrawSteelAdmonitionPlugin extends Plugin {
+                 console.error('Draw Steel Elements: moving the old compendium folder to the trash failed:', error);
+                 new Notice('Draw Steel Elements: moving the old compendium files to the trash failed. See the developer console.', 8000);
+             });
+-        }).open();
++        }));
+     }
+ 
+     /**
+diff --git a/src/data/CompendiumMigration.ts b/src/data/CompendiumMigration.ts
+index 9745e58c..5071e01d 100644
+--- a/src/data/CompendiumMigration.ts
++++ b/src/data/CompendiumMigration.ts
+@@ -6,7 +6,7 @@ import {
+ 	CompendiumManifest, ManifestStore, MANIFEST_SCHEMA_VERSION, sha256Hex,
+ } from "./manifest";
+ import { COMPENDIUM_FORMAT, COMPENDIUM_SOURCE } from "./CompendiumSyncService";
+-import { MigrationStateStore, emptyMigrationState, setLanding } from "./migrationState";
++import { MigrationStateStore, emptyMigrationState, stateForOtherFolder, setLanding } from "./migrationState";
+ import type { MigrationState } from "./migrationState";
+ import { isVaultRootPath } from "../model/CompendiumDestination";
+ 
+@@ -390,7 +390,7 @@ export class CompendiumMigrationService {
+ 		// moves. Settling this folder starts it from an empty record; keeping the old list under the new root
+ 		// would let the next reconcile claim, as moved by the plugin, whatever the user keeps at those paths here.
+ 		if (!sameFolder(state.root, root)) {
+-			await this.stateStore.save(emptyMigrationState(root));
++			await this.stateStore.save(stateForOtherFolder(state, root));
+ 			return;
+ 		}
+ 		state.declined = false;
+@@ -408,17 +408,19 @@ export class CompendiumMigrationService {
+ 	 */
+ 	public async forgetMovedPaths(): Promise<void> {
+ 		const state = await this.stateStore.load();
+-		if (state === null || (state.migrated.length === 0 && state.landed === undefined
++		if (state === null || (state.migrated.length === 0 && state.landed === undefined && state.movedElsewhere === undefined
+ 			&& Object.keys(state.pending ?? {}).length === 0)) return;
+ 		state.migrated = [];
+ 		delete state.landed;
++		delete state.movedElsewhere;
+ 		state.pending = {};
+ 		await this.stateStore.save(state);
+ 	}
+ 
+ 	/** GH #277: the paths moved since the last real Sync (or claimed for a move by a run that stopped), each recorded in the manifest at the bytes it had then. */
+ 	public async movedPaths(): Promise<readonly string[]> {
+-		return (await this.stateStore.load())?.migrated ?? [];
++		const state = await this.stateStore.load();
++		return [...(state?.migrated ?? []), ...(state?.movedElsewhere ?? [])];
+ 	}
+ 
+ 	// -- detection -----------------------------------------------------------
+@@ -629,7 +631,7 @@ export class CompendiumMigrationService {
+ 		// over would let this run claim, as its own moves, whatever the user keeps at those paths here.
+ 		const stored = await this.stateStore.load();
+ 		if (stored !== null && !sameFolder(stored.root, plan.root)) {
+-			await this.stateStore.save(emptyMigrationState(plan.root));
++			await this.stateStore.save(stateForOtherFolder(stored, plan.root));
+ 		}
+ 		// #339: read before this run sets `incomplete` itself.
+ 		report.continuesStoppedRun = stored !== null && sameFolder(stored.root, plan.root) && stored.incomplete;
+diff --git a/src/data/migrationState.ts b/src/data/migrationState.ts
+index 12b51bb4..7f50dd56 100644
+--- a/src/data/migrationState.ts
++++ b/src/data/migrationState.ts
+@@ -48,6 +48,8 @@ export interface MigrationState {
+ 	 * claim back: there `reconcile` looks at every old path of the page instead.
+ 	 */
+ 	pending?: Record<string, string>;
++	/** GH #277: paths moved in a folder this record no longer describes; only `movedPaths` reads them, the next real Sync empties them. */
++	movedElsewhere?: string[];
+ 	/** The user answered "Not now" (or dismissed the dialog) — re-offer next time. */
+ 	declined: boolean;
+ 	/** A run stopped with renames still owed — re-offer next time. */
+@@ -67,6 +69,11 @@ export function emptyMigrationState(root: string): MigrationState {
+ 	};
+ }
+ 
++/** GH #277: an empty record for `root` that still remembers which paths `previous` had moved in its own folder. */
++export function stateForOtherFolder(previous: MigrationState, root: string): MigrationState {
++	return { ...emptyMigrationState(root), movedElsewhere: [...new Set([...(previous.movedElsewhere ?? []), ...previous.migrated])] };
++}
++
+ /** Set where `relative` landed (`undefined`: at its own path). True when the record changed. */
+ export function setLanding(state: MigrationState, relative: string, landed: string | undefined): boolean {
+ 	if (state.landed?.[relative] === landed) return false;
