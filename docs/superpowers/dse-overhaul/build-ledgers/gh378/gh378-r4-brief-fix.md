@@ -1,0 +1,13 @@
+# gh378 r4: fix round, then the full battery
+
+Read the end of the ledger `gh378-decisions.md` ("Owner rulings on r3") and `gh378-r3-review.md`. Base stays `ebc24649` if `origin/develop` is still there; if it moved, rebase first and say so (the owner sends the new baselines, or read them in the ledger).
+
+1. **Seeds first.** Apply `evidence/r3/r3-tried-fix-moved.diff`. Run r3's fuzz (`evidence/r3/scripts/r3-fuzz.test.ts`, see r3's report for the kinds) on seeds 5255 and 5333, on base, on `68b0a51a`, and with the patch. Trace the extra count: which block got which click, and why. A click written into a block it was not made on, that base does not have: stop, NEEDS_CONTEXT with the trace and your proposed fix. Anything else (a refused click carried by a later click of the SAME block, or a flaw of the model): state it and go on. Then 1500 seeds of a fresh range for the heading-embed kinds, base / head / patch.
+2. **M1:** the patch as one commit that belongs to (b), with r3's two tests. The seed traces become a test only if they show something.
+3. **`G-S378` cell (g), belongs to (b):** heading embed, plain counters, Reading view: + on 0, 1, 1; a line of text added under the heading in the note from outside; + on 0, 0: every click saved, no Notice. Red on `68b0a51a`'s `src`, green with the patch 5 times in a row. Own commit or with M1's.
+4. **L2:** r3's two tests (`r3-extra.test.ts`), and one for the `hasPendingEdit` check in `movedToTwin`. Each red on its break.
+5. **L3:** CHANGELOG: #378 "Now: a click changes the card it was made on." #376 "Now: both cards keep saving." Also the word "Read-only" in `reusedBlockBody`'s comment.
+6. Do not touch the element views or the Undo toast: that is #381.
+7. **Full battery on the final head**, one run each, order and rules as in your r2 brief: tsc (and `tsc -p e2e`), lint, `lint:review`, build, full lifecycle and full e2e (each under the host lock), shots with `DSE_SHOTS_STRICT=1`, `npm run freeze`, jest with the shots cache now present (remove a built `main.js` / `styles.css` at the plugin root first), parity last. Before landing-relevant runs check `uptime`; above load 15 wait. Expected: lifecycle 68/68, e2e `1062/1068 ok, 0 failed, 6 known-bug, coverage: 564/564 pairs`, shots 656, freeze 320/320 with the baseline file untouched, parity 0/0/24, `styles.css` unchanged. A red is reported with its lines, never rerun away silently.
+
+Report `gh378-r4-fix.md`: at most 10 summary lines; head sha and base; commit list and which belong to (b); seed traces; red proofs; gate table with the commit each ran on, log paths, per-part lifecycle counts, jest suites count, `main.js` and `styles.css` sha256; what is not verified.
