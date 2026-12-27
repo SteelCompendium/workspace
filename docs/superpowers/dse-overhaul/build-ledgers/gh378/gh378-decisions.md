@@ -83,3 +83,4 @@ Outside an embed the pin comes from the section, which is why the same clicks ar
 - r5 (same worker): CHANGELOG #376 bullet promises "every click"; reworded as a docs-only commit on top. And one real check: does reopening the note end the refusals?
 - r5 DONE: head `c3bf15d7` = `86eb9129` plus one commit that changes only CHANGELOG.md (checked). Reopening the note ends the refusals in 8 of 8 trials; the refused click is not saved.
 - **LAND-READY 2026-12-26: head `c3bf15d7` on develop `b3f6e448`** (develop's tip, checked). Gates ran on `86eb9129`. After landing: post gh378-closing-comment.md on #378 and close it, gh378-comment-376.md on #376 (stays open), remove `in progress` from #378.
+- 2026-12-26: LANDED, dse `c3bf15d7`, workspace merge `ff51460c`; paste applied by the dispatcher. Closing comment posted, #378 closed, `in progress` removed, #376 commented (stays open). Plugin CI run 52033269980 was in progress.
