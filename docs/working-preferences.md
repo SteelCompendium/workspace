@@ -180,6 +180,10 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   draft, verify the three files, publish as pre-release and not Latest). Latest stayed 7.0.7 and
   dse `main` stayed `e3815d85`. It is a minor because #329 (`squad_id`) is a feature. The same
   rule holds: every later rc and the final 7.1.0 need his explicit go in the session that cuts it.
+- **2026-12-28:** Scott, in-session: "If the 337 review passes, lets get it merged and cut a rc.2
+  release." The re-review passed, #337 was squash-merged (`509e07ee`), and `7.1.0-rc.2` was cut
+  from `develop` `a105fb3d` by the same procedure. Latest stayed 7.0.7 and dse `main` stayed
+  `e3815d85`. That go covered rc.2 only; any later rc and the final 7.1.0 still need their own.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
