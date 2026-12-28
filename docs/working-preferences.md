@@ -173,6 +173,13 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   the same day at `ab65144c`.
 - **2026-12-23:** Scott, in-session: "7.0.7 is good to release". 7.0.7 was released the same day
   at `e3815d85` with the #340 fix.
+- **2026-12-27:** Scott, in-session: "lets get ready for a 7.1.0 rc release. Update the changelog
+  in preparation; handle #359 - implement or whatever is needed; then cut the rc release". #359
+  landed first (`just release` removed, `prep_release` writes all four version files).
+  `7.1.0-rc.1` was cut from `develop` `f70afc0b` by the procedure below (clean clone and build,
+  draft, verify the three files, publish as pre-release and not Latest). Latest stayed 7.0.7 and
+  dse `main` stayed `e3815d85`. It is a minor because #329 (`squad_id`) is a feature. The same
+  rule holds: every later rc and the final 7.1.0 need his explicit go in the session that cuts it.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
