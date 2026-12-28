@@ -1,4 +1,4 @@
-`just release` is gone, and `just prep_release <version>` now writes all four version files: `package.json`, `package-lock.json`, `manifest.json` and `versions.json`. On `develop` since `<landed sha>`.
+`just release` is gone, and `just prep_release <version>` now writes all four version files: `package.json`, `package-lock.json`, `manifest.json` and `versions.json`. On `develop` since f70afc0b.
 
 - `prep_release` only edits files. It commits, tags, pushes and publishes nothing. It refuses anything but `x.y.z`, and a version that is not higher than the current one.
 - A new test fails when the four files disagree.

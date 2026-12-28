@@ -23,3 +23,4 @@ Worktree: `/home/scott/code/steelCompendium/worktrees/gh359/draw-steel-elements`
 - r2 review rulings: M1, L1, L2, L3 folded into r3; L3's title suffix "(beta, BRAT only)" goes into the documented rc command. L4 fixed in the notes by the owner. Info "Publish it step 4 does not check Latest": folded. Dropped: regex mutants (the recipe's own regex covers them); dirty tree accepted (it edits files only; the commit is made by hand); an environment variable beating `.npmrc` (deliberate act).
 - CI: run 52223180923 (`5cc328c0`, #382) red on e2e NEGO-O22 only; first red in the last 40 runs, green on `fb40227f`; pinned sidebar only, not shipped. Issue filed (tooling).
 - r4 re-review: APPROVE on `f70afc0b`. I1 (bare `npm version` with `ignore-scripts=true` writes two files) dropped: the check in jest catches it, and the recipe covers it. I2 dropped: wording is fine.
+- 2026-12-27: landed as `f70afc0b` (workspace `0dd5c797`); closing comment posted, #359 closed.
