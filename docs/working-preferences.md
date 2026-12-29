@@ -184,6 +184,11 @@ throwaway `6.0.1` re-release of 5.1.1, and days of waiting on Obsidian's mirror.
   release." The re-review passed, #337 was squash-merged (`509e07ee`), and `7.1.0-rc.2` was cut
   from `develop` `a105fb3d` by the same procedure. Latest stayed 7.0.7 and dse `main` stayed
   `e3815d85`. That go covered rc.2 only; any later rc and the final 7.1.0 still need their own.
+- **2026-12-29:** Scott, in-session, after asking for a check for new bug reports: "If not, I think
+  we should cut 7.1.0". No issue had been filed against either rc. The release commit `30db9c60`
+  (`just prep_release 7.1.0`, `## Unreleased` promoted) landed on `develop`, Plugin CI was green
+  on it, 7.1.0 was published as Latest from a clean clone, and dse `main` was fast-forwarded to
+  `30db9c60` after the release existed. The same rule holds for every later release.
 - **How a beta is shipped safely, when Scott approves one.** BRAT ≥ 1.1 installs from
   GitHub releases and reads `manifest.json` from the release's attached files, so a BRAT
   beta does need a release. What keeps it out of the store is the following:
