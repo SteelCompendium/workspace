@@ -1,0 +1,13 @@
+diff --git a/src/framework/host/ReadingModeBlockHost.ts b/src/framework/host/ReadingModeBlockHost.ts
+index 9af9a0a9..8c76c80c 100644
+--- a/src/framework/host/ReadingModeBlockHost.ts
++++ b/src/framework/host/ReadingModeBlockHost.ts
+@@ -1782,7 +1782,7 @@ export class ReadingModeBlockHost implements BlockHost {
+ 				// SC-552: a pinned write goes to the pinned block when it can still be found. If it cannot: today's placement (the view's
+ 				// own debounced write, which has a card behind it), or - for a caller that asked for `pinOnly`, which every block edit
+ 				// form's Save does (SC-556) - nowhere (the block changed on disk first).
+-				if (pin && pinFromSection.has(pin) && !this.landedPinHolds(content, pin)) pin = pinFromSection.get(pin)!; // GH #367
++				if (pin && pinFromSection.has(pin) && !this.landedPinHolds(content, pin)) pin = pinFromSection.get(pin) ?? (pinOnly ? pin : null); // GH #367 (a strict write with no section to go by keeps its place: `pinnedTarget` judges it)
+ 				if (pin !== null && refusingPins.has(pin)) {
+ 					unplaceable = true; // SC-596: a block in an embed / hover preview that could not be pinned writes nothing
+ 					listShape = this.looksLikeList(content, section);

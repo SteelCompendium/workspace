@@ -1,0 +1,854 @@
+diff --git a/src/framework/host/BlockHost.ts b/src/framework/host/BlockHost.ts
+index 11e910ca..b6f3add1 100644
+--- a/src/framework/host/BlockHost.ts
++++ b/src/framework/host/BlockHost.ts
+@@ -121,7 +121,9 @@ export interface BlockHost {
+ 	 * Reading mode: Vault.process (atomic) + section-info line splice, preserving the
+ 	 * fence style/language found live in the document. Live Preview later: a CM6
+ 	 * transaction. Resolves false when `!canPersist` or the block cannot be located at
+-	 * write time — never throws, never logs.
++	 * write time, or when the note's file cannot be written (GH #210: the host then goes back to
++	 * the body the note holds, so the next write can land) — never throws. `lastWriteReported`
++	 * says whether the user was told why.
+ 	 *
+ 	 * SC-509 — `options.fromView`: true ONLY when the write is the mounted view's own persist
+ 	 * (`ElementView.flushPersist`). Such a write is the view's echo: the Reading-view host hands
+@@ -160,7 +162,7 @@ export interface BlockHost {
+ 	keepFormOpenOn?(): Component | null;
+ 	/**
+ 	 * SC-455 — optional: true when the LAST `replaceSource` call that failed already told the user why
+-	 * (the host showed its own Notice), false when it landed or failed silently. A caller that adds its
++	 * (the host showed its own Notice, or one for the same reason seconds before), false when it landed or failed silently. A caller that adds its
+ 	 * own Notice on a false result (the form editor) skips it when this is true: one Notice per attempt.
+ 	 */
+ 	readonly lastWriteReported?: boolean;
+diff --git a/src/framework/host/ReadingModeBlockHost.ts b/src/framework/host/ReadingModeBlockHost.ts
+index 9af9a0a9..e243b601 100644
+--- a/src/framework/host/ReadingModeBlockHost.ts
++++ b/src/framework/host/ReadingModeBlockHost.ts
+@@ -66,7 +66,7 @@ import type { BlockHost, BlockInfo, BlockPin, BlockWriteOptions, HeldBlock, Rend
+ import { editDistance, mapLine, mapLineFromTail, mapLineStrict, LINE_MAP_MAX_EDITS } from './lineMap';
+ import type { PreviewScrollPin } from './previewScrollPin';
+ import { listFences } from '../sidebar/anchor';
+-import { notifyDroppedWrite, notifyUnsavableWrite } from './droppedWriteNotice';
++import { notifyDroppedWrite, notifyFailedWrite, notifyUnsavableWrite } from './droppedWriteNotice';
+ import { splitLines, splitWithEols } from './lineEnding';
+ import { hoverDrawnText, hoverLinkOf } from './hoverLinks';
+ import { atxHeadings, normalizeHeadingName } from './headingNames';
+@@ -509,10 +509,14 @@ interface UndrawnWrite {
+ 	result: Landed | null | undefined;
+ 	/** Made by the view this card took the edits over from. */
+ 	taken: boolean;
+-	/** Refused, with a Notice: the note held another body. Not so when the disk failed it. Kept per write: the host's `reported` is that of its latest one. */
++	/** True when it ended as `refused` (see WriteOutcome): a conflict, so a later edit does not carry it. A later edit does carry a `failed` one. */
+ 	refused?: boolean;
+ }
+ 
++/** How a write ended. `refused`: the note or the block is gone, the block holds another body or it cannot be placed. `failed` (GH #210): the disk
++ * failed it, this host cannot write, or something else threw. */
++type WriteOutcome = 'saved' | 'refused' | 'failed';
++
+ /** GH #367: the place of a block in a note, whatever the blocks hold: its number among the fenced blocks, and an outline of the note without their bodies. */
+ interface Place {
+ 	outline: string;
+@@ -829,7 +833,7 @@ export class ReadingModeBlockHost implements BlockHost {
+ 	/**
+ 	 * This card was mounted with `body`, the edits of `from`'s view that the drawn section (`position`) does not show. `from`'s view writes them, not this
+ 	 * card; `settled` is that write. This host then counts as the one that wrote: the redraw of that write is its own. If the write does not land, the
+-	 * note still holds the body the section shows: a later edit made here goes over that one (and carries the lost edits with it), and a card without one
++	 * note holds the body the section shows, or that of an earlier write of `from` which landed since: a later edit made here goes over that one (and carries the lost edits with it), and a card without one
+ 	 * is drawn again from the note.
+ 	 */
+ 	continueFrom(from: ReadingModeBlockHost, body: string, position: DrawnPosition, settled: Promise<boolean>): void {
+@@ -837,15 +841,17 @@ export class ReadingModeBlockHost implements BlockHost {
+ 		this.knownBody = body;
+ 		this.lastWriteLine = position.lineStart;
+ 		this.edited = this.placeOf(position);
+-		const landed = settled.then((ok) => (ok ? from.lastLanded : null));
++		// Its last write holds every edit made before it: when that one landed, an earlier one the disk failed (GH #210) does not matter.
++		const landed = settled.then((ok) => (ok || from.undrawn?.result ? from.lastLanded : null));
+ 		const write: UndrawnWrite = { landed, result: undefined, taken: true };
+ 		this.undrawn = write;
+ 		void landed.then((where) => {
+ 			// It can have landed in another block that read the same, or was moved from outside. It is saved there, so a later edit made here must not carry it.
+ 			write.result = where && this.isSamePlace(where) === false ? null : where;
+-			// Only a write the disk failed is carried by a later edit made here. A refused one (`lastWriteReported`) met another body: that is an outside edit.
+-			write.refused = where === null && from.lastWriteReported;
+-			if (where === null && !write.refused) this.knownBody = position.body;
++			// Only a write the disk failed is carried by a later edit made here. A refused one met another body: that is an outside edit.
++			write.refused = where === null && from.undrawn?.refused === true;
++			// The body the note holds is the one the old card's host went back to (GH #210): a save before the failed one may have landed since this card was drawn.
++			if (where === null && !write.refused) this.knownBody = from.knownBody ?? position.body;
+ 			this.dropLostEdit();
+ 		});
+ 	}
+@@ -1683,27 +1689,20 @@ export class ReadingModeBlockHost implements BlockHost {
+ 	}
+ 
+ 	replaceSource(newSource: string, options?: BlockWriteOptions): Promise<boolean> {
+-		if (options?.fromView !== true || !this.followsEdits) return this.writeBlock(newSource, options);
++		const ended = this.writeBlock(newSource, options).catch((error: unknown): WriteOutcome => {
++			// GH #210: a safety net for the contract (never throws). `writeBlock` handles a disk failure itself.
++			console.error('Draw Steel Elements: block write failed', error);
++			return 'failed';
++		});
++		if (options?.fromView !== true || !this.followsEdits) return ended.then((outcome) => outcome === 'saved');
+ 		// GH #367: `result` is set before the caller hears of the write, so an edit or a form right after it sees a settled one.
+ 		const write: UndrawnWrite = { landed: Promise.resolve(null), result: undefined, taken: false };
+-		const writing = this.writeBlock(newSource, options).then(
+-			(ok) => {
+-				write.result = ok ? this.lastLanded : null;
+-				write.refused = !ok && this.reported;
+-				return ok;
+-			},
+-			(error: unknown) => {
+-				write.result = null;
+-				// The disk refused it: the note still holds the body this write was to replace. A later edit goes over that one and carries this one with it
+-				// (known one write ahead of the disk, every later write of a card that stays was refused as "changed on disk first", SC-524).
+-				if (this.knownBody === newSource && this.replacedBodies.length > 0) this.knownBody = this.replacedBodies.pop()!;
+-				throw error;
+-			},
+-		);
+-		write.landed = writing.then(
+-			() => write.result ?? null,
+-			() => null,
+-		);
++		const writing = ended.then((outcome) => {
++			write.result = outcome === 'saved' ? this.lastLanded : null;
++			write.refused = outcome === 'refused';
++			return outcome === 'saved';
++		});
++		write.landed = writing.then(() => write.result ?? null);
+ 		this.undrawn = write;
+ 		void write.landed.then((at) => {
+ 			if (at === null) window.setTimeout(() => this.leaveTwin(), 0); // once the view knows too
+@@ -1716,7 +1715,7 @@ export class ReadingModeBlockHost implements BlockHost {
+ 		return this.registry?.enabled !== false;
+ 	}
+ 
+-	private async writeBlock(newSource: string, options?: BlockWriteOptions): Promise<boolean> {
++	private async writeBlock(newSource: string, options?: BlockWriteOptions): Promise<WriteOutcome> {
+ 		this.reported = false;
+ 		const held = options?.held; // GH #381
+ 		const givenPin = held?.pin ?? options?.pin;
+@@ -1731,7 +1730,7 @@ export class ReadingModeBlockHost implements BlockHost {
+ 		if (onceSettled) pin = await onceSettled; // GH #367
+ 		const cardRebase = pin ? pinRebased.get(pin) : undefined;
+ 		if (cardRebase) await cardRebase;
+-		if (!this.canPersist) return false;
++		if (!this.canPersist) return 'failed';
+ 
+ 		const abstractFile = this.plugin.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
+ 		if (!(abstractFile instanceof TFile)) {
+@@ -1739,7 +1738,7 @@ export class ReadingModeBlockHost implements BlockHost {
+ 			const name = this.ctx.sourcePath.split('/').pop()?.replace(/\.md$/, '') ?? this.ctx.sourcePath;
+ 			notifyUnsavableWrite(this.ctx.sourcePath, name, false, Date.now(), options?.fromView !== true);
+ 			this.reported = true;
+-			return false;
++			return 'refused';
+ 		}
+ 
+ 		// SC-544: every other view of this note with an edit still in its debounce writes first. This write's rebuild hands Obsidian's old
+@@ -1762,6 +1761,8 @@ export class ReadingModeBlockHost implements BlockHost {
+ 		let listShape = false;
+ 		let changedContent = false;
+ 		let settled = false;
++		/** GH #210: puts back what this host knew of its block before this write, when the disk then fails the write. */
++		let undo = (): void => {};
+ 		// SC-340 §6.2: the claim ticket must exist before Vault.process — Obsidian fires
+ 		// `modify` inside it and runs the new section's processor right after. Task 4 review
+ 		// (carried fix): kept so it can be dropped below if this write changes nothing — a
+@@ -1830,6 +1831,14 @@ export class ReadingModeBlockHost implements BlockHost {
+ 				// locate path hunting for a body nobody has any more — a dropped write + a false
+ 				// Notice for two writes that both actually landed.
+ 				if (!held) { // GH #381: a held write says nothing about the card's own block
++					const { knownBody, lastWrite, lastWriteLine } = this;
++					undo = () => {
++						if (this.knownBody !== newSource) return; // a later write has changed the text since: what this host knows is that one's
++						if (knownBody !== null && this.followsEdits) this.replacedBodies.pop();
++						this.knownBody = knownBody;
++						this.lastWrite = lastWrite;
++						this.lastWriteLine = lastWriteLine;
++					};
+ 					if (this.knownBody !== null && this.followsEdits) this.replacedBodies.push(this.knownBody); // GH #367
+ 					this.lastLanded = { text: next, lineStart: target.lineStart };
+ 					this.knownBody = newSource;
+@@ -1858,13 +1867,19 @@ export class ReadingModeBlockHost implements BlockHost {
+ 				return next;
+ 			});
+ 			settled = true;
++		} catch (error) {
++			// GH #210: the disk failed it, so the note still holds the body this write was to replace. A later write replaces that body, and a card's later
++			// write includes this edit. Without the undo the host is one write ahead of the disk and refuses every later write (SC-524).
++			undo();
++			notifyFailedWrite(this.ctx.sourcePath, abstractFile.basename, error, Date.now(), options?.fromView !== true);
++			this.reported = true;
++			return 'failed';
+ 		} finally {
+ 			// Fix round 1 (I-1): a REJECTED vault.process (file deleted/renamed mid-write, I/O
+ 			// error, a throw in the callback) must not leave the ticket live for
+ 			// CLAIM_WINDOW_MS either — exactly the hazard carried fix 1 closed for a normal
+ 			// no-op return, just reached via an exception instead. `finally` runs on both the
+-			// normal path and the rejection path; the rejection itself still propagates out of
+-			// replaceSource unchanged (SC-350 owns making it not reject at all).
++			// normal path and the rejection path.
+ 			if (ticket && this.entry && this.registry && (!settled || !wrote || !changedContent)) {
+ 				this.registry.dropTicket(this.entry, ticket);
+ 			}
+@@ -1875,7 +1890,8 @@ export class ReadingModeBlockHost implements BlockHost {
+ 		if (dropped) notifyDroppedWrite(this.ctx.sourcePath, abstractFile.basename, Date.now(), userSave);
+ 		if (unplaceable) notifyUnsavableWrite(this.ctx.sourcePath, abstractFile.basename, listShape, Date.now(), userSave);
+ 		this.reported = dropped || unplaceable;
+-		return wrote;
++		if (wrote) return 'saved';
++		return this.reported ? 'refused' : 'failed';
+ 	}
+ 
+ 	/**
+diff --git a/src/framework/host/SidebarBlockHost.ts b/src/framework/host/SidebarBlockHost.ts
+index 91e5946d..97c94752 100644
+--- a/src/framework/host/SidebarBlockHost.ts
++++ b/src/framework/host/SidebarBlockHost.ts
+@@ -47,7 +47,7 @@
+ import type { Component, Plugin, TFile } from 'obsidian';
+ import type { BlockHost, BlockInfo, RenderMode } from './BlockHost';
+ import { findAnchoredBlock, findFenceByBody, listFences } from '../sidebar/anchor';
+-import { notifyDroppedWrite } from './droppedWriteNotice';
++import { notifyDroppedWrite, notifyFailedWrite } from './droppedWriteNotice';
+ import { blockBodyLines, replaceFenceBlock } from './fenceLine';
+ import { splitLines } from './lineEnding';
+ 
+@@ -325,7 +325,9 @@ export class SidebarBlockHost implements BlockHost {
+ 		let wrote = false;
+ 		let lost = false;
+ 		let finalContent: string | null = null;
+-		await this.plugin.app.vault.process(this.backingFile, (content) => {
++		/** GH #210: puts back what this host knew of its block before this write, when the disk then fails the write. */
++		let undo = (): void => {};
++		const change = (content: string): string => {
+ 			// SC-158: locate against the LIVE content the same way getBlockInfo does — by
+ 			// anchor, or by body for a strict-body element (which has none).
+ 			const info = this.locate(content);
+@@ -354,6 +356,7 @@ export class SidebarBlockHost implements BlockHost {
+ 				lost = true;
+ 				return content;
+ 			}
++			const { boundBody, lastWritten, viewBody } = this;
+ 			// SC-158: a strict-body element is addressed BY its body, so our own write has
+ 			// to move the binding with it or the very next lookup misses. (No shipped
+ 			// strict-body element persists — ds-scc is shape:"static" — so this is
+@@ -379,10 +382,29 @@ export class SidebarBlockHost implements BlockHost {
+ 			// reaches `SidebarPanel.handleExternalChange` and the panel redraws like for an external edit.
+ 			if (options?.fromView !== true) this.lastWritten = null;
+ 			else this.viewBody = this.lastWritten; // SC-662: what the view wrote is what it holds now
++			const now = { boundBody: this.boundBody, lastWritten: this.lastWritten, viewBody: this.viewBody };
++			undo = () => {
++				// Not when the block was lost or drawn again meanwhile: what this host knows is then newer than this write.
++				if (this.boundBody === now.boundBody && this.lastWritten === now.lastWritten && this.viewBody === now.viewBody) {
++					this.boundBody = boundBody;
++					this.lastWritten = lastWritten;
++					this.viewBody = viewBody;
++				}
++			};
+ 			wrote = true;
+ 			finalContent = next;
+ 			return finalContent;
+-		});
++		};
++		try {
++			await this.plugin.app.vault.process(this.backingFile, change);
++		} catch (error) {
++			// GH #210: the disk failed it, so the note still holds the block as it was: go on from that body. Left on the new one, every
++			// later write of this card was refused as "changed on disk first".
++			undo();
++			notifyFailedWrite(this.backingFile.path, this.backingFile.basename, error, Date.now(), options?.fromView !== true);
++			this.reported = true;
++			return false;
++		}
+ 
+ 		if (wrote && finalContent !== null) {
+ 			this.cachedContent = finalContent;
+diff --git a/src/framework/host/droppedWriteNotice.ts b/src/framework/host/droppedWriteNotice.ts
+index 67029e85..36d87f73 100644
+--- a/src/framework/host/droppedWriteNotice.ts
++++ b/src/framework/host/droppedWriteNotice.ts
+@@ -9,6 +9,8 @@
+ // SC-455 adds the second reason a write is lost: the block is somewhere DSE cannot address (a fence
+ // indented inside a list item, say) — `notifyUnsavableWrite`. Same rate limit (separate clock, so one
+ // reason never hides the other), same rule: a write that cannot land is never silent.
++//
++// GH #210 adds the third: the note's file could not be written (read-only, locked, a full disk) — `notifyFailedWrite`.
+ import { Notice } from 'obsidian';
+ 
+ export const DROPPED_WRITE_NOTICE_INTERVAL_MS = 5000;
+@@ -23,9 +25,15 @@ export function unsavableWriteMessage(noteName: string, listShape = false): stri
+ 	return `Draw Steel Elements: a change to a block in ${noteName} was not saved — the plugin can't tell where this block sits in the note${listShape ? " (blocks inside lists can't be edited yet)" : ''}.`;
+ }
+ 
++/** GH #210 text: Obsidian could not write the note's file. */
++export function failedWriteMessage(noteName: string): string {
++	return `Draw Steel Elements: a change to a block in ${noteName} was not saved — the note's file couldn't be written. It may be read-only, locked or deleted, or the disk may be full.`;
++}
++
+ /** sourcePath -> time (ms) the last Notice for that note was shown. */
+ const lastShownAt = new Map<string, number>();
+ const lastUnsavableAt = new Map<string, number>();
++const lastFailedAt = new Map<string, number>();
+ 
+ /**
+  * Report one dropped write. Always warns; shows the Notice unless one was shown for the same
+@@ -67,8 +75,22 @@ export function notifyUnsavableWrite(
+ 	return true;
+ }
+ 
++/**
++ * GH #210: report one write the disk failed, with the error for diagnosis. Always logs; shows the Notice unless one was shown for the
++ * same note less than DROPPED_WRITE_NOTICE_INTERVAL_MS ago (`force`: SC-556, as for `notifyDroppedWrite`). Returns whether a Notice was shown.
++ */
++export function notifyFailedWrite(sourcePath: string, noteName: string, error: unknown, now: number = Date.now(), force = false): boolean {
++	console.error(`Draw Steel Elements: could not write ${sourcePath}`, error);
++	const previous = lastFailedAt.get(sourcePath);
++	if (!force && previous !== undefined && now - previous < DROPPED_WRITE_NOTICE_INTERVAL_MS) return false;
++	lastFailedAt.set(sourcePath, now);
++	new Notice(failedWriteMessage(noteName));
++	return true;
++}
++
+ /** Test-only: forget every note's last-shown time. */
+ export function resetDroppedWriteNotices(): void {
+ 	lastShownAt.clear();
+ 	lastUnsavableAt.clear();
++	lastFailedAt.clear();
+ }
+diff --git a/src/framework/host/viewRegistry.ts b/src/framework/host/viewRegistry.ts
+index 5dc7747e..d772eeda 100644
+--- a/src/framework/host/viewRegistry.ts
++++ b/src/framework/host/viewRegistry.ts
+@@ -122,8 +122,8 @@ export class ViewRegistry extends Component {
+ 	 *
+ 	 * Re-entrancy: a sibling's flush runs its own `replaceSource`, which calls this again. That nested call returns at once: this loop
+ 	 * already reaches every sibling, and a nested loop would flush the WRITER's own waiting view (`except` only guards the direct call)
+-	 * and put the writes in the reverse order. So the writes are enqueued in the order the views were mounted, once each, and the writer's own write comes last. Reset in a `finally`, so a throw
+-	 * from a sibling's write cannot leave the guard on.
++	 * and put the writes in the reverse order. So the writes are enqueued in the order the views were mounted, once each, and the writer's own write comes last. A
++	 * throw from a sibling's flush is logged and the round goes on (GH #210): the others must still be written before the writer.
+ 	 */
+ 	flushPendingWrites(sourcePath: string, except: ViewRegistryEntry | null): void {
+ 		if (this.flushingPendingWrites) return;
+@@ -131,7 +131,11 @@ export class ViewRegistry extends Component {
+ 		try {
+ 			for (const entry of [...this.entries]) {
+ 				if (entry === except || entry.released || entry.host.sourcePath !== sourcePath) continue;
+-				(entry.view as Partial<WriteTrackingView>).flushPendingWrite?.();
++				try {
++					(entry.view as Partial<WriteTrackingView>).flushPendingWrite?.();
++				} catch (error) {
++					console.error(`Draw Steel Elements: saving a card in ${sourcePath} failed`, error);
++				}
+ 			}
+ 		} finally {
+ 			this.flushingPendingWrites = false;
+diff --git a/src/framework/view.ts b/src/framework/view.ts
+index 05b943e7..785b15a4 100644
+--- a/src/framework/view.ts
++++ b/src/framework/view.ts
+@@ -531,9 +531,9 @@ export abstract class ElementView<M> extends Component {
+ 	 * calls `open` synchronously (no delay, no write). With a write pending it flushes it, waits, then
+ 	 * calls `open`; a second request meanwhile is dropped (one form), and nothing opens if the view
+ 	 * unloaded in the meantime. If the flushed write fails, `open` still runs and reads whatever body the
+-	 * host still holds. A write the host drops because the block changed on disk shows the host's dropped-write
+-	 * Notice; a disk failure (a read-only note) or a write rejected before it starts shows no Notice, only a
+-	 * console error, and with the former the host body can already be ahead of the disk (SC-524).
++	 * host still holds: after a disk failure the one in the note (GH #210), after a refusal (the block changed on
++	 * disk, is gone or cannot be placed) the last one it knew. The host shows a Notice for either, at most one
++	 * per note and reason per 5 s. A write it could not attempt (`!canPersist`) shows none.
+ 	 */
+ 	openAfterPendingWrite(open: () => void): void {
+ 		if (!this.hasPendingWrite()) {
+@@ -578,17 +578,10 @@ export abstract class ElementView<M> extends Component {
+ 			settled = true;
+ 			this.persistInFlight--;
+ 		};
+-		// SC-282 r2 (LOW-2) — replaceSource can REJECT, not just resolve false: a write
+-		// already scheduled by the debounce timer above can still be in flight when its
+-		// backing file is deleted out from under it (e.g. SidebarBlockHost's underlying
+-		// vault.process throwing ENOENT on the now-missing path — confirmed in real
+-		// Obsidian, and pre-existing at c524fd2 for the reading-mode host too; SC-282's
+-		// delete-follows-note behavior just makes it easy to trigger via the sidebar's
+-		// unload-triggered flush). Without this .catch, that rejection went unhandled and
+-		// every `persist()` caller coalesced into this flush round never resolved at all.
+-		// A resolved `false` here is exactly what replaceSource itself already returns for
+-		// every OTHER "couldn't write" case (`!canPersist`, block not found) — this only
+-		// makes the rejecting case behave the same way as those already-handled ones.
++		// SC-282 r2 (LOW-2) — the shipped hosts resolve `false` for every write that did not land,
++		// a disk failure included (GH #210: they log it and tell the user). The `.catch` is the
++		// safety net for a host that rejects all the same: without it the rejection is unhandled
++		// and no `persist()` caller coalesced into this flush round ever resolves.
+ 		const write = this.cx.host
+ 			// SC-509: the view's own write. Marked so the host treats the rebuild/echo it causes as this
+ 			// view's (adopt / swallow); a write that does not carry the mark (the edit form) re-renders.
+@@ -600,15 +593,7 @@ export abstract class ElementView<M> extends Component {
+ 			})
+ 			.catch((error: unknown) => {
+ 				settle();
+-				// SC-282 r2 re-review (LOW-B) — the plain `.catch` above (LOW-2) turned every
+-				// write failure silent: no unhandled rejection AND no console output, so the
+-				// callers' own try/catch + console.error wrappers around persist() (e.g.
+-				// montage/view.ts, initiative/view.ts, negotiation/view.ts) never fire either,
+-				// because persist() now RESOLVES instead of rejecting. An EACCES/EBUSY/full-
+-				// disk failure left the panel showing the new value while the disk kept the
+-				// old one, with no trace anywhere. Logging here restores that one diagnostic
+-				// without reintroducing the unhandled-rejection crash LOW-2 fixed — waiters
+-				// still resolve `false`, same as every other "couldn't write" outcome.
++				// Log it: persist() resolves `false`, so no caller sees the error.
+ 				console.error('Draw Steel Elements: block write failed', error);
+ 				for (const resolve of waiters) resolve(false);
+ 				return false;
+diff --git a/test/dom/framework/dropped-write-notice.test.ts b/test/dom/framework/dropped-write-notice.test.ts
+index ae6da66f..4224c833 100644
+--- a/test/dom/framework/dropped-write-notice.test.ts
++++ b/test/dom/framework/dropped-write-notice.test.ts
+@@ -3,7 +3,9 @@
+ import {
+ 	DROPPED_WRITE_NOTICE_INTERVAL_MS,
+ 	droppedWriteMessage,
++	failedWriteMessage,
+ 	notifyDroppedWrite,
++	notifyFailedWrite,
+ 	notifyUnsavableWrite,
+ 	resetDroppedWriteNotices,
+ 	unsavableWriteMessage,
+@@ -93,3 +95,35 @@ describe('SC-455: unsavable-write Notice', () => {
+ 		expect(warn).toHaveBeenCalledTimes(4);
+ 	});
+ });
++
++// GH #210: the third reason - the note's file could not be written.
++describe('GH #210: failed-write Notice', () => {
++	const error = new Error('EACCES');
++	let log: jest.SpyInstance;
++	beforeEach(() => {
++		resetDroppedWriteNotices();
++		Notice.notices.length = 0;
++		log = jest.spyOn(console, 'error').mockImplementation(() => {});
++		jest.spyOn(console, 'warn').mockImplementation(() => {});
++	});
++	afterEach(() => jest.restoreAllMocks());
++
++	test('names the note, says it was not saved, and logs the error every time', () => {
++		expect(notifyFailedWrite('Notes/Session 3.md', 'Session 3', error, 1_000)).toBe(true);
++		expect(notifyFailedWrite('Notes/Session 3.md', 'Session 3', error, 1_001)).toBe(false);
++		expect(Notice.notices).toEqual([
++			"Draw Steel Elements: a change to a block in Session 3 was not saved — the note's file couldn't be written. It may be read-only, locked or deleted, or the disk may be full.",
++		]);
++		expect(log).toHaveBeenCalledTimes(2);
++		expect(log.mock.calls[0]).toEqual([expect.stringContaining('Notes/Session 3.md'), error]);
++	});
++
++	test('shows again 5 s later, or at once for a form Save, on a clock of its own', () => {
++		notifyDroppedWrite('A.md', 'A', 1_000);
++		expect(notifyFailedWrite('A.md', 'A', error, 1_000)).toBe(true);
++		expect(notifyFailedWrite('A.md', 'A', error, 1_001, true)).toBe(true);
++		expect(notifyFailedWrite('A.md', 'A', error, 1_000 + DROPPED_WRITE_NOTICE_INTERVAL_MS)).toBe(false);
++		expect(notifyFailedWrite('A.md', 'A', error, 1_001 + DROPPED_WRITE_NOTICE_INTERVAL_MS)).toBe(true);
++		expect(Notice.notices).toEqual([droppedWriteMessage('A'), ...Array(3).fill(failedWriteMessage('A'))]);
++	});
++});
+diff --git a/test/dom/framework/edit-follows-block.test.ts b/test/dom/framework/edit-follows-block.test.ts
+index 70ab4e48..d010c12b 100644
+--- a/test/dom/framework/edit-follows-block.test.ts
++++ b/test/dom/framework/edit-follows-block.test.ts
+@@ -245,6 +245,7 @@ async function setup(note: string, options: Options = {}) {
+ }
+ 
+ const dropped = (): string[] => (Notice.notices as unknown[]).map(String).filter((n) => n.includes('changed on disk'));
++const failed = (): string[] => (Notice.notices as unknown[]).map(String).filter((n) => n.includes("couldn't be written"));
+ 
+ beforeEach(() => {
+ 	jest.useFakeTimers();
+@@ -445,6 +446,7 @@ describe('GH #367: a save the disk fails keeps its clicks, though the card\'s se
+ 		a.ctxs[0].getSectionInfo = live;
+ 
+ 		expect(t.shown(a.els[0])).toBe('7'); // the card stays, with its clicks
++		expect(failed()).toHaveLength(1); // GH #210: and says that they are not saved
+ 		t.click(a.els[0]);
+ 		await t.tick();
+ 		while (g.held.length > 0) await g.step();
+@@ -453,6 +455,62 @@ describe('GH #367: a save the disk fails keeps its clicks, though the card\'s se
+ 		expect(dropped()).toEqual([]);
+ 	});
+ 
++	test('GH #210: another card\'s save throws just before this one: it is logged, and this one is saved', async () => {
++		const t = await setup(noteOf(counter(5), counter(5, 'Other')));
++		const [a, b] = await t.paint();
++		jest.spyOn(t.entryOf(b.els[0]).view as never as { flushPendingWrite(): void }, 'flushPendingWrite').mockImplementationOnce(() => {
++			throw new Error('another card');
++		});
++		t.click(a.els[0]);
++		await t.tick();
++		expect(t.values()).toEqual([6, 5]);
++		expect(console.error).toHaveBeenCalledTimes(1);
++	});
++
++	test('GH #210: a card that took an edit over, whose first save fails on the disk and whose second lands: a click made meanwhile is saved', async () => {
++		const t = await setup(noteOf(counter(5), counter(5, 'Other')), { lp: true });
++		const [a] = await t.paint();
++		const g = gate(t);
++		g.slow = true;
++		t.click(a.els[0]);
++		await t.tick(); // 6, on its way
++		t.click(a.els[0]);
++		await t.tick(); // 7, behind it
++		const [next] = await t.redrawLp([a], [0]);
++		t.click(next.els[0]); // 8, in its debounce
++		await g.step(true); // 6 fails
++		expect(failed()).toHaveLength(1);
++		await g.step(); // 7 lands
++		expect(t.values()).toEqual([7, 5]);
++		await t.tick();
++		while (g.held.length > 0) await g.step();
++		await t.tick();
++		expect(t.values()).toEqual([8, 5]);
++		expect(dropped()).toEqual([]);
++	});
++
++	test('GH #210: a card that took an edit over, whose first save lands and whose second fails on the disk: a click made meanwhile is saved', async () => {
++		const t = await setup(noteOf(counter(5), counter(5, 'Other')), { lp: true });
++		const [a] = await t.paint();
++		const g = gate(t);
++		g.slow = true;
++		t.click(a.els[0]);
++		await t.tick(); // 6, on its way
++		t.click(a.els[0]);
++		await t.tick(); // 7, behind it
++		const [next] = await t.redrawLp([a], [0]);
++		t.click(next.els[0]); // 8, in its debounce
++		await g.step(); // 6 lands
++		await g.step(true); // 7 fails
++		expect(failed()).toHaveLength(1);
++		expect(t.values()).toEqual([6, 5]);
++		await t.tick();
++		while (g.held.length > 0) await g.step();
++		await t.tick();
++		expect(t.values()).toEqual([8, 5]);
++		expect(dropped()).toEqual([]);
++	});
++
+ 	// What was refused is recorded on the save itself: a flag of the card's host is reset and set by whichever save began or ended last.
+ 	test('a save refused after the next one began, and that next one failed by the disk: the card keeps its clicks', async () => {
+ 		const t = await setup(noteOf(counter(5), counter(5, 'Other')));
+diff --git a/test/dom/framework/formSaveRedraw.test.ts b/test/dom/framework/formSaveRedraw.test.ts
+index f6a10d0c..1166728d 100644
+--- a/test/dom/framework/formSaveRedraw.test.ts
++++ b/test/dom/framework/formSaveRedraw.test.ts
+@@ -21,6 +21,7 @@ import * as FormModal from '../../../src/authoring/FormModal';
+ import { DEFAULT_SETTINGS } from '@model/Settings';
+ import { DseSidebarView, VIEW_TYPE_DSE_SIDEBAR } from '../../../src/framework/sidebar/DseSidebarView';
+ import type { DseSidebarServices } from '../../../src/framework/sidebar/DseSidebarView';
++import { failedWriteMessage, resetDroppedWriteNotices } from '../../../src/framework/host/droppedWriteNotice';
+ import { sendToSidebar } from '../../../src/framework/sidebar/registration';
+ import { initializeElementFrameworkV2, registerFrameworkElementDefinitions, FRAMEWORK_V2_DEPENDENCY_SCHEMAS } from 'main';
+ import { App, Notice, Plugin, Setting, flushAsync, makeFakeContext } from '../../mocks/obsidian';
+@@ -82,6 +83,7 @@ function findSetting(modal: FormHandle, name: string): Setting {
+ 
+ beforeEach(() => {
+ 	Setting.created.length = 0;
++	resetDroppedWriteNotices();
+ });
+ 
+ afterEach(() => {
+@@ -175,6 +177,62 @@ describe('SC-509: Reading view -- a form Save is NOT the view\'s own write', ()
+ 	});
+ });
+ 
++/** The next write of the note makes its change to the text, and the disk then refuses it. */
++function failNextWrite(app: App): void {
++	const vault = app.vault as unknown as { process: (file: TFile, fn: (data: string) => string) => Promise<string> };
++	jest.spyOn(vault, 'process').mockImplementationOnce(async (_file, fn) => {
++		fn(app.vault.getContent('Note.md')!);
++		throw new Error('EACCES');
++	});
++	jest.spyOn(console, 'error').mockImplementation(() => {});
++}
++
++describe('GH #210: Reading view -- a form Save the disk refuses', () => {
++	test('a Notice each time, the form stays open with what was typed, and Save again saves it', async () => {
++		const c = CASES[1];
++		const { app, render } = await setup(c.note, [c.def]);
++		const { modal } = clickPencil((await render(c.alias)).el.firstElementChild as HTMLElement);
++		c.edit(modal());
++		Notice.notices.length = 0;
++		failNextWrite(app);
++		await modal().save();
++		await flush();
++		expect(Notice.notices).toEqual([failedWriteMessage('Note')]);
++		expect(app.vault.getContent('Note.md')).toBe(c.note);
++		failNextWrite(app);
++		await modal().save();
++		await flush();
++		expect(Notice.notices).toEqual([failedWriteMessage('Note'), failedWriteMessage('Note')]); // SC-556: a form Save is not rate limited
++		expect(document.querySelector('.dse-modal')).not.toBeNull();
++
++		await modal().save();
++		await flush();
++		expect(app.vault.getContent('Note.md')).toBe(c.note.replace(c.oldText, c.newText));
++		expect(document.querySelector('.dse-modal')).toBeNull();
++		expect(Notice.notices).toHaveLength(2);
++	});
++
++	// The click was reported as not saved. A form that starts from the card would start from a body the note never held, and its Save would be refused.
++	// It starts from the note, so that click is dropped.
++	test('a form opened after a click the disk failed starts from what the note holds, not the card, and its Save is saved', async () => {
++		const c = CASES[1];
++		const { app, render } = await setup(c.note, [c.def]);
++		const root = (await render(c.alias)).el.firstElementChild as HTMLElement;
++		Notice.notices.length = 0;
++		failNextWrite(app);
++		root.querySelector<HTMLElement>('button[aria-label^="Increase"]')!.click();
++		const { modal } = clickPencil(root); // saves the click first, which fails
++		await flush();
++		expect(Notice.notices).toEqual([failedWriteMessage('Note')]);
++		expect(modal().body.querySelector<HTMLTextAreaElement>('textarea.dse-form__raw')!.value).toContain('current_value: 3'); // the card shows 4
++		c.edit(modal());
++		await modal().save();
++		await flush();
++		expect(app.vault.getContent('Note.md')).toBe(c.note.replace(c.oldText, c.newText));
++		expect(Notice.notices).toHaveLength(1);
++	});
++});
++
+ describe('SC-509: sidebar -- a form Save from the panel\'s pencil reaches the panel', () => {
+ 	/** Real modify delivery on the mock vault (its `on` is a no-op stub): `process` fires after writing. */
+ 	function withRealModifyEvents(app: App): void {
+@@ -290,6 +348,50 @@ describe('SC-509: sidebar -- a form Save from the panel\'s pencil reaches the pa
+ 		expect(app.vault.getContent('Note.md')).toContain('BELOW and more');
+ 		expect(Notice.notices.filter((n) => n.includes('not saved'))).toEqual([]);
+ 	});
++
++	test('[SF06] GH #210: the disk refuses the Save twice: a Notice each time, the form stays open, and Save again saves it and redraws the card', async () => {
++		const { app, modal, panelEl } = await openSidebarForm();
++		Notice.notices.length = 0;
++		failNextWrite(app);
++		await modal().save();
++		await flushAsync();
++		expect(Notice.notices).toEqual([failedWriteMessage('Note')]);
++		expect(app.vault.getContent('Note.md')).toContain('name: Health');
++		failNextWrite(app);
++		await modal().save();
++		await flushAsync();
++		expect(Notice.notices).toEqual([failedWriteMessage('Note'), failedWriteMessage('Note')]); // SC-556: a form Save is not rate limited
++		expect(document.querySelector('.dse-modal')).not.toBeNull();
++
++		await modal().save();
++		await flushAsync();
++		expect(app.vault.getContent('Note.md')).toContain('name: Healed');
++		expect(panelEl.textContent).toContain('Healed');
++		expect(document.querySelector('.dse-modal')).toBeNull();
++		expect(Notice.notices).toHaveLength(2);
++	});
++
++	test('[SF07] GH #210: a form opened after a click the disk refused starts from what the note holds, and its Save is saved', async () => {
++		const { app, services } = await sidebarSetup();
++		app.vault.setFile('Note.md', '# N\n\n```ds-counter\nname: Health\ncurrent_value: 3\nmax_value: 9\nmin_value: 0\n```\n');
++		await sendToSidebar(services, 'Note.md', 'ds-counter');
++		await flushAsync();
++		const view = app.workspace.getLeavesOfType(VIEW_TYPE_DSE_SIDEBAR)[0].view as unknown as DseSidebarView;
++		const card = view.contentEl.querySelector('.dse-sidebar__panel [data-dse-element="counter"]') as HTMLElement;
++		Notice.notices.length = 0;
++		failNextWrite(app);
++		card.querySelector<HTMLElement>('button[aria-label^="Increase"]')!.click();
++		const { modal } = clickPencil(card); // saves the click first, which fails
++		await flushAsync();
++		expect(modal().body.querySelector<HTMLTextAreaElement>('textarea.dse-form__raw')!.value).toContain('current_value: 3'); // the card shows 4
++		typeRaw(modal(), 'Health', 'Healed');
++		await modal().save();
++		await flushAsync();
++		expect(app.vault.getContent('Note.md')).toMatch(/name: Healed\ncurrent_value: 3/);
++		expect(Notice.notices).toEqual([failedWriteMessage('Note')]);
++		expect(document.querySelector('.dse-modal')).toBeNull();
++	});
++
+ 	// SC-662 (LOW-5): the hero's "Edit definition" is seeded with its own normalising `serializeStateSplice()`, which a hand-written block
+ 	// (flow-style `stamina: { current: 31, temp: 0 }`, a comment in `state:`) never equals. The strict Save compares with the block as it is on
+ 	// disk when the form opens, so it is not refused for a change nobody made, and still is when the block really changed.
+diff --git a/test/dom/framework/sidebarBlockHost.test.ts b/test/dom/framework/sidebarBlockHost.test.ts
+index c087728c..332c545f 100644
+--- a/test/dom/framework/sidebarBlockHost.test.ts
++++ b/test/dom/framework/sidebarBlockHost.test.ts
+@@ -6,7 +6,7 @@
+ import { Component } from 'obsidian';
+ import type { App, Plugin, TFile } from 'obsidian';
+ import { Notice, flushAsync } from '../../mocks/obsidian';
+-import { droppedWriteMessage, resetDroppedWriteNotices } from '@/framework/host/droppedWriteNotice';
++import { droppedWriteMessage, failedWriteMessage, resetDroppedWriteNotices } from '@/framework/host/droppedWriteNotice';
+ import { makeFakeApp, seedNote, fakeTFile } from '../../fakes/fakeObsidian';
+ import { SidebarBlockHost } from '@/framework/host/SidebarBlockHost';
+ 
+@@ -64,6 +64,8 @@ function makeHost(
+ }
+ 
+ describe('D8 Task 2: SidebarBlockHost (spec §1.4)', () => {
++	afterEach(() => jest.restoreAllMocks());
++
+ 	test('getBlockInfo locates the anchored fence by id, surviving line drift elsewhere in the note', async () => {
+ 		const { vault, file, app } = setup();
+ 		const { host } = makeHost(app, file);
+@@ -212,6 +214,56 @@ describe('D8 Task 2: SidebarBlockHost (spec §1.4)', () => {
+ 		expect(onExternalChange).toHaveBeenCalledWith(`current_value: 12\n_dse_anchor: ${ANCHOR_ID}`);
+ 	});
+ 
++	test('GH #210: a write the disk refuses resolves false with a Notice, and the next write is saved', async () => {
++		const { app, vault, file } = setup();
++		const onExternalChange = jest.fn();
++		const { host } = makeHost(app, file, onExternalChange);
++		await host.refresh();
++		host.adoptViewBody(`current_value: 1\n_dse_anchor: ${ANCHOR_ID}`);
++		resetDroppedWriteNotices();
++		Notice.notices.length = 0;
++		const error = jest.spyOn(console, 'error').mockImplementation(() => {});
++		jest.spyOn(vault, 'process').mockImplementationOnce(async (_file, fn) => {
++			fn(vault.text('Note.md')!); // the host makes its change to the text, and the disk then refuses it
++			throw new Error('EACCES');
++		});
++
++		expect(await host.replaceSource(`current_value: 2\n_dse_anchor: ${ANCHOR_ID}`, { fromView: true })).toBe(false);
++		expect(host.lastWriteReported).toBe(true);
++		expect(Notice.notices).toEqual([failedWriteMessage('Note')]);
++		expect(error).toHaveBeenCalledTimes(1);
++
++		expect(await host.replaceSource(`current_value: 3\n_dse_anchor: ${ANCHOR_ID}`, { fromView: true })).toBe(true);
++		await flushAsync();
++		expect(vault.text('Note.md')!).toContain('current_value: 3');
++		expect(onExternalChange).not.toHaveBeenCalled();
++		expect(Notice.notices).toHaveLength(1);
++	});
++
++	test('GH #210: the block is deleted while a write the disk then fails is under way: undoing the delete is not taken for this host\'s own write', async () => {
++		const { app, vault, file } = setup();
++		const onExternalChange = jest.fn();
++		const { host } = makeHost(app, file, onExternalChange);
++		await host.refresh();
++		const written = `current_value: 2\n_dse_anchor: ${ANCHOR_ID}`;
++		await host.replaceSource(written, { fromView: true }); // the note, and the record of the host's own write
++		const note = vault.text('Note.md')!;
++		jest.spyOn(console, 'error').mockImplementation(() => {});
++		jest.spyOn(vault, 'process').mockImplementationOnce(async (_file, fn) => {
++			fn(note);
++			vault.setText('Note.md', '# Notes');
++			vault.emit('modify', file);
++			await flushAsync();
++			throw new Error('EACCES');
++		});
++		expect(await host.replaceSource(`current_value: 3\n_dse_anchor: ${ANCHOR_ID}`, { fromView: true })).toBe(false);
++		onExternalChange.mockClear();
++		vault.setText('Note.md', note);
++		vault.emit('modify', file);
++		await flushAsync();
++		expect(onExternalChange).toHaveBeenCalledTimes(1);
++	});
++
+ 	test('blockKey is filePath::alias::anchorId', async () => {
+ 		const { file, app } = setup();
+ 		const { host } = makeHost(app, file);
+diff --git a/test/dom/framework/sidebarPendingSave.test.ts b/test/dom/framework/sidebarPendingSave.test.ts
+index 2dbe9097..48ff1174 100644
+--- a/test/dom/framework/sidebarPendingSave.test.ts
++++ b/test/dom/framework/sidebarPendingSave.test.ts
+@@ -19,7 +19,7 @@ import { DseSidebarView, VIEW_TYPE_DSE_SIDEBAR } from '@/framework/sidebar/DseSi
+ import type { DseSidebarServices } from '@/framework/sidebar/DseSidebarView';
+ import { sendToSidebar } from '@/framework/sidebar/registration';
+ import heroExampleBody from '@/elements/hero/example.yaml';
+-import { resetDroppedWriteNotices } from '@/framework/host/droppedWriteNotice';
++import { failedWriteMessage, resetDroppedWriteNotices } from '@/framework/host/droppedWriteNotice';
+ 
+ const NOTICE = 'The note changed outside, so this window closed without saving';
+ const NOT_SAVED = 'Draw Steel Elements: a change to a block in Session was not saved — the block changed on disk first.';
+@@ -570,6 +570,24 @@ describe('SC-662: the view\'s own saves', () => {
+ 		expect(blockOf(env, 'Session.md', 'ds-counter').current_value).toBe(3);
+ 		expect(Notice.notices).toEqual([]);
+ 	});
++	test('[PS31] GH #210: a press the disk refuses shows a Notice and stays on the card; the next press saves both', async () => {
++		const env = setup();
++		const panel = await pin(env, 'Session.md', COUNTER_NOTE, 'ds-counter');
++		jest.spyOn(console, 'error').mockImplementation(() => {});
++		jest.spyOn(env.app.vault as any, 'process').mockImplementationOnce(async (_file: any, fn: any) => {
++			fn(content(env, 'Session.md'));
++			throw new Error('EACCES');
++		});
++		control(panel, 'counter.inc').click();
++		await later(600);
++		expect(blockOf(env, 'Session.md', 'ds-counter').current_value).toBe(1);
++		expect(Notice.notices).toEqual([failedWriteMessage('Session')]);
++		expect((control(panel, 'counter.input') as HTMLInputElement).value).toBe('2');
++		control(panel, 'counter.inc').click();
++		await later(600);
++		expect(blockOf(env, 'Session.md', 'ds-counter').current_value).toBe(3);
++		expect(Notice.notices).toHaveLength(1);
++	});
+ 	test('[PS24] a refresh waiting for the view\'s save when the block is deleted: the panel degrades and the deleted block coming back (an editor undo) recovers it', async () => {
+ 		const env = setup();
+ 		const panel = await pin(env, 'Session.md', COUNTER_NOTE, 'ds-counter');
+diff --git a/test/dom/framework/twin-embed-move.test.ts b/test/dom/framework/twin-embed-move.test.ts
+index 05b63f94..c96f60d8 100644
+--- a/test/dom/framework/twin-embed-move.test.ts
++++ b/test/dom/framework/twin-embed-move.test.ts
+@@ -509,7 +509,7 @@ describe('GH #381: an Undo and an open Stamina window change the bar they were s
+ 	const control = (root: ParentNode, id: string): HTMLButtonElement => root.querySelector<HTMLButtonElement>(`[data-dse-control="${id}"]`)!;
+ 	const addSurge = (card: ParentNode): HTMLButtonElement => card.querySelector<HTMLButtonElement>('.dse-surge__stepper button:last-of-type')!;
+ 	const undo = (toast: Notice): void => control(toast.noticeEl!, 'undo.action').click();
+-	const refusals = (): string[] => Notice.notices.filter((n) => n.includes('was not saved'));
++	const refusals = (): string[] => Notice.notices.filter((n) => n.includes('was not saved') && !n.includes("couldn't be written")); // (not GH #210's Notice of a write the disk failed)
+ 
+ 	type Rig = Awaited<ReturnType<typeof open>>;
+ 	async function openTwo(block: (s: number, r: number) => string[], wrap: (b: string[]) => string[], where: Where | 'reading view'): Promise<Rig> {
+diff --git a/test/dom/framework/view-registry.test.ts b/test/dom/framework/view-registry.test.ts
+index 9d6dc5ee..109a2e48 100644
+--- a/test/dom/framework/view-registry.test.ts
++++ b/test/dom/framework/view-registry.test.ts
+@@ -282,15 +282,16 @@ describe('SC-340 Task 4 review (carried fix): no claim ticket for a write that c
+ 	// a throw inside the callback) must not leave the ticket live for CLAIM_WINDOW_MS — same
+ 	// hazard as a write that changed nothing, just via an exception instead of a normal
+ 	// return.
+-	test('a write whose vault.process REJECTS leaves no live ticket (replaceSource still rejects)', async () => {
++	test('a write whose vault.process REJECTS leaves no live ticket (GH #210: replaceSource resolves false)', async () => {
+ 		const { app, registry, host } = await mountCounter();
+ 		const [entry] = registry.liveEntries();
+ 		app.vault.process = jest.fn(async () => {
+ 			throw new Error('ENOENT: file deleted mid-write');
+ 		}) as any;
+-		await expect(
+-			host.replaceSource('name: Health\ncurrent_value: 11\nmax_value: 20\nmin_value: 0', { fromView: true }),
+-		).rejects.toThrow('ENOENT');
++		const error = jest.spyOn(console, 'error').mockImplementation(() => {});
++		expect(await host.replaceSource('name: Health\ncurrent_value: 11\nmax_value: 20\nmin_value: 0', { fromView: true })).toBe(false);
++		expect(error).toHaveBeenCalledTimes(1);
++		error.mockRestore();
+ 		expect(entry.tickets).toHaveLength(0);
+ 	});
+ });
+@@ -410,7 +411,8 @@ describe('SC-544: flushPendingWrites re-entrancy guard', () => {
+ 		expect(a.flushPendingWrite).toHaveBeenCalledTimes(2);
+ 	});
+ 
+-	test('a throw from a sibling does not leave the guard on', () => {
++	test('GH #210: a throw from a sibling is logged; the siblings after it are flushed, and the guard is not left on', () => {
++		const error = jest.spyOn(console, 'error').mockImplementation(() => {});
+ 		const registry = new ViewRegistry({ enabled: false });
+ 		registry.load();
+ 		let boom = true;
+@@ -418,10 +420,13 @@ describe('SC-544: flushPendingWrites re-entrancy guard', () => {
+ 			if (boom) throw new Error('boom');
+ 		});
+ 		const b = fakeEntry(registry, 'N.md', () => {});
+-		expect(() => registry.flushPendingWrites('N.md', null)).toThrow('boom');
++		registry.flushPendingWrites('N.md', null);
++		expect(b.flushPendingWrite).toHaveBeenCalledTimes(1);
++		expect(error).toHaveBeenCalledTimes(1);
++		error.mockRestore();
+ 		boom = false;
+ 		registry.flushPendingWrites('N.md', null); // the next round runs
+ 		expect(a.flushPendingWrite).toHaveBeenCalledTimes(2);
+-		expect(b.flushPendingWrite).toHaveBeenCalledTimes(1);
++		expect(b.flushPendingWrite).toHaveBeenCalledTimes(2);
+ 	});
+ });

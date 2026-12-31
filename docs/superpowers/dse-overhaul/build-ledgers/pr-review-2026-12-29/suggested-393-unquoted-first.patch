@@ -1,0 +1,57 @@
+diff --git a/src/utils/firstDsBlock.ts b/src/utils/firstDsBlock.ts
+index 6e69bb65..82ba8538 100644
+--- a/src/utils/firstDsBlock.ts
++++ b/src/utils/firstDsBlock.ts
+@@ -1,5 +1,7 @@
+ import { App, parseYaml, TFile } from "obsidian";
+ import { iterateFences } from "@/framework/sidebar/anchor";
++import { quoteMarkersOf } from "@/framework/host/blockPrefix";
++import { splitLines } from "@/framework/host/lineEnding";
+ 
+ /** Narrow an unknown `catch` binding down to a displayable message without assuming
+  *  it's an `Error` (thrown values aren't guaranteed to be). */
+@@ -11,13 +13,18 @@ function errorMessage(error: unknown): string {
+  * The text of a note's first non-blank `ds-*` block, or null when there is none. Read with
+  * `iterateFences`, the scanner saving and the sidebar use (GH #190), so a block inside a callout or a
+  * quote is found and comes back without its `> ` prefix, and an example block shown inside another
+- * code block is skipped.
++ * code block is skipped. A block outside a quote wins over a quoted one above it: released versions
++ * read only the former, so a note that already resolved keeps resolving to the same block.
+  */
+ export function firstDsBlockText(content: string): string | null {
++    const lines = splitLines(content);
++    let quoted: string | null = null;
+     for (const { info, body } of iterateFences(content, null)) {
+-        if (/^ds-[\w-]+$/.test(info.language) && body.trim() !== "") return body;
++        if (!/^ds-[\w-]+$/.test(info.language) || body.trim() === "") continue;
++        if (quoteMarkersOf(lines[info.lineStart]) === "") return body;
++        quoted ??= body;
+     }
+-    return null;
++    return quoted;
+ }
+ 
+ /**
+diff --git a/test/unit/framework/refs.test.ts b/test/unit/framework/refs.test.ts
+index c2003f03..474d62ab 100644
+--- a/test/unit/framework/refs.test.ts
++++ b/test/unit/framework/refs.test.ts
+@@ -109,14 +109,16 @@ describe('T-3 (Plan 02): ReferenceService (F1 §3.7)', () => {
+ 			expect(await extractFirstDsBlockText(app as any, file as any)).toBe('# mine\nname: A\n\nstats:\n  might: 2');
+ 		});
+ 
+-		test('GH #190: the first block wins whether or not it is in a callout', async () => {
++		test('GH #190: a block outside a quote wins over a quoted one above it, as in released versions; among quoted ones the first wins', async () => {
+ 			const { app, service } = makeService();
+ 			const quoted = ['> ```ds-sb', '> name: Quoted', '> ```'];
+ 			const plain = ['```ds-sb', 'name: Plain', '```'];
+ 			app.vault.setFile('A.md', [...quoted, '', ...plain].join('\n'));
+ 			app.vault.setFile('B.md', [...plain, '', ...quoted].join('\r\n'));
+-			expect((await service.resolve('@A', 'N.md')).data).toEqual({ name: 'Quoted' });
++			app.vault.setFile('C.md', [...quoted, '', '> ```ds-sb', '> name: Second', '> ```'].join('\n'));
++			expect((await service.resolve('@A', 'N.md')).data).toEqual({ name: 'Plain' });
+ 			expect((await service.resolve('@B', 'N.md')).data).toEqual({ name: 'Plain' });
++			expect((await service.resolve('@C', 'N.md')).data).toEqual({ name: 'Quoted' });
+ 		});
+ 
+ 		test('GH #190: an example inside another code block, a block without a type and an empty block are passed over', async () => {
