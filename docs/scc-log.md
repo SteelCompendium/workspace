@@ -1012,3 +1012,11 @@ mean the condition is plain again. The ability tables inside companion stat bloc
 the stat block page would show a linked keyword as raw Markdown. With links stripped, the source
 and the generated data and pages are unchanged. Rules:
 `steel-etl/docs/beastheart-linking-reference.md`.
+
+## 2027-01-01 — two monster codes renamed to match the Monsters 1.01 PDF
+
+Two stat block headings in the Monsters source were shorter than the book's names, so their
+codes moved (count unchanged at 3,110; no redirect from the old codes, which nothing linked to):
+
+- `mcdm.monsters.v1/monster.dwarf.statblock/dwarf-marauder` → `…/dwarf-marauder-lord`
+- `mcdm.monsters.v1/monster.xorannox-the-tyract.statblock/demolition` → `…/demolition-eye`
