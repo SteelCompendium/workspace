@@ -1,0 +1,15 @@
+diff --git a/src/framework/sidebar/SidebarPanel.ts b/src/framework/sidebar/SidebarPanel.ts
+index 7cdeb698..231ce292 100644
+--- a/src/framework/sidebar/SidebarPanel.ts
++++ b/src/framework/sidebar/SidebarPanel.ts
+@@ -349,6 +349,10 @@ export class SidebarPanel extends Component {
+ 		// is the SC-288 race: that one goes on to the remount below.)
+ 		if (view && host.lastMountedChild !== view) return;
+ 
++		// This change is out of date: the block was put back while the settle above was waiting and one of the view's own saves then landed
++		// (the view already holds it), or a later change is queued behind this one. Adopting it would leave the card on text the note no longer has.
++		if (view && host.currentBody() !== body) return;
++
+ 		// No write is pending now, and nothing awaits between here and the rebuild: the view is not given the chance to schedule another
+ 		// write against the old block.
+ 		if (view && prepared && prepared.model !== null) {
