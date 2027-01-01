@@ -8,6 +8,8 @@ go under an *Internal* sub-heading.
 
 ## Unreleased
 
+- **Site and data: two more Heroes wordings follow the 1.01b PDF.** Raider's Awe no longer ends its flavor line with "(Previously known as "Shock and Awe")", which the book does not print. On Portable Cloud, the Noxious Cloud and Thunderhead Cloud variants now label their extra ingredient "Additional Item Prerequisite"; the treasure's `item_prerequisite` field is unchanged.
+
 - **Site, data and SCC API: two monsters carry the book's names.** "Dwarf Marauder" is now "Dwarf Marauder Lord" and Xorannox's "Demolition" eye is now "Demolition Eye", as the Monsters 1.01 PDF prints them. Their permalinks and codes moved with the names: `…/monster.dwarf.statblock/dwarf-marauder-lord` and `…/monster.xorannox-the-tyract.statblock/demolition-eye`. The old addresses no longer resolve.
 
 ## 2027-01-01 — Site and data deploy: Monsters and Heroes PDF audits (steel-etl b3e85b1)
